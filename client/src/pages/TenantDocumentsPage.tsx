@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from "react";
 import { useAuth } from "../context/AuthContext";
 import { tenantApi, type TenantDocumentItem } from "../lib/api";
+import { Button, Card } from "../components/ui";
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
@@ -94,7 +95,7 @@ export function TenantDocumentsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
           Documents
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -120,16 +121,13 @@ export function TenantDocumentsPage() {
         </div>
       )}
 
-      {/* Upload Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
-          <h2 className="text-base font-semibold text-slate-900">
+        <Card className="p-6 space-y-3">
+          <h2 className="text-base font-semibold text-[#0B1739]">
             Profile Photo
           </h2>
-          <p className="text-xs text-slate-500">
-            JPEG or PNG, maximum 5 MB.
-          </p>
-          <label className="inline-block cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500">
+          <p className="text-xs text-slate-500">JPEG or PNG, maximum 5 MB.</p>
+          <label className="inline-block cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors">
             {uploadingType === "PROFILE_PHOTO"
               ? "Uploading..."
               : "Upload Profile Photo"}
@@ -141,19 +139,17 @@ export function TenantDocumentsPage() {
               onChange={(e) => handleUpload("PROFILE_PHOTO", e)}
             />
           </label>
-        </div>
+        </Card>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
-          <h2 className="text-base font-semibold text-slate-900">
+        <Card className="p-6 space-y-3">
+          <h2 className="text-base font-semibold text-[#0B1739]">
             Aadhaar Document
           </h2>
           <p className="text-xs text-slate-500">
             JPEG, PNG, or PDF, maximum 5 MB.
           </p>
-          <label className="inline-block cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500">
-            {uploadingType === "AADHAAR"
-              ? "Uploading..."
-              : "Upload Aadhaar"}
+          <label className="inline-block cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors">
+            {uploadingType === "AADHAAR" ? "Uploading..." : "Upload Aadhaar"}
             <input
               type="file"
               accept="image/jpeg,image/png,application/pdf"
@@ -162,21 +158,18 @@ export function TenantDocumentsPage() {
               onChange={(e) => handleUpload("AADHAAR", e)}
             />
           </label>
-        </div>
+        </Card>
       </div>
 
-      {/* Uploaded Documents List */}
-      <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <Card className="overflow-hidden">
         <div className="border-b border-slate-200 px-6 py-4">
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-[#0B1739]">
             Uploaded Documents
           </h2>
         </div>
 
         {isLoading ? (
-          <div className="p-6 text-sm text-slate-500">
-            Loading documents...
-          </div>
+          <div className="p-6 text-sm text-slate-500">Loading documents...</div>
         ) : documents.length === 0 ? (
           <div className="p-8 text-center text-sm text-slate-500">
             No documents uploaded yet.
@@ -186,31 +179,33 @@ export function TenantDocumentsPage() {
             {documents.map((doc) => (
               <div
                 key={doc.id}
-                className="flex items-center justify-between px-6 py-4"
+                className="flex items-center justify-between gap-4 px-6 py-4"
               >
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#0B1739]">
                     {doc.documentType === "PROFILE_PHOTO"
                       ? "Profile Photo"
                       : "Aadhaar"}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="truncate text-xs text-slate-500">
                     {doc.fileName} • {(doc.fileSize / 1024).toFixed(1)} KB •{" "}
                     {new Date(doc.createdAt).toLocaleDateString()}
                   </p>
                 </div>
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="sm"
                   onClick={() => handleViewDocument(doc.id)}
-                  className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                  className="shrink-0"
                 >
                   View
-                </button>
+                </Button>
               </div>
             ))}
           </div>
         )}
-      </section>
+      </Card>
     </div>
   );
 }

@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+} from "react";
 import { useAuth } from "../context/AuthContext";
 import {
   adminApi,
@@ -6,6 +12,7 @@ import {
   type PublicRoom,
   type TenantDocumentItem,
 } from "../lib/api";
+import { Badge, Button, Card, Input, Select, Table } from "../components/ui";
 
 type TenantFilter = "ACTIVE" | "FORMER" | "ALL";
 
@@ -19,7 +26,6 @@ export function AdminTenantsPage() {
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  // Add Tenant form
   const [showAddForm, setShowAddForm] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -37,19 +43,16 @@ export function AdminTenantsPage() {
     temporaryPassword: string;
   } | null>(null);
 
-  // Edit Tenant form
   const [editingTenant, setEditingTenant] = useState<AdminTenant | null>(null);
   const [editName, setEditName] = useState("");
   const [editPhone, setEditPhone] = useState("");
   const [editEmail, setEditEmail] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
 
-  // Detail modal
   const [selectedTenant, setSelectedTenant] = useState<AdminTenant | null>(null);
   const [tenantDocs, setTenantDocs] = useState<TenantDocumentItem[]>([]);
   const [docsLoading, setDocsLoading] = useState(false);
 
-  // End tenancy
   const [endingTenancyId, setEndingTenancyId] = useState<string | null>(null);
 
   const fetchData = useCallback(async () => {
@@ -64,9 +67,7 @@ export function AdminTenantsPage() {
       setTenants(tenantsRes.data);
       setRooms(roomsRes.data);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Failed to load tenants."
-      );
+      setError(err instanceof Error ? err.message : "Failed to load tenants.");
     } finally {
       setIsLoading(false);
     }
@@ -254,9 +255,7 @@ export function AdminTenantsPage() {
       setSelectedTenant(null);
       await fetchData();
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Failed to end tenancy."
-      );
+      setError(err instanceof Error ? err.message : "Failed to end tenancy.");
     } finally {
       setEndingTenancyId(null);
     }
@@ -266,23 +265,22 @@ export function AdminTenantsPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
             Tenant Management
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Manage active and former tenants, room assignments, and documents
           </p>
         </div>
-        <button
+        <Button
           type="button"
           onClick={() => {
             setShowAddForm((prev) => !prev);
             setError(null);
           }}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors"
         >
           {showAddForm ? "Close Form" : "Add Tenant"}
-        </button>
+        </Button>
       </div>
 
       {error && (
@@ -304,24 +302,27 @@ export function AdminTenantsPage() {
       )}
 
       {createdCredentials && (
-        <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-900">
+        <Card className="border-blue-200 bg-blue-50/70 p-4 text-sm text-[#0B1739]">
           <p className="font-semibold">
             Temporary Credentials (share securely with tenant):
           </p>
           <p className="mt-1">
-            Phone: <span className="font-mono font-semibold">{createdCredentials.phone}</span>{" "}
+            Phone:{" "}
+            <span className="font-mono font-semibold">
+              {createdCredentials.phone}
+            </span>{" "}
             | Password:{" "}
             <span className="font-mono font-semibold">
               {createdCredentials.temporaryPassword}
             </span>
           </p>
-        </div>
+        </Card>
       )}
 
       {/* Add Tenant Form */}
       {showAddForm && (
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-slate-900 mb-4">
+        <Card className="p-6">
+          <h2 className="text-base font-semibold text-[#0B1739] mb-4">
             Add New Tenant
           </h2>
           <form
@@ -330,48 +331,44 @@ export function AdminTenantsPage() {
             noValidate
           >
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Full Name *
               </label>
-              <input
+              <Input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Phone *
               </label>
-              <input
+              <Input
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Email (optional)
               </label>
-              <input
+              <Input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Room *
               </label>
-              <select
+              <Select
                 value={roomId}
                 onChange={(e) => setRoomId(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                 required
               >
                 <option value="">Select a room</option>
@@ -380,172 +377,155 @@ export function AdminTenantsPage() {
                     Room {r.roomNumber} ({r.currentOccupancy}/{r.maxOccupancy})
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Joining Date *
               </label>
-              <input
+              <Input
                 type="date"
                 value={joiningDate}
                 onChange={(e) => setJoiningDate(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Occupancy Count (1–3)
               </label>
-              <select
+              <Select
                 value={occupancyCount}
                 onChange={(e) => setOccupancyCount(Number(e.target.value))}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
               >
                 <option value={1}>1</option>
                 <option value={2}>2</option>
                 <option value={3}>3</option>
-              </select>
+              </Select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Monthly Rent (₹)
               </label>
-              <input
+              <Input
                 type="number"
                 min="1"
                 value={monthlyRent}
                 onChange={(e) => setMonthlyRent(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Security Deposit (₹, optional)
               </label>
-              <input
+              <Input
                 type="number"
                 min="0"
                 value={securityDeposit}
                 onChange={(e) => setSecurityDeposit(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
             <div className="sm:col-span-2 lg:col-span-4 flex justify-end">
-              <button
-                type="submit"
-                disabled={isCreating}
-                className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
-              >
+              <Button type="submit" disabled={isCreating}>
                 {isCreating ? "Creating..." : "Create Tenant"}
-              </button>
+              </Button>
             </div>
           </form>
-        </section>
+        </Card>
       )}
 
       {/* Edit Tenant Form */}
       {editingTenant && (
-        <section className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-6 shadow-sm">
+        <Card className="border-blue-200 bg-blue-50/40 p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-[#0B1739]">
               Edit Tenant: {editingTenant.name}
             </h2>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setEditingTenant(null)}
-              className="text-xs font-medium text-slate-600 hover:text-slate-900"
             >
               Cancel
-            </button>
+            </Button>
           </div>
           <form
             onSubmit={handleUpdateTenant}
             className="grid grid-cols-1 gap-4 sm:grid-cols-4 sm:items-end"
           >
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Name
               </label>
-              <input
+              <Input
                 type="text"
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Phone
               </label>
-              <input
+              <Input
                 type="tel"
                 value={editPhone}
                 onChange={(e) => setEditPhone(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Email
               </label>
-              <input
+              <Input
                 type="email"
                 value={editEmail}
                 onChange={(e) => setEditEmail(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <button
-                type="submit"
-                disabled={isUpdating}
-                className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
-              >
+              <Button type="submit" disabled={isUpdating} className="w-full">
                 {isUpdating ? "Saving..." : "Save Changes"}
-              </button>
+              </Button>
             </div>
           </form>
-        </section>
+        </Card>
       )}
 
       {/* Filters & Search */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {(["ACTIVE", "FORMER", "ALL"] as TenantFilter[]).map((tab) => (
-            <button
+            <Button
               key={tab}
               type="button"
+              size="sm"
+              variant={filter === tab ? "primary" : "secondary"}
               onClick={() => setFilter(tab)}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                filter === tab
-                  ? "bg-indigo-600 text-white"
-                  : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
-              }`}
             >
               {tab === "ACTIVE"
                 ? "Active Tenants"
                 : tab === "FORMER"
                 ? "Former Tenants"
                 : "All Tenants"}
-            </button>
+            </Button>
           ))}
         </div>
 
-        <input
+        <Input
           type="search"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search by name or phone..."
-          className="w-full sm:w-64 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-indigo-600 focus:outline-none"
+          className="sm:w-64"
         />
       </div>
 
-      {/* Tenants Table */}
-      <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      {/* Tenants List */}
+      <Card className="overflow-hidden">
         {isLoading ? (
           <div className="p-6 text-sm text-slate-500">Loading tenants...</div>
         ) : filteredTenants.length === 0 ? (
@@ -553,98 +533,160 @@ export function AdminTenantsPage() {
             No tenants match the current filter.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
-                <tr>
-                  <th className="px-6 py-3">Tenant</th>
-                  <th className="px-6 py-3">Phone</th>
-                  <th className="px-6 py-3">Room</th>
-                  <th className="px-6 py-3">Tenancy Status</th>
-                  <th className="px-6 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {filteredTenants.map((tenant) => {
-                  const activeTenancy = tenant.tenancies.find(
-                    (t) => t.status === "ACTIVE"
-                  );
-                  const latestTenancy = activeTenancy ?? tenant.tenancies[0];
-                  return (
-                    <tr key={tenant.id} className="hover:bg-slate-50/70">
-                      <td className="px-6 py-4">
-                        <p className="font-semibold text-slate-900">
+          <>
+            {/* Mobile Cards */}
+            <div className="divide-y divide-slate-200 md:hidden">
+              {filteredTenants.map((tenant) => {
+                const activeTenancy = tenant.tenancies.find(
+                  (t) => t.status === "ACTIVE"
+                );
+                const latestTenancy = activeTenancy ?? tenant.tenancies[0];
+                return (
+                  <div key={tenant.id} className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="font-semibold text-[#0B1739]">
                           {tenant.name}
                         </p>
-                        {tenant.email && (
-                          <p className="text-xs text-slate-500">
-                            {tenant.email}
+                        <p className="text-xs text-slate-500">{tenant.phone}</p>
+                      </div>
+                      <Badge tone={activeTenancy ? "success" : "neutral"}>
+                        {latestTenancy?.status ?? "NO TENANCY"}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-slate-600">
+                      Room:{" "}
+                      {latestTenancy
+                        ? `Room ${latestTenancy.room.roomNumber}`
+                        : "—"}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => openTenantDetail(tenant)}
+                      >
+                        View
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => openEditTenant(tenant)}
+                      >
+                        Edit
+                      </Button>
+                      {activeTenancy && (
+                        <Button
+                          type="button"
+                          variant="danger"
+                          size="sm"
+                          disabled={endingTenancyId === activeTenancy.id}
+                          onClick={() => handleEndTenancy(activeTenancy.id)}
+                        >
+                          {endingTenancyId === activeTenancy.id
+                            ? "Ending..."
+                            : "End Tenancy"}
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block">
+              <Table>
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                  <tr>
+                    <th className="px-6 py-3">Tenant</th>
+                    <th className="px-6 py-3">Phone</th>
+                    <th className="px-6 py-3">Room</th>
+                    <th className="px-6 py-3">Tenancy Status</th>
+                    <th className="px-6 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {filteredTenants.map((tenant) => {
+                    const activeTenancy = tenant.tenancies.find(
+                      (t) => t.status === "ACTIVE"
+                    );
+                    const latestTenancy = activeTenancy ?? tenant.tenancies[0];
+                    return (
+                      <tr key={tenant.id} className="hover:bg-slate-50/70">
+                        <td className="px-6 py-4">
+                          <p className="font-semibold text-[#0B1739]">
+                            {tenant.name}
                           </p>
-                        )}
-                      </td>
-                      <td className="px-6 py-4 text-slate-700">
-                        {tenant.phone}
-                      </td>
-                      <td className="px-6 py-4 text-slate-700">
-                        {latestTenancy
-                          ? `Room ${latestTenancy.room.roomNumber}`
-                          : "—"}
-                      </td>
-                      <td className="px-6 py-4">
-                        <span
-                          className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                            activeTenancy
-                              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-slate-200 bg-slate-100 text-slate-600"
-                          }`}
-                        >
-                          {latestTenancy?.status ?? "NO TENANCY"}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 text-right space-x-2">
-                        <button
-                          type="button"
-                          onClick={() => openTenantDetail(tenant)}
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
-                        >
-                          View
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openEditTenant(tenant)}
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
-                        >
-                          Edit
-                        </button>
-                        {activeTenancy && (
-                          <button
+                          {tenant.email && (
+                            <p className="text-xs text-slate-500">
+                              {tenant.email}
+                            </p>
+                          )}
+                        </td>
+                        <td className="px-6 py-4 text-slate-700">
+                          {tenant.phone}
+                        </td>
+                        <td className="px-6 py-4 text-slate-700">
+                          {latestTenancy
+                            ? `Room ${latestTenancy.room.roomNumber}`
+                            : "—"}
+                        </td>
+                        <td className="px-6 py-4">
+                          <Badge tone={activeTenancy ? "success" : "neutral"}>
+                            {latestTenancy?.status ?? "NO TENANCY"}
+                          </Badge>
+                        </td>
+                        <td className="px-6 py-4 text-right space-x-2">
+                          <Button
                             type="button"
-                            disabled={endingTenancyId === activeTenancy.id}
-                            onClick={() => handleEndTenancy(activeTenancy.id)}
-                            className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 disabled:opacity-60"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => openTenantDetail(tenant)}
                           >
-                            {endingTenancyId === activeTenancy.id
-                              ? "Ending..."
-                              : "End Tenancy"}
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                            View
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => openEditTenant(tenant)}
+                          >
+                            Edit
+                          </Button>
+                          {activeTenancy && (
+                            <Button
+                              type="button"
+                              variant="danger"
+                              size="sm"
+                              disabled={endingTenancyId === activeTenancy.id}
+                              onClick={() => handleEndTenancy(activeTenancy.id)}
+                            >
+                              {endingTenancyId === activeTenancy.id
+                                ? "Ending..."
+                                : "End Tenancy"}
+                            </Button>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </Table>
+            </div>
+          </>
         )}
-      </section>
+      </Card>
 
       {/* Tenant Detail Modal */}
       {selectedTenant && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl space-y-6">
+          <Card className="max-h-[90vh] w-full max-w-2xl overflow-y-auto p-6 shadow-xl space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-[#0B1739]">
                   {selectedTenant.name}
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -652,19 +694,19 @@ export function AdminTenantsPage() {
                   {selectedTenant.email ? ` • ${selectedTenant.email}` : ""}
                 </p>
               </div>
-              <button
+              <Button
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={() => setSelectedTenant(null)}
-                className="rounded-lg border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Close
-              </button>
+              </Button>
             </div>
 
-            {/* Personal & Education */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 text-sm">
               <div className="rounded-xl border border-slate-200 p-4 space-y-1">
-                <h3 className="font-semibold text-slate-900 mb-2">
+                <h3 className="font-semibold text-[#0B1739] mb-2">
                   Personal Information
                 </h3>
                 <p>
@@ -698,7 +740,7 @@ export function AdminTenantsPage() {
               </div>
 
               <div className="rounded-xl border border-slate-200 p-4 space-y-1">
-                <h3 className="font-semibold text-slate-900 mb-2">
+                <h3 className="font-semibold text-[#0B1739] mb-2">
                   Education &amp; Exam Prep
                 </h3>
                 <p>
@@ -734,15 +776,15 @@ export function AdminTenantsPage() {
               </div>
             </div>
 
-            {/* Parent / Guardian */}
             <div className="rounded-xl border border-slate-200 p-4 text-sm space-y-1">
-              <h3 className="font-semibold text-slate-900 mb-2">
+              <h3 className="font-semibold text-[#0B1739] mb-2">
                 Parent / Guardian Details
               </h3>
               <p>
                 Father:{" "}
                 <span className="text-slate-600">
-                  {selectedTenant.tenantProfile?.parentDetails?.fatherName || "—"}{" "}
+                  {selectedTenant.tenantProfile?.parentDetails?.fatherName ||
+                    "—"}{" "}
                   {selectedTenant.tenantProfile?.parentDetails?.fatherPhone
                     ? `(${selectedTenant.tenantProfile.parentDetails.fatherPhone})`
                     : ""}
@@ -751,7 +793,8 @@ export function AdminTenantsPage() {
               <p>
                 Mother:{" "}
                 <span className="text-slate-600">
-                  {selectedTenant.tenantProfile?.parentDetails?.motherName || "—"}{" "}
+                  {selectedTenant.tenantProfile?.parentDetails?.motherName ||
+                    "—"}{" "}
                   {selectedTenant.tenantProfile?.parentDetails?.motherPhone
                     ? `(${selectedTenant.tenantProfile.parentDetails.motherPhone})`
                     : ""}
@@ -769,16 +812,15 @@ export function AdminTenantsPage() {
               </p>
             </div>
 
-            {/* Tenancy History */}
             <div className="rounded-xl border border-slate-200 p-4 text-sm space-y-2">
-              <h3 className="font-semibold text-slate-900">Tenancy History</h3>
+              <h3 className="font-semibold text-[#0B1739]">Tenancy History</h3>
               {selectedTenant.tenancies.map((ten) => (
                 <div
                   key={ten.id}
                   className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2"
                 >
                   <div>
-                    <p className="font-medium text-slate-900">
+                    <p className="font-medium text-[#0B1739]">
                       Room {ten.room.roomNumber} • ₹{ten.monthlyRent}/mo
                     </p>
                     <p className="text-xs text-slate-500">
@@ -790,16 +832,15 @@ export function AdminTenantsPage() {
                         : ""}
                     </p>
                   </div>
-                  <span className="rounded-full border border-slate-200 px-2.5 py-0.5 text-xs font-medium">
+                  <Badge tone={ten.status === "ACTIVE" ? "success" : "neutral"}>
                     {ten.status}
-                  </span>
+                  </Badge>
                 </div>
               ))}
             </div>
 
-            {/* Documents */}
             <div className="rounded-xl border border-slate-200 p-4 text-sm space-y-2">
-              <h3 className="font-semibold text-slate-900">Documents</h3>
+              <h3 className="font-semibold text-[#0B1739]">Documents</h3>
               {docsLoading ? (
                 <p className="text-xs text-slate-500">Loading documents...</p>
               ) : tenantDocs.length === 0 ? (
@@ -814,26 +855,27 @@ export function AdminTenantsPage() {
                       className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
                     >
                       <div>
-                        <p className="font-medium text-slate-900">
+                        <p className="font-medium text-[#0B1739]">
                           {doc.documentType}
                         </p>
                         <p className="text-xs text-slate-500">{doc.fileName}</p>
                       </div>
-                      <button
+                      <Button
                         type="button"
+                        variant="secondary"
+                        size="sm"
                         onClick={() =>
                           handleViewDocument(selectedTenant.id, doc.id)
                         }
-                        className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
                       >
                         View
-                      </button>
+                      </Button>
                     </div>
                   ))}
                 </div>
               )}
             </div>
-          </div>
+          </Card>
         </div>
       )}
     </div>

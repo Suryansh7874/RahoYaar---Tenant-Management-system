@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "../context/AuthContext";
 import { adminApi } from "../lib/api";
 import { HOSTEL_LIVING_RULES, type HostelRule } from "../data/hostelRules";
+import { Button, Card, Input } from "../components/ui";
 
 const DEFAULT_RENT_KEY = "rahoyaar_default_monthly_rent";
 const PAYMENT_INSTRUCTIONS_KEY = "rahoyaar_payment_instructions";
@@ -116,13 +117,14 @@ export function AdminSettingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
           Settings
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Configure hostel details, default rent, UPI payment info, and living rules
+          Configure hostel details, default rent, UPI payment info, and living
+          rules
         </p>
       </div>
 
@@ -145,137 +147,127 @@ export function AdminSettingsPage() {
       )}
 
       {isLoading ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
-          Loading settings...
-        </div>
+        <Card className="p-6 text-sm text-slate-500">Loading settings...</Card>
       ) : (
         <>
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900 mb-4">
+          <Card className="p-6">
+            <h2 className="text-base font-semibold text-[#0B1739] mb-4">
               Hostel &amp; Payment Configuration
             </h2>
             <form onSubmit={handleSaveSettings} className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
                     Hostel / Payee Name
                   </label>
-                  <input
+                  <Input
                     type="text"
                     value={payeeName}
                     onChange={(e) => setPayeeName(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
                     Default Monthly Rent (₹)
                   </label>
-                  <input
+                  <Input
                     type="number"
                     min="1"
                     value={defaultRent}
                     onChange={(e) => setDefaultRent(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
                     Contact Phone
                   </label>
-                  <input
+                  <Input
                     type="tel"
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
                     Contact Email
                   </label>
-                  <input
+                  <Input
                     type="email"
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
                     UPI ID
                   </label>
-                  <input
+                  <Input
                     type="text"
                     value={upiId}
                     onChange={(e) => setUpiId(e.target.value)}
                     placeholder="e.g. rahoyaar@upi"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
                     Payment Instructions for Tenants
                   </label>
                   <textarea
                     rows={3}
                     value={paymentInstructions}
                     onChange={(e) => setPaymentInstructions(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                   />
                 </div>
               </div>
               <div className="flex justify-end">
-                <button
-                  type="submit"
-                  disabled={isSaving}
-                  className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
-                >
+                <Button type="submit" disabled={isSaving}>
                   {isSaving ? "Saving..." : "Save Settings"}
-                </button>
+                </Button>
               </div>
             </form>
-          </section>
+          </Card>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+          <Card className="p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-[#0B1739]">
                 Hostel Living Rules
               </h2>
-              <button
+              <Button
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={handleSaveRules}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 Save Rules
-              </button>
+              </Button>
             </div>
             <div className="space-y-3">
               {rules.map((rule, index) => (
                 <div
                   key={rule.id}
-                  className="grid grid-cols-1 gap-2 rounded-lg border border-slate-200 bg-slate-50/50 p-3 sm:grid-cols-3"
+                  className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:grid-cols-3"
                 >
-                  <input
+                  <Input
                     type="text"
                     value={rule.title}
                     onChange={(e) =>
                       handleRuleChange(index, "title", e.target.value)
                     }
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium"
+                    className="font-medium"
                   />
-                  <input
+                  <Input
                     type="text"
                     value={rule.description}
                     onChange={(e) =>
                       handleRuleChange(index, "description", e.target.value)
                     }
-                    className="sm:col-span-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                    className="sm:col-span-2"
                   />
                 </div>
               ))}
             </div>
-          </section>
+          </Card>
         </>
       )}
     </div>

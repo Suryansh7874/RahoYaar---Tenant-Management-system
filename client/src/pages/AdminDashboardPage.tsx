@@ -7,20 +7,15 @@ import {
   type PublicRoom,
   type RoomStatus,
 } from "../lib/api";
+import { Badge, Card } from "../components/ui";
 
-const STATUS_BADGE: Record<RoomStatus, { label: string; className: string }> = {
-  AVAILABLE: {
-    label: "Available",
-    className: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  },
-  OCCUPIED: {
-    label: "Occupied",
-    className: "bg-amber-50 text-amber-700 border-amber-200",
-  },
-  MAINTENANCE: {
-    label: "Maintenance",
-    className: "bg-rose-50 text-rose-700 border-rose-200",
-  },
+const STATUS_BADGE: Record<
+  RoomStatus,
+  { label: string; tone: "success" | "warning" | "danger" }
+> = {
+  AVAILABLE: { label: "Available", tone: "success" },
+  OCCUPIED: { label: "Occupied", tone: "warning" },
+  MAINTENANCE: { label: "Maintenance", tone: "danger" },
 };
 
 export function AdminDashboardPage() {
@@ -60,14 +55,15 @@ export function AdminDashboardPage() {
 
   const statCards = stats
     ? [
-        { label: "Total Rooms", value: stats.totalRooms },
-        { label: "Occupied Rooms", value: stats.occupiedRooms },
-        { label: "Available Rooms", value: stats.availableRooms },
-        { label: "Active Tenants", value: stats.activeTenants },
-        { label: "Former Tenants", value: stats.formerTenants },
+        { label: "Total Rooms", value: stats.totalRooms, icon: "🏢" },
+        { label: "Occupied Rooms", value: stats.occupiedRooms, icon: "🛏️" },
+        { label: "Available Rooms", value: stats.availableRooms, icon: "✅" },
+        { label: "Active Tenants", value: stats.activeTenants, icon: "👥" },
+        { label: "Former Tenants", value: stats.formerTenants, icon: "📋" },
         {
-          label: "Pending Payment Requests",
+          label: "Pending Payments",
           value: stats.pendingPaymentRequests,
+          icon: "💳",
         },
       ]
     : [];
@@ -77,11 +73,12 @@ export function AdminDashboardPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Dashboard
+          <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
+            Admin Dashboard
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Welcome back, {user?.name || "Admin"}
+            Welcome back, {user?.name || "Admin"} — here is your property
+            overview
           </p>
         </div>
 
@@ -89,27 +86,27 @@ export function AdminDashboardPage() {
         <div className="flex flex-wrap gap-2.5">
           <Link
             to="/admin/tenants"
-            className="rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors"
+            className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors"
           >
             Add Tenant
           </Link>
           <Link
             to="/admin/rooms"
-            className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
           >
-            Add Room
+            Rooms
           </Link>
           <Link
-            to="/admin/tenants"
-            className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+            to="/admin/invoices"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
           >
-            View Tenants
+            Invoices
           </Link>
           <Link
             to="/admin/payments"
-            className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
           >
-            Manage Payments
+            Payments
           </Link>
         </div>
       </div>
@@ -138,33 +135,61 @@ export function AdminDashboardPage() {
 
       {/* Stats Grid */}
       {!isLoading && !error && stats && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {statCards.map((card) => (
-            <div
-              key={card.label}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-            >
-              <p className="text-sm font-medium text-slate-500">{card.label}</p>
-              <p className="mt-2 text-3xl font-bold text-slate-900">
-                {card.value}
+        <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {statCards.map((card) => (
+              <Card key={card.label} className="p-5">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm font-medium text-slate-500">
+                    {card.label}
+                  </p>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-base"
+                  >
+                    {card.icon}
+                  </span>
+                </div>
+                <p className="mt-3 text-3xl font-bold text-[#0B1739]">
+                  {card.value}
+                </p>
+              </Card>
+            ))}
+          </div>
+
+          {stats.pendingPaymentRequests > 0 && (
+            <Card className="border-blue-200 bg-blue-50/50 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm font-medium text-[#0B1739]">
+                You have{" "}
+                <span className="font-bold text-blue-700">
+                  {stats.pendingPaymentRequests}
+                </span>{" "}
+                pending payment request
+                {stats.pendingPaymentRequests > 1 ? "s" : ""} awaiting review.
               </p>
-            </div>
-          ))}
-        </div>
+              <Link
+                to="/admin/payments"
+                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
+              >
+                Review Payments
+              </Link>
+            </Card>
+          )}
+        </>
       )}
 
       {/* Rooms Overview */}
       {!isLoading && !error && (
-        <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+        <Card className="overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-            <h2 className="text-base font-semibold text-slate-900">
-              Rooms Overview
+            <h2 className="text-base font-semibold text-[#0B1739]">
+              Room Occupancy Overview
             </h2>
             <Link
               to="/admin/rooms"
-              className="text-xs font-medium text-indigo-600 hover:text-indigo-500"
+              className="text-xs font-semibold text-blue-600 hover:text-blue-500"
             >
-              Manage rooms
+              Manage rooms →
             </Link>
           </div>
 
@@ -176,33 +201,46 @@ export function AdminDashboardPage() {
             <div className="grid grid-cols-1 gap-4 p-6 sm:grid-cols-2 lg:grid-cols-4">
               {rooms.map((room) => {
                 const badge = STATUS_BADGE[room.status];
+                const pct =
+                  room.maxOccupancy > 0
+                    ? Math.min(
+                        100,
+                        Math.round(
+                          (room.currentOccupancy / room.maxOccupancy) * 100
+                        )
+                      )
+                    : 0;
                 return (
                   <div
                     key={room.id}
-                    className="rounded-xl border border-slate-200 bg-slate-50/50 p-4"
+                    className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-3"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-900">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-[#0B1739]">
                         Room {room.roomNumber}
                       </span>
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${badge.className}`}
-                      >
-                        {badge.label}
-                      </span>
+                      <Badge tone={badge.tone}>{badge.label}</Badge>
                     </div>
-                    <p className="mt-3 text-sm text-slate-600">
-                      Occupancy:{" "}
-                      <span className="font-semibold text-slate-900">
-                        {room.currentOccupancy}/{room.maxOccupancy}
-                      </span>
-                    </p>
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs text-slate-600">
+                        <span>Occupancy</span>
+                        <span className="font-semibold text-[#0B1739]">
+                          {room.currentOccupancy}/{room.maxOccupancy}
+                        </span>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                        <div
+                          className="h-full rounded-full bg-blue-600 transition-all"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
                   </div>
                 );
               })}
             </div>
           )}
-        </section>
+        </Card>
       )}
     </div>
   );

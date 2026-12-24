@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+} from "react";
 import { useAuth } from "../context/AuthContext";
 import {
   adminApi,
@@ -6,14 +12,18 @@ import {
   type AdminTenant,
   type InvoiceStatus,
 } from "../lib/api";
+import { Badge, Button, Card, Input, Select, Table } from "../components/ui";
 
 type InvoiceFilter = "ALL" | InvoiceStatus;
 
-const STATUS_BADGE: Record<InvoiceStatus, string> = {
-  UNPAID: "border-rose-200 bg-rose-50 text-rose-700",
-  PARTIALLY_PAID: "border-amber-200 bg-amber-50 text-amber-700",
-  PAID: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  OVERDUE: "border-red-300 bg-red-100 text-red-800",
+const STATUS_BADGE: Record<
+  InvoiceStatus,
+  "danger" | "warning" | "success"
+> = {
+  UNPAID: "danger",
+  PARTIALLY_PAID: "warning",
+  PAID: "success",
+  OVERDUE: "danger",
 };
 
 export function AdminInvoicesPage() {
@@ -25,14 +35,12 @@ export function AdminInvoicesPage() {
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  // Generate invoice form
   const [tenancyId, setTenancyId] = useState("");
   const [billingMonth, setBillingMonth] = useState(() =>
     new Date().toISOString().slice(0, 7)
   );
   const [isGenerating, setIsGenerating] = useState(false);
 
-  // Detail modal
   const [selectedInvoice, setSelectedInvoice] = useState<AdminInvoice | null>(
     null
   );
@@ -109,7 +117,7 @@ export function AdminInvoicesPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
           Rent &amp; Invoices
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -136,8 +144,8 @@ export function AdminInvoicesPage() {
       )}
 
       {/* Generate Invoice Form */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-base font-semibold text-slate-900 mb-4">
+      <Card className="p-6">
+        <h2 className="text-base font-semibold text-[#0B1739] mb-4">
           Generate Invoice
         </h2>
         <form
@@ -148,15 +156,14 @@ export function AdminInvoicesPage() {
           <div>
             <label
               htmlFor="tenancyId"
-              className="block text-sm font-medium text-slate-700 mb-1"
+              className="block text-xs font-medium text-slate-700 mb-1.5"
             >
               Active Tenancy
             </label>
-            <select
+            <Select
               id="tenancyId"
               value={tenancyId}
               onChange={(e) => setTenancyId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900"
               disabled={isGenerating}
               required
             >
@@ -166,38 +173,33 @@ export function AdminInvoicesPage() {
                   {opt.label}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
 
           <div>
             <label
               htmlFor="billingMonth"
-              className="block text-sm font-medium text-slate-700 mb-1"
+              className="block text-xs font-medium text-slate-700 mb-1.5"
             >
               Billing Month (YYYY-MM)
             </label>
-            <input
+            <Input
               id="billingMonth"
               type="month"
               value={billingMonth}
               onChange={(e) => setBillingMonth(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900"
               disabled={isGenerating}
               required
             />
           </div>
 
           <div>
-            <button
-              type="submit"
-              disabled={isGenerating}
-              className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 disabled:opacity-60"
-            >
+            <Button type="submit" disabled={isGenerating} className="w-full">
               {isGenerating ? "Generating..." : "Generate Invoice"}
-            </button>
+            </Button>
           </div>
         </form>
-      </section>
+      </Card>
 
       {/* Filters */}
       <div className="flex flex-wrap gap-2">
@@ -210,23 +212,20 @@ export function AdminInvoicesPage() {
             { key: "OVERDUE", label: "Overdue" },
           ] as Array<{ key: InvoiceFilter; label: string }>
         ).map((tab) => (
-          <button
+          <Button
             key={tab.key}
             type="button"
+            size="sm"
+            variant={filter === tab.key ? "primary" : "secondary"}
             onClick={() => setFilter(tab.key)}
-            className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-              filter === tab.key
-                ? "bg-indigo-600 text-white"
-                : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
-            }`}
           >
             {tab.label}
-          </button>
+          </Button>
         ))}
       </div>
 
-      {/* Invoices Table */}
-      <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      {/* Invoices List */}
+      <Card className="overflow-hidden">
         {isLoading ? (
           <div className="p-6 text-sm text-slate-500">Loading invoices...</div>
         ) : filteredInvoices.length === 0 ? (
@@ -234,79 +233,124 @@ export function AdminInvoicesPage() {
             No invoices found for the selected filter.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
-                <tr>
-                  <th className="px-6 py-3">Tenant</th>
-                  <th className="px-6 py-3">Room</th>
-                  <th className="px-6 py-3">Month</th>
-                  <th className="px-6 py-3">Rent</th>
-                  <th className="px-6 py-3">Paid</th>
-                  <th className="px-6 py-3">Outstanding</th>
-                  <th className="px-6 py-3">Due Date</th>
-                  <th className="px-6 py-3">Status</th>
-                  <th className="px-6 py-3 text-right">Details</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {filteredInvoices.map((inv) => {
-                  const rent = Number(inv.rentAmount);
-                  const paid = Number(inv.amountPaid);
-                  const outstanding = Math.max(0, rent - paid);
-                  return (
-                    <tr key={inv.id} className="hover:bg-slate-50/70">
-                      <td className="px-6 py-4 font-medium text-slate-900">
-                        {inv.tenancy.tenant.name}
-                      </td>
-                      <td className="px-6 py-4 text-slate-700">
-                        Room {inv.tenancy.room.roomNumber}
-                      </td>
-                      <td className="px-6 py-4 text-slate-700">
-                        {inv.billingMonth}
-                      </td>
-                      <td className="px-6 py-4 text-slate-700">₹{rent}</td>
-                      <td className="px-6 py-4 text-slate-700">₹{paid}</td>
-                      <td className="px-6 py-4 font-semibold text-slate-900">
-                        ₹{outstanding}
-                      </td>
-                      <td className="px-6 py-4 text-slate-700">
-                        {new Date(inv.dueDate).toLocaleDateString()}
-                      </td>
-                      <td className="px-6 py-4">
-                        <span
-                          className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                            STATUS_BADGE[inv.status]
-                          }`}
-                        >
-                          {inv.status}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedInvoice(inv)}
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
-                        >
-                          View
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <>
+            {/* Mobile Cards */}
+            <div className="divide-y divide-slate-200 md:hidden">
+              {filteredInvoices.map((inv) => {
+                const rent = Number(inv.rentAmount);
+                const paid = Number(inv.amountPaid);
+                const outstanding = Math.max(0, rent - paid);
+                return (
+                  <div key={inv.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="font-semibold text-[#0B1739]">
+                          {inv.tenancy.tenant.name}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          Room {inv.tenancy.room.roomNumber} • {inv.billingMonth}
+                        </p>
+                      </div>
+                      <Badge tone={STATUS_BADGE[inv.status]}>{inv.status}</Badge>
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-slate-600">
+                      <span>
+                        Rent: ₹{rent} • Paid: ₹{paid}
+                      </span>
+                      <span className="font-bold text-[#0B1739]">
+                        Due: ₹{outstanding}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-xs text-slate-500">
+                        Due {new Date(inv.dueDate).toLocaleDateString()}
+                      </span>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => setSelectedInvoice(inv)}
+                      >
+                        View
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block">
+              <Table>
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                  <tr>
+                    <th className="px-6 py-3">Tenant</th>
+                    <th className="px-6 py-3">Room</th>
+                    <th className="px-6 py-3">Month</th>
+                    <th className="px-6 py-3">Rent</th>
+                    <th className="px-6 py-3">Paid</th>
+                    <th className="px-6 py-3">Outstanding</th>
+                    <th className="px-6 py-3">Due Date</th>
+                    <th className="px-6 py-3">Status</th>
+                    <th className="px-6 py-3 text-right">Details</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {filteredInvoices.map((inv) => {
+                    const rent = Number(inv.rentAmount);
+                    const paid = Number(inv.amountPaid);
+                    const outstanding = Math.max(0, rent - paid);
+                    return (
+                      <tr key={inv.id} className="hover:bg-slate-50/70">
+                        <td className="px-6 py-4 font-medium text-[#0B1739]">
+                          {inv.tenancy.tenant.name}
+                        </td>
+                        <td className="px-6 py-4 text-slate-700">
+                          Room {inv.tenancy.room.roomNumber}
+                        </td>
+                        <td className="px-6 py-4 text-slate-700">
+                          {inv.billingMonth}
+                        </td>
+                        <td className="px-6 py-4 text-slate-700">₹{rent}</td>
+                        <td className="px-6 py-4 text-slate-700">₹{paid}</td>
+                        <td className="px-6 py-4 font-semibold text-[#0B1739]">
+                          ₹{outstanding}
+                        </td>
+                        <td className="px-6 py-4 text-slate-700">
+                          {new Date(inv.dueDate).toLocaleDateString()}
+                        </td>
+                        <td className="px-6 py-4">
+                          <Badge tone={STATUS_BADGE[inv.status]}>
+                            {inv.status}
+                          </Badge>
+                        </td>
+                        <td className="px-6 py-4 text-right">
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => setSelectedInvoice(inv)}
+                          >
+                            View
+                          </Button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </Table>
+            </div>
+          </>
         )}
-      </section>
+      </Card>
 
       {/* Invoice Detail Modal */}
       {selectedInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4">
+          <Card className="w-full max-w-lg p-6 shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-[#0B1739]">
                   Invoice {selectedInvoice.billingMonth}
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -314,21 +358,28 @@ export function AdminInvoicesPage() {
                   {selectedInvoice.tenancy.room.roomNumber}
                 </p>
               </div>
-              <button
+              <Button
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={() => setSelectedInvoice(null)}
-                className="rounded-lg border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Close
-              </button>
+              </Button>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-sm">
               <p>
-                Rent: <span className="font-semibold">₹{selectedInvoice.rentAmount}</span>
+                Rent:{" "}
+                <span className="font-semibold">
+                  ₹{selectedInvoice.rentAmount}
+                </span>
               </p>
               <p>
-                Paid: <span className="font-semibold">₹{selectedInvoice.amountPaid}</span>
+                Paid:{" "}
+                <span className="font-semibold">
+                  ₹{selectedInvoice.amountPaid}
+                </span>
               </p>
               <p>
                 Due Date:{" "}
@@ -337,12 +388,13 @@ export function AdminInvoicesPage() {
                 </span>
               </p>
               <p>
-                Status: <span className="font-semibold">{selectedInvoice.status}</span>
+                Status:{" "}
+                <span className="font-semibold">{selectedInvoice.status}</span>
               </p>
             </div>
 
             <div className="border-t border-slate-200 pt-3">
-              <h3 className="text-sm font-semibold text-slate-900 mb-2">
+              <h3 className="text-sm font-semibold text-[#0B1739] mb-2">
                 Associated Payments ({selectedInvoice.payments.length})
               </h3>
               {selectedInvoice.payments.length === 0 ? (
@@ -357,12 +409,14 @@ export function AdminInvoicesPage() {
                       className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs"
                     >
                       <div>
-                        <p className="font-semibold text-slate-900">
+                        <p className="font-semibold text-[#0B1739]">
                           ₹{p.amount} ({p.paymentMode})
                         </p>
                         <p className="text-slate-500">
                           {new Date(p.paymentDate).toLocaleDateString()}
-                          {p.referenceNumber ? ` • Ref: ${p.referenceNumber}` : ""}
+                          {p.referenceNumber
+                            ? ` • Ref: ${p.referenceNumber}`
+                            : ""}
                         </p>
                       </div>
                     </div>
@@ -370,7 +424,7 @@ export function AdminInvoicesPage() {
                 </div>
               )}
             </div>
-          </div>
+          </Card>
         </div>
       )}
     </div>

@@ -6,13 +6,15 @@ import {
   type TenantInvoiceItem,
   type TenantLedgerEntry,
 } from "../lib/api";
+import { Badge, Button, Card, Table } from "../components/ui";
 
-const STATUS_BADGE: Record<InvoiceStatus, string> = {
-  UNPAID: "border-rose-200 bg-rose-50 text-rose-700",
-  PARTIALLY_PAID: "border-amber-200 bg-amber-50 text-amber-700",
-  PAID: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  OVERDUE: "border-red-300 bg-red-100 text-red-800",
-};
+const STATUS_BADGE: Record<InvoiceStatus, "danger" | "warning" | "success"> =
+  {
+    UNPAID: "danger",
+    PARTIALLY_PAID: "warning",
+    PAID: "success",
+    OVERDUE: "danger",
+  };
 
 export function TenantLedgerPage() {
   const { token } = useAuth();
@@ -61,22 +63,22 @@ export function TenantLedgerPage() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mx-auto max-w-6xl space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
             Rent &amp; Ledger
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             View your rent invoices, payment history, and account ledger
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 shadow-sm">
+        <Card className="px-4 py-2.5">
           <span className="text-xs text-slate-500">Current Balance: </span>
-          <span className="text-base font-bold text-slate-900">
+          <span className="text-base font-bold text-[#0B1739]">
             ₹{currentBalance}
           </span>
-        </div>
+        </Card>
       </div>
 
       {error && (
@@ -89,15 +91,15 @@ export function TenantLedgerPage() {
       )}
 
       {isLoading ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+        <Card className="p-6 text-sm text-slate-500">
           Loading rent and ledger...
-        </div>
+        </Card>
       ) : (
         <>
           {/* Rent Invoices */}
-          <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <Card className="overflow-hidden">
             <div className="border-b border-slate-200 px-6 py-4">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-[#0B1739]">
                 Rent Invoices
               </h2>
             </div>
@@ -106,68 +108,112 @@ export function TenantLedgerPage() {
                 No rent invoices found.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
-                    <tr>
-                      <th className="px-6 py-3">Month</th>
-                      <th className="px-6 py-3">Rent</th>
-                      <th className="px-6 py-3">Paid</th>
-                      <th className="px-6 py-3">Outstanding</th>
-                      <th className="px-6 py-3">Due Date</th>
-                      <th className="px-6 py-3">Status</th>
-                      <th className="px-6 py-3 text-right">Details</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    {invoices.map((inv) => {
-                      const rent = Number(inv.rentAmount);
-                      const paid = Number(inv.amountPaid);
-                      const outstanding = Math.max(0, rent - paid);
-                      return (
-                        <tr key={inv.id} className="hover:bg-slate-50/70">
-                          <td className="px-6 py-4 font-semibold text-slate-900">
+              <>
+                <div className="divide-y divide-slate-200 md:hidden">
+                  {invoices.map((inv) => {
+                    const rent = Number(inv.rentAmount);
+                    const paid = Number(inv.amountPaid);
+                    const outstanding = Math.max(0, rent - paid);
+                    return (
+                      <div key={inv.id} className="p-4 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="font-semibold text-[#0B1739]">
                             {inv.billingMonth}
-                          </td>
-                          <td className="px-6 py-4 text-slate-700">₹{rent}</td>
-                          <td className="px-6 py-4 text-slate-700">₹{paid}</td>
-                          <td className="px-6 py-4 font-semibold text-slate-900">
-                            ₹{outstanding}
-                          </td>
-                          <td className="px-6 py-4 text-slate-700">
-                            {new Date(inv.dueDate).toLocaleDateString()}
-                          </td>
-                          <td className="px-6 py-4">
-                            <span
-                              className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                                STATUS_BADGE[inv.status]
-                              }`}
-                            >
-                              {inv.status}
-                            </span>
-                          </td>
-                          <td className="px-6 py-4 text-right">
-                            <button
-                              type="button"
-                              onClick={() => setSelectedInvoice(inv)}
-                              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
-                            >
-                              View
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                          </span>
+                          <Badge tone={STATUS_BADGE[inv.status]}>
+                            {inv.status}
+                          </Badge>
+                        </div>
+                        <div className="flex justify-between text-xs text-slate-600">
+                          <span>
+                            Rent: ₹{rent} • Paid: ₹{paid}
+                          </span>
+                          <span className="font-bold text-[#0B1739]">
+                            Due: ₹{outstanding}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between pt-1">
+                          <span className="text-xs text-slate-500">
+                            Due {new Date(inv.dueDate).toLocaleDateString()}
+                          </span>
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => setSelectedInvoice(inv)}
+                          >
+                            View
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="hidden md:block">
+                  <Table>
+                    <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                      <tr>
+                        <th className="px-6 py-3">Month</th>
+                        <th className="px-6 py-3">Rent</th>
+                        <th className="px-6 py-3">Paid</th>
+                        <th className="px-6 py-3">Outstanding</th>
+                        <th className="px-6 py-3">Due Date</th>
+                        <th className="px-6 py-3">Status</th>
+                        <th className="px-6 py-3 text-right">Details</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {invoices.map((inv) => {
+                        const rent = Number(inv.rentAmount);
+                        const paid = Number(inv.amountPaid);
+                        const outstanding = Math.max(0, rent - paid);
+                        return (
+                          <tr key={inv.id} className="hover:bg-slate-50/70">
+                            <td className="px-6 py-4 font-semibold text-[#0B1739]">
+                              {inv.billingMonth}
+                            </td>
+                            <td className="px-6 py-4 text-slate-700">
+                              ₹{rent}
+                            </td>
+                            <td className="px-6 py-4 text-slate-700">
+                              ₹{paid}
+                            </td>
+                            <td className="px-6 py-4 font-semibold text-[#0B1739]">
+                              ₹{outstanding}
+                            </td>
+                            <td className="px-6 py-4 text-slate-700">
+                              {new Date(inv.dueDate).toLocaleDateString()}
+                            </td>
+                            <td className="px-6 py-4">
+                              <Badge tone={STATUS_BADGE[inv.status]}>
+                                {inv.status}
+                              </Badge>
+                            </td>
+                            <td className="px-6 py-4 text-right">
+                              <Button
+                                type="button"
+                                variant="secondary"
+                                size="sm"
+                                onClick={() => setSelectedInvoice(inv)}
+                              >
+                                View
+                              </Button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </Table>
+                </div>
+              </>
             )}
-          </section>
+          </Card>
 
           {/* Payment History */}
-          <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <Card className="overflow-hidden">
             <div className="border-b border-slate-200 px-6 py-4">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-[#0B1739]">
                 Approved Payment History
               </h2>
             </div>
@@ -176,47 +222,67 @@ export function TenantLedgerPage() {
                 No approved payments recorded yet.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
-                    <tr>
-                      <th className="px-6 py-3">Date</th>
-                      <th className="px-6 py-3">Month</th>
-                      <th className="px-6 py-3">Amount</th>
-                      <th className="px-6 py-3">Mode</th>
-                      <th className="px-6 py-3">Reference</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    {allPayments.map((p) => (
-                      <tr key={p.id}>
-                        <td className="px-6 py-4 text-slate-700">
-                          {new Date(p.paymentDate).toLocaleDateString()}
-                        </td>
-                        <td className="px-6 py-4 text-slate-700">
+              <>
+                <div className="divide-y divide-slate-200 md:hidden">
+                  {allPayments.map((p) => (
+                    <div key={p.id} className="p-4 flex justify-between text-xs">
+                      <div>
+                        <p className="font-semibold text-[#0B1739] text-sm">
+                          ₹{p.amount} ({p.paymentMode})
+                        </p>
+                        <p className="text-slate-500">
+                          {new Date(p.paymentDate).toLocaleDateString()} •{" "}
                           {p.billingMonth}
-                        </td>
-                        <td className="px-6 py-4 font-semibold text-slate-900">
-                          ₹{p.amount}
-                        </td>
-                        <td className="px-6 py-4 text-slate-700">
-                          {p.paymentMode}
-                        </td>
-                        <td className="px-6 py-4 font-mono text-xs text-slate-600">
-                          {p.referenceNumber || "—"}
-                        </td>
+                        </p>
+                      </div>
+                      <span className="font-mono text-slate-500">
+                        {p.referenceNumber || "—"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div className="hidden md:block">
+                  <Table>
+                    <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                      <tr>
+                        <th className="px-6 py-3">Date</th>
+                        <th className="px-6 py-3">Month</th>
+                        <th className="px-6 py-3">Amount</th>
+                        <th className="px-6 py-3">Mode</th>
+                        <th className="px-6 py-3">Reference</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {allPayments.map((p) => (
+                        <tr key={p.id}>
+                          <td className="px-6 py-4 text-slate-700">
+                            {new Date(p.paymentDate).toLocaleDateString()}
+                          </td>
+                          <td className="px-6 py-4 text-slate-700">
+                            {p.billingMonth}
+                          </td>
+                          <td className="px-6 py-4 font-semibold text-[#0B1739]">
+                            ₹{p.amount}
+                          </td>
+                          <td className="px-6 py-4 text-slate-700">
+                            {p.paymentMode}
+                          </td>
+                          <td className="px-6 py-4 font-mono text-xs text-slate-600">
+                            {p.referenceNumber || "—"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </Table>
+                </div>
+              </>
             )}
-          </section>
+          </Card>
 
           {/* Ledger Entries */}
-          <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <Card className="overflow-hidden">
             <div className="border-b border-slate-200 px-6 py-4">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-[#0B1739]">
                 Account Ledger
               </h2>
             </div>
@@ -225,72 +291,103 @@ export function TenantLedgerPage() {
                 No ledger entries yet.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
-                    <tr>
-                      <th className="px-6 py-3">Date</th>
-                      <th className="px-6 py-3">Description</th>
-                      <th className="px-6 py-3">Debit</th>
-                      <th className="px-6 py-3">Credit</th>
-                      <th className="px-6 py-3">Running Balance</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    {entries.map((entry) => (
-                      <tr key={entry.id}>
-                        <td className="px-6 py-4 text-slate-700">
-                          {new Date(entry.entryDate).toLocaleDateString()}
-                        </td>
-                        <td className="px-6 py-4 text-slate-900">
+              <>
+                <div className="divide-y divide-slate-200 md:hidden">
+                  {entries.map((entry) => (
+                    <div key={entry.id} className="p-4 space-y-1 text-xs">
+                      <div className="flex justify-between">
+                        <span className="font-semibold text-[#0B1739] text-sm">
                           {entry.description}
-                        </td>
-                        <td className="px-6 py-4 text-rose-700">
-                          {entry.debit > 0 ? `₹${entry.debit}` : "—"}
-                        </td>
-                        <td className="px-6 py-4 text-emerald-700">
-                          {entry.credit > 0 ? `₹${entry.credit}` : "—"}
-                        </td>
-                        <td className="px-6 py-4 font-semibold text-slate-900">
-                          ₹{entry.runningBalance}
-                        </td>
+                        </span>
+                        <span className="font-bold text-[#0B1739]">
+                          Bal: ₹{entry.runningBalance}
+                        </span>
+                      </div>
+                      <div className="flex justify-between text-slate-500">
+                        <span>
+                          {new Date(entry.entryDate).toLocaleDateString()}
+                        </span>
+                        <span>
+                          {entry.debit > 0 ? `+₹${entry.debit}` : ""}
+                          {entry.credit > 0 ? `-₹${entry.credit}` : ""}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="hidden md:block">
+                  <Table>
+                    <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                      <tr>
+                        <th className="px-6 py-3">Date</th>
+                        <th className="px-6 py-3">Description</th>
+                        <th className="px-6 py-3">Debit</th>
+                        <th className="px-6 py-3">Credit</th>
+                        <th className="px-6 py-3">Running Balance</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {entries.map((entry) => (
+                        <tr key={entry.id}>
+                          <td className="px-6 py-4 text-slate-700">
+                            {new Date(entry.entryDate).toLocaleDateString()}
+                          </td>
+                          <td className="px-6 py-4 text-[#0B1739]">
+                            {entry.description}
+                          </td>
+                          <td className="px-6 py-4 text-rose-700">
+                            {entry.debit > 0 ? `₹${entry.debit}` : "—"}
+                          </td>
+                          <td className="px-6 py-4 text-emerald-700">
+                            {entry.credit > 0 ? `₹${entry.credit}` : "—"}
+                          </td>
+                          <td className="px-6 py-4 font-semibold text-[#0B1739]">
+                            ₹{entry.runningBalance}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </Table>
+                </div>
+              </>
             )}
-          </section>
+          </Card>
         </>
       )}
 
-      {/* Invoice Details Modal */}
       {selectedInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4">
+          <Card className="w-full max-w-lg p-6 shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-[#0B1739]">
                   Invoice {selectedInvoice.billingMonth}
                 </h2>
                 <p className="text-xs text-slate-500">
                   Room {selectedInvoice.tenancy.room.roomNumber}
                 </p>
               </div>
-              <button
+              <Button
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={() => setSelectedInvoice(null)}
-                className="rounded-lg border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Close
-              </button>
+              </Button>
             </div>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <p>
-                Rent: <span className="font-semibold">₹{selectedInvoice.rentAmount}</span>
+                Rent:{" "}
+                <span className="font-semibold">
+                  ₹{selectedInvoice.rentAmount}
+                </span>
               </p>
               <p>
-                Paid: <span className="font-semibold">₹{selectedInvoice.amountPaid}</span>
+                Paid:{" "}
+                <span className="font-semibold">
+                  ₹{selectedInvoice.amountPaid}
+                </span>
               </p>
               <p>
                 Due Date:{" "}
@@ -299,10 +396,11 @@ export function TenantLedgerPage() {
                 </span>
               </p>
               <p>
-                Status: <span className="font-semibold">{selectedInvoice.status}</span>
+                Status:{" "}
+                <span className="font-semibold">{selectedInvoice.status}</span>
               </p>
             </div>
-          </div>
+          </Card>
         </div>
       )}
     </div>

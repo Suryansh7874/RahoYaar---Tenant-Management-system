@@ -5,11 +5,15 @@ import {
   type PaymentRequestStatus,
   type TenantPaymentItem,
 } from "../lib/api";
+import { Badge, Button, Card, Input, Select, Table } from "../components/ui";
 
-const STATUS_BADGE: Record<PaymentRequestStatus, string> = {
-  PENDING: "border-amber-200 bg-amber-50 text-amber-700",
-  APPROVED: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  REJECTED: "border-rose-200 bg-rose-50 text-rose-700",
+const STATUS_BADGE: Record<
+  PaymentRequestStatus,
+  "warning" | "success" | "danger"
+> = {
+  PENDING: "warning",
+  APPROVED: "success",
+  REJECTED: "danger",
 };
 
 type PaymentMode = "UPI" | "CASH" | "BANK_TRANSFER" | "OTHER";
@@ -54,9 +58,7 @@ export function TenantPaymentsPage() {
         setActiveTenancyId(paymentsRes.data[0].tenancyId);
       }
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Failed to load payments."
-      );
+      setError(err instanceof Error ? err.message : "Failed to load payments.");
     } finally {
       setIsLoading(false);
     }
@@ -113,9 +115,9 @@ export function TenantPaymentsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8">
+    <div className="mx-auto max-w-5xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
           Submit Payment
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -123,11 +125,12 @@ export function TenantPaymentsPage() {
         </p>
       </div>
 
-      {/* Payment Instructions */}
-      <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 text-sm text-indigo-900">
+      <Card className="border-blue-200 bg-blue-50/50 p-4 text-sm text-[#0B1739]">
         <p className="font-semibold">Payment Instructions</p>
-        <p className="mt-1 text-xs leading-relaxed">{paymentInstructions}</p>
-      </div>
+        <p className="mt-1 text-xs leading-relaxed text-slate-700">
+          {paymentInstructions}
+        </p>
+      </Card>
 
       {error && (
         <div
@@ -147,9 +150,8 @@ export function TenantPaymentsPage() {
         </div>
       )}
 
-      {/* Submission Form */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-base font-semibold text-slate-900 mb-4">
+      <Card className="p-6">
+        <h2 className="text-base font-semibold text-[#0B1739] mb-4">
           New Payment Request
         </h2>
         <form
@@ -158,96 +160,86 @@ export function TenantPaymentsPage() {
           noValidate
         >
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
               Amount (₹) *
             </label>
-            <input
+            <Input
               type="number"
               min="1"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="e.g. 6000"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               disabled={isSubmitting}
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
               Payment Date *
             </label>
-            <input
+            <Input
               type="date"
               value={paymentDate}
               onChange={(e) => setPaymentDate(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               disabled={isSubmitting}
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
               Payment Mode *
             </label>
-            <select
+            <Select
               value={paymentMode}
               onChange={(e) => setPaymentMode(e.target.value as PaymentMode)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
               disabled={isSubmitting}
             >
               <option value="UPI">UPI</option>
               <option value="CASH">CASH</option>
               <option value="BANK_TRANSFER">BANK_TRANSFER</option>
               <option value="OTHER">OTHER</option>
-            </select>
+            </Select>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
               UTR / Reference Number
             </label>
-            <input
+            <Input
               type="text"
               value={utrNumber}
               onChange={(e) => setUtrNumber(e.target.value)}
               placeholder="Optional for cash"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               disabled={isSubmitting}
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
               Remarks (optional)
             </label>
-            <input
+            <Input
               type="text"
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
               placeholder="e.g. Rent for March"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               disabled={isSubmitting}
             />
           </div>
 
           <div className="sm:col-span-2 flex justify-end">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 disabled:opacity-60"
-            >
+            <Button type="submit" disabled={isSubmitting}>
               {isSubmitting ? "Submitting..." : "Submit Payment"}
-            </button>
+            </Button>
           </div>
         </form>
-      </section>
+      </Card>
 
-      {/* Payment Request History */}
-      <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <Card className="overflow-hidden">
         <div className="border-b border-slate-200 px-6 py-4">
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-[#0B1739]">
             Payment Request History
           </h2>
         </div>
@@ -261,52 +253,70 @@ export function TenantPaymentsPage() {
             No payment requests submitted yet.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
-                <tr>
-                  <th className="px-6 py-3">Date</th>
-                  <th className="px-6 py-3">Amount</th>
-                  <th className="px-6 py-3">Mode</th>
-                  <th className="px-6 py-3">UTR</th>
-                  <th className="px-6 py-3">Status</th>
-                  <th className="px-6 py-3">Rejection Reason</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {payments.map((p) => (
-                  <tr key={p.id}>
-                    <td className="px-6 py-4 text-slate-700">
-                      {new Date(p.paymentDate).toLocaleDateString()}
-                    </td>
-                    <td className="px-6 py-4 font-semibold text-slate-900">
-                      ₹{p.amount}
-                    </td>
-                    <td className="px-6 py-4 text-slate-700">
-                      {p.paymentMode}
-                    </td>
-                    <td className="px-6 py-4 font-mono text-xs text-slate-600">
-                      {p.utrNumber || "—"}
-                    </td>
-                    <td className="px-6 py-4">
-                      <span
-                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                          STATUS_BADGE[p.status]
-                        }`}
-                      >
-                        {p.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-xs text-rose-700">
-                      {p.rejectionReason || "—"}
-                    </td>
+          <>
+            <div className="divide-y divide-slate-200 md:hidden">
+              {payments.map((p) => (
+                <div key={p.id} className="p-4 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-[#0B1739]">
+                      ₹{p.amount} ({p.paymentMode})
+                    </span>
+                    <Badge tone={STATUS_BADGE[p.status]}>{p.status}</Badge>
+                  </div>
+                  <div className="flex justify-between text-xs text-slate-500">
+                    <span>{new Date(p.paymentDate).toLocaleDateString()}</span>
+                    <span className="font-mono">{p.utrNumber || "—"}</span>
+                  </div>
+                  {p.rejectionReason && (
+                    <p className="text-xs text-rose-700">
+                      Reason: {p.rejectionReason}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden md:block">
+              <Table>
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                  <tr>
+                    <th className="px-6 py-3">Date</th>
+                    <th className="px-6 py-3">Amount</th>
+                    <th className="px-6 py-3">Mode</th>
+                    <th className="px-6 py-3">UTR</th>
+                    <th className="px-6 py-3">Status</th>
+                    <th className="px-6 py-3">Rejection Reason</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {payments.map((p) => (
+                    <tr key={p.id}>
+                      <td className="px-6 py-4 text-slate-700">
+                        {new Date(p.paymentDate).toLocaleDateString()}
+                      </td>
+                      <td className="px-6 py-4 font-semibold text-[#0B1739]">
+                        ₹{p.amount}
+                      </td>
+                      <td className="px-6 py-4 text-slate-700">
+                        {p.paymentMode}
+                      </td>
+                      <td className="px-6 py-4 font-mono text-xs text-slate-600">
+                        {p.utrNumber || "—"}
+                      </td>
+                      <td className="px-6 py-4">
+                        <Badge tone={STATUS_BADGE[p.status]}>{p.status}</Badge>
+                      </td>
+                      <td className="px-6 py-4 text-xs text-rose-700">
+                        {p.rejectionReason || "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            </div>
+          </>
         )}
-      </section>
+      </Card>
     </div>
   );
 }

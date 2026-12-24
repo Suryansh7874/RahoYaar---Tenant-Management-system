@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "../context/AuthContext";
 import { tenantApi } from "../lib/api";
+import { Button, Card, Input, Select } from "../components/ui";
 
 export function TenantProfilePage() {
   const { token } = useAuth();
@@ -50,9 +51,7 @@ export function TenantProfilePage() {
 
           const p = u.tenantProfile;
           if (p) {
-            setDateOfBirth(
-              p.dateOfBirth ? p.dateOfBirth.split("T")[0] : ""
-            );
+            setDateOfBirth(p.dateOfBirth ? p.dateOfBirth.split("T")[0] : "");
             setGender(p.gender || "");
             setCurrentAddress(p.currentAddress || "");
             setPermanentAddress(p.permanentAddress || "");
@@ -61,9 +60,7 @@ export function TenantProfilePage() {
             setCourse(p.course || "");
             setBranch(p.branch || "");
             setStudyYear(p.studyYear || "");
-            setGraduationYear(
-              p.graduationYear ? String(p.graduationYear) : ""
-            );
+            setGraduationYear(p.graduationYear ? String(p.graduationYear) : "");
             setExamPreparation(p.examPreparation || "");
             setCoachingName(p.coachingName || "");
 
@@ -150,7 +147,7 @@ export function TenantProfilePage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
           My Profile
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -177,281 +174,252 @@ export function TenantProfilePage() {
       )}
 
       {isLoading ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
-          Loading profile...
-        </div>
+        <Card className="p-6 text-sm text-slate-500">Loading profile...</Card>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Account Info (read-only) */}
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900 mb-4">
+          <Card className="p-6">
+            <h2 className="text-base font-semibold text-[#0B1739] mb-4">
               Account Information
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 text-sm">
               <div>
                 <span className="text-xs text-slate-500">Name</span>
-                <p className="font-semibold text-slate-900">{name}</p>
+                <p className="font-semibold text-[#0B1739]">{name}</p>
               </div>
               <div>
                 <span className="text-xs text-slate-500">Phone</span>
-                <p className="font-semibold text-slate-900">{phone}</p>
+                <p className="font-semibold text-[#0B1739]">{phone}</p>
               </div>
               <div>
                 <span className="text-xs text-slate-500">Email</span>
-                <p className="font-semibold text-slate-900">{email || "—"}</p>
+                <p className="font-semibold text-[#0B1739]">{email || "—"}</p>
               </div>
             </div>
-          </section>
+          </Card>
 
-          {/* Personal Details */}
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900 mb-4">
+          <Card className="p-6">
+            <h2 className="text-base font-semibold text-[#0B1739] mb-4">
               Personal Details
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Date of Birth
                 </label>
-                <input
+                <Input
                   type="date"
                   value={dateOfBirth}
                   onChange={(e) => setDateOfBirth(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Gender
                 </label>
-                <select
+                <Select
                   value={gender}
                   onChange={(e) => setGender(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                 >
                   <option value="">Select gender</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
                   <option value="Other">Other</option>
-                </select>
+                </Select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Current Address
                 </label>
-                <input
+                <Input
                   type="text"
                   value={currentAddress}
                   onChange={(e) => setCurrentAddress(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Permanent Address
                 </label>
-                <input
+                <Input
                   type="text"
                   value={permanentAddress}
                   onChange={(e) => setPermanentAddress(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
             </div>
-          </section>
+          </Card>
 
-          {/* Education & Exam Prep */}
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900 mb-4">
+          <Card className="p-6">
+            <h2 className="text-base font-semibold text-[#0B1739] mb-4">
               Education &amp; Exam Preparation
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Education Level
                 </label>
-                <input
+                <Input
                   type="text"
                   value={educationLevel}
                   onChange={(e) => setEducationLevel(e.target.value)}
                   placeholder="e.g. Undergraduate, Postgraduate"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   College Name
                 </label>
-                <input
+                <Input
                   type="text"
                   value={collegeName}
                   onChange={(e) => setCollegeName(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Course
                 </label>
-                <input
+                <Input
                   type="text"
                   value={course}
                   onChange={(e) => setCourse(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Branch
                 </label>
-                <input
+                <Input
                   type="text"
                   value={branch}
                   onChange={(e) => setBranch(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Current Year
                 </label>
-                <input
+                <Input
                   type="text"
                   value={studyYear}
                   onChange={(e) => setStudyYear(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Graduation Year
                 </label>
-                <input
+                <Input
                   type="number"
                   value={graduationYear}
                   onChange={(e) => setGraduationYear(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Exam Preparation
                 </label>
-                <input
+                <Input
                   type="text"
                   value={examPreparation}
                   onChange={(e) => setExamPreparation(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Coaching Name
                 </label>
-                <input
+                <Input
                   type="text"
                   value={coachingName}
                   onChange={(e) => setCoachingName(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
             </div>
-          </section>
+          </Card>
 
-          {/* Parent / Guardian Details */}
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900 mb-4">
+          <Card className="p-6">
+            <h2 className="text-base font-semibold text-[#0B1739] mb-4">
               Parent / Guardian Details
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Father's Name
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Father&apos;s Name
                 </label>
-                <input
+                <Input
                   type="text"
                   value={fatherName}
                   onChange={(e) => setFatherName(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Father's Phone
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Father&apos;s Phone
                 </label>
-                <input
+                <Input
                   type="tel"
                   value={fatherPhone}
                   onChange={(e) => setFatherPhone(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Mother's Name
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Mother&apos;s Name
                 </label>
-                <input
+                <Input
                   type="text"
                   value={motherName}
                   onChange={(e) => setMotherName(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Mother's Phone
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Mother&apos;s Phone
                 </label>
-                <input
+                <Input
                   type="tel"
                   value={motherPhone}
                   onChange={(e) => setMotherPhone(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Guardian's Name
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Guardian&apos;s Name
                 </label>
-                <input
+                <Input
                   type="text"
                   value={guardianName}
                   onChange={(e) => setGuardianName(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Guardian's Phone
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Guardian&apos;s Phone
                 </label>
-                <input
+                <Input
                   type="tel"
                   value={guardianPhone}
                   onChange={(e) => setGuardianPhone(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Parent/Guardian Permanent Address
                 </label>
-                <input
+                <Input
                   type="text"
                   value={parentPermanentAddress}
                   onChange={(e) => setParentPermanentAddress(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
             </div>
-          </section>
+          </Card>
 
           <div className="flex justify-end">
-            <button
-              type="submit"
-              disabled={isSaving}
-              className="rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 disabled:opacity-60"
-            >
+            <Button type="submit" disabled={isSaving}>
               {isSaving ? "Saving..." : "Save Profile"}
-            </button>
+            </Button>
           </div>
         </form>
       )}

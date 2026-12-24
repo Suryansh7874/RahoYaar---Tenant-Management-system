@@ -1,17 +1,27 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+} from "react";
 import { useAuth } from "../context/AuthContext";
 import {
   adminApi,
   type AdminPaymentRequest,
   type PaymentRequestStatus,
 } from "../lib/api";
+import { Badge, Button, Card, Table } from "../components/ui";
 
 type PaymentFilter = "ALL" | PaymentRequestStatus;
 
-const STATUS_BADGE: Record<PaymentRequestStatus, string> = {
-  PENDING: "border-amber-200 bg-amber-50 text-amber-700",
-  APPROVED: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  REJECTED: "border-rose-200 bg-rose-50 text-rose-700",
+const STATUS_BADGE: Record<
+  PaymentRequestStatus,
+  "warning" | "success" | "danger"
+> = {
+  PENDING: "warning",
+  APPROVED: "success",
+  REJECTED: "danger",
 };
 
 export function AdminPaymentsPage() {
@@ -23,11 +33,8 @@ export function AdminPaymentsPage() {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [actionId, setActionId] = useState<string | null>(null);
 
-  // Detail modal
   const [selectedRequest, setSelectedRequest] =
     useState<AdminPaymentRequest | null>(null);
-
-  // Reject modal
   const [rejectingRequest, setRejectingRequest] =
     useState<AdminPaymentRequest | null>(null);
   const [rejectionReason, setRejectionReason] = useState("");
@@ -116,7 +123,7 @@ export function AdminPaymentsPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
           Payment Management
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -152,23 +159,20 @@ export function AdminPaymentsPage() {
             { key: "REJECTED", label: "Rejected" },
           ] as Array<{ key: PaymentFilter; label: string }>
         ).map((tab) => (
-          <button
+          <Button
             key={tab.key}
             type="button"
+            size="sm"
+            variant={filter === tab.key ? "primary" : "secondary"}
             onClick={() => setFilter(tab.key)}
-            className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-              filter === tab.key
-                ? "bg-indigo-600 text-white"
-                : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
-            }`}
           >
             {tab.label}
-          </button>
+          </Button>
         ))}
       </div>
 
-      {/* Payments Table */}
-      <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      {/* Payments List */}
+      <Card className="overflow-hidden">
         {isLoading ? (
           <div className="p-6 text-sm text-slate-500">
             Loading payment requests...
@@ -178,98 +182,164 @@ export function AdminPaymentsPage() {
             No payment requests found for the selected filter.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
-                <tr>
-                  <th className="px-6 py-3">Tenant</th>
-                  <th className="px-6 py-3">Room</th>
-                  <th className="px-6 py-3">Amount</th>
-                  <th className="px-6 py-3">Date</th>
-                  <th className="px-6 py-3">Mode</th>
-                  <th className="px-6 py-3">UTR</th>
-                  <th className="px-6 py-3">Status</th>
-                  <th className="px-6 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {filteredRequests.map((reqItem) => (
-                  <tr key={reqItem.id} className="hover:bg-slate-50/70">
-                    <td className="px-6 py-4 font-medium text-slate-900">
-                      {reqItem.tenancy.tenant.name}
-                    </td>
-                    <td className="px-6 py-4 text-slate-700">
-                      Room {reqItem.tenancy.room.roomNumber}
-                    </td>
-                    <td className="px-6 py-4 font-semibold text-slate-900">
-                      ₹{reqItem.amount}
-                    </td>
-                    <td className="px-6 py-4 text-slate-700">
-                      {new Date(reqItem.paymentDate).toLocaleDateString()}
-                    </td>
-                    <td className="px-6 py-4 text-slate-700">
-                      {reqItem.paymentMode}
-                    </td>
-                    <td className="px-6 py-4 font-mono text-xs text-slate-600">
+          <>
+            {/* Mobile Cards */}
+            <div className="divide-y divide-slate-200 md:hidden">
+              {filteredRequests.map((reqItem) => (
+                <div key={reqItem.id} className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="font-semibold text-[#0B1739]">
+                        {reqItem.tenancy.tenant.name}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        Room {reqItem.tenancy.room.roomNumber} •{" "}
+                        {new Date(reqItem.paymentDate).toLocaleDateString()}
+                      </p>
+                    </div>
+                    <Badge tone={STATUS_BADGE[reqItem.status]}>
+                      {reqItem.status}
+                    </Badge>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-slate-600">
+                    <span className="font-bold text-sm text-[#0B1739]">
+                      ₹{reqItem.amount} ({reqItem.paymentMode})
+                    </span>
+                    <span className="font-mono">
                       {reqItem.utrNumber || "—"}
-                    </td>
-                    <td className="px-6 py-4">
-                      <span
-                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                          STATUS_BADGE[reqItem.status]
-                        }`}
-                      >
-                        {reqItem.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-right space-x-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedRequest(reqItem)}
-                        className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
-                      >
-                        View
-                      </button>
-                      {reqItem.status === "PENDING" && (
-                        <>
-                          <button
-                            type="button"
-                            disabled={actionId === reqItem.id}
-                            onClick={() => handleApprove(reqItem)}
-                            className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-100 disabled:opacity-60"
-                          >
-                            Approve
-                          </button>
-                          <button
-                            type="button"
-                            disabled={actionId === reqItem.id}
-                            onClick={() => {
-                              setRejectingRequest(reqItem);
-                              setRejectionReason("");
-                              setError(null);
-                            }}
-                            className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 disabled:opacity-60"
-                          >
-                            Reject
-                          </button>
-                        </>
-                      )}
-                    </td>
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setSelectedRequest(reqItem)}
+                    >
+                      View
+                    </Button>
+                    {reqItem.status === "PENDING" && (
+                      <>
+                        <Button
+                          type="button"
+                          size="sm"
+                          disabled={actionId === reqItem.id}
+                          onClick={() => handleApprove(reqItem)}
+                        >
+                          Approve
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="danger"
+                          size="sm"
+                          disabled={actionId === reqItem.id}
+                          onClick={() => {
+                            setRejectingRequest(reqItem);
+                            setRejectionReason("");
+                            setError(null);
+                          }}
+                        >
+                          Reject
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block">
+              <Table>
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                  <tr>
+                    <th className="px-6 py-3">Tenant</th>
+                    <th className="px-6 py-3">Room</th>
+                    <th className="px-6 py-3">Amount</th>
+                    <th className="px-6 py-3">Date</th>
+                    <th className="px-6 py-3">Mode</th>
+                    <th className="px-6 py-3">UTR</th>
+                    <th className="px-6 py-3">Status</th>
+                    <th className="px-6 py-3 text-right">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {filteredRequests.map((reqItem) => (
+                    <tr key={reqItem.id} className="hover:bg-slate-50/70">
+                      <td className="px-6 py-4 font-medium text-[#0B1739]">
+                        {reqItem.tenancy.tenant.name}
+                      </td>
+                      <td className="px-6 py-4 text-slate-700">
+                        Room {reqItem.tenancy.room.roomNumber}
+                      </td>
+                      <td className="px-6 py-4 font-semibold text-[#0B1739]">
+                        ₹{reqItem.amount}
+                      </td>
+                      <td className="px-6 py-4 text-slate-700">
+                        {new Date(reqItem.paymentDate).toLocaleDateString()}
+                      </td>
+                      <td className="px-6 py-4 text-slate-700">
+                        {reqItem.paymentMode}
+                      </td>
+                      <td className="px-6 py-4 font-mono text-xs text-slate-600">
+                        {reqItem.utrNumber || "—"}
+                      </td>
+                      <td className="px-6 py-4">
+                        <Badge tone={STATUS_BADGE[reqItem.status]}>
+                          {reqItem.status}
+                        </Badge>
+                      </td>
+                      <td className="px-6 py-4 text-right space-x-2">
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => setSelectedRequest(reqItem)}
+                        >
+                          View
+                        </Button>
+                        {reqItem.status === "PENDING" && (
+                          <>
+                            <Button
+                              type="button"
+                              size="sm"
+                              disabled={actionId === reqItem.id}
+                              onClick={() => handleApprove(reqItem)}
+                            >
+                              Approve
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="danger"
+                              size="sm"
+                              disabled={actionId === reqItem.id}
+                              onClick={() => {
+                                setRejectingRequest(reqItem);
+                                setRejectionReason("");
+                                setError(null);
+                              }}
+                            >
+                              Reject
+                            </Button>
+                          </>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            </div>
+          </>
         )}
-      </section>
+      </Card>
 
       {/* Detail Modal */}
       {selectedRequest && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4">
+          <Card className="w-full max-w-lg p-6 shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-[#0B1739]">
                   Payment Request Details
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -277,21 +347,26 @@ export function AdminPaymentsPage() {
                   {selectedRequest.tenancy.room.roomNumber}
                 </p>
               </div>
-              <button
+              <Button
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={() => setSelectedRequest(null)}
-                className="rounded-lg border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Close
-              </button>
+              </Button>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-sm">
               <p>
-                Amount: <span className="font-semibold">₹{selectedRequest.amount}</span>
+                Amount:{" "}
+                <span className="font-semibold">₹{selectedRequest.amount}</span>
               </p>
               <p>
-                Mode: <span className="font-semibold">{selectedRequest.paymentMode}</span>
+                Mode:{" "}
+                <span className="font-semibold">
+                  {selectedRequest.paymentMode}
+                </span>
               </p>
               <p>
                 Date:{" "}
@@ -300,7 +375,8 @@ export function AdminPaymentsPage() {
                 </span>
               </p>
               <p>
-                Status: <span className="font-semibold">{selectedRequest.status}</span>
+                Status:{" "}
+                <span className="font-semibold">{selectedRequest.status}</span>
               </p>
               <p className="col-span-2">
                 UTR / Reference:{" "}
@@ -320,15 +396,15 @@ export function AdminPaymentsPage() {
                 </p>
               )}
             </div>
-          </div>
+          </Card>
         </div>
       )}
 
       {/* Reject Modal */}
       {rejectingRequest && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4">
-            <h2 className="text-lg font-bold text-slate-900">
+          <Card className="w-full max-w-md p-6 shadow-xl space-y-4">
+            <h2 className="text-lg font-bold text-[#0B1739]">
               Reject Payment Request
             </h2>
             <p className="text-sm text-slate-600">
@@ -341,29 +417,31 @@ export function AdminPaymentsPage() {
                 value={rejectionReason}
                 onChange={(e) => setRejectionReason(e.target.value)}
                 placeholder="Enter rejection reason..."
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                 required
               />
               <div className="flex justify-end gap-2">
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="sm"
                   onClick={() => setRejectingRequest(null)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
                 >
                   Cancel
-                </button>
-                <button
+                </Button>
+                <Button
                   type="submit"
+                  variant="danger"
+                  size="sm"
                   disabled={actionId === rejectingRequest.id}
-                  className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-60"
                 >
                   {actionId === rejectingRequest.id
                     ? "Rejecting..."
                     : "Confirm Rejection"}
-                </button>
+                </Button>
               </div>
             </form>
-          </div>
+          </Card>
         </div>
       )}
     </div>
