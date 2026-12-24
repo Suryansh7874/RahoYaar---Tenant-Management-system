@@ -16,11 +16,18 @@ const app = express();
 // Security headers
 app.use(helmet());
 
+
 // Allow frontend requests
+const allowedOrigins: string[] = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL
+].filter((origin): origin is string => Boolean(origin));
+
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: allowedOrigins,
   credentials: true
 }));
+
 
 // Parse incoming JSON requests
 app.use(express.json());
