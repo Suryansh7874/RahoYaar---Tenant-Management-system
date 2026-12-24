@@ -16,6 +16,11 @@ import {
   submitPaymentRequest,
   getTenantPayments,
 } from "../controllers/payment.controller";
+import {
+  getTenantNotifications,
+  markNotificationRead,
+  markAllNotificationsRead,
+} from "../controllers/notification.controller";
 import { authenticate } from "../middleware/auth.middleware";
 import { uploadDocument } from "../middleware/upload.middleware";
 
@@ -39,5 +44,9 @@ router.get("/ledger", getTenantLedger);
 
 router.post("/payments", submitPaymentRequest);
 router.get("/payments", getTenantPayments);
+
+router.get("/notifications", getTenantNotifications);
+router.patch("/notifications/read-all", markAllNotificationsRead);
+router.patch("/notifications/:id/read", markNotificationRead);
 
 export default router;

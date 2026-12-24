@@ -248,3 +248,33 @@ export const updateRoom = async (req: Request, res: Response) => {
     });
   }
 };
+
+export const getPublicRoomAvailability = async (
+  _req: Request,
+  res: Response
+) => {
+  try {
+    const rooms = await prisma.room.findMany({
+      orderBy: { roomNumber: "asc" },
+      select: {
+        id: true,
+        roomNumber: true,
+        maxOccupancy: true,
+        currentOccupancy: true,
+        status: true,
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Room availability fetched successfully",
+      data: rooms,
+    });
+  } catch (error) {
+    console.error("Get public room availability error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch room availability",
+    });
+  }
+};

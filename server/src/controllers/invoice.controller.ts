@@ -50,6 +50,7 @@ export const generateInvoice = async (req: Request, res: Response) => {
       where: { id: tenancyId.trim() },
       select: {
         id: true,
+        tenantUserId: true,
         status: true,
         monthlyRent: true,
         rentDueDay: true,
@@ -89,6 +90,15 @@ export const generateInvoice = async (req: Request, res: Response) => {
           debit: tenancy.monthlyRent,
           credit: 0,
           description: `Rent for ${trimmedMonth}`,
+        },
+      });
+
+      await tx.notification.create({
+        data: {
+          userId: tenancy.tenantUserId,
+          type: "RENT_DUE",
+          title: "Rent Invoice Generated",
+          message: `Rent invoice of ₹${tenancy.monthlyRent} for ${trimmedMonth} has been generated.`,
         },
       });
 

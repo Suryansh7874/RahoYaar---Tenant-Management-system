@@ -282,6 +282,13 @@ export const approvePaymentRequest = async (req: Request, res: Response) => {
 
       const paymentRequest = await tx.paymentRequest.findUnique({
         where: { id },
+        include: {
+          tenancy: {
+            select: {
+              tenantUserId: true,
+            },
+          },
+        },
       });
 
       if (!paymentRequest) {
@@ -361,6 +368,15 @@ export const approvePaymentRequest = async (req: Request, res: Response) => {
         );
       }
 
+      await tx.notification.create({
+        data: {
+          userId: paymentRequest.tenancy.tenantUserId,
+          type: "PAYMENT_APPROVED",
+          title: "Payment Approved",
+          message: `Your payment of ₹${paymentRequest.amount} has been approved.`,
+        },
+      });
+
       return { paymentRequest, payments: createdPayments };
     });
 
@@ -397,35 +413,50 @@ export const rejectPaymentRequest = async (req: Request, res: Response) => {
       });
     }
 
-    const claimed = await prisma.paymentRequest.updateMany({
-      where: { id, status: "PENDING" },
-      data: {
-        status: "REJECTED",
-        reviewedAt: new Date(),
-        reviewedBy: req.user!.userId,
-        rejectionReason: rejectionReason.trim(),
-      },
-    });
-
-    if (claimed.count === 0) {
-      const existing = await prisma.paymentRequest.findUnique({
-        where: { id },
-        select: { id: true, status: true },
+    const updatedRequest = await prisma.$transaction(async (tx) => {
+      const claimed = await tx.paymentRequest.updateMany({
+        where: { id, status: "PENDING" },
+        data: {
+          status: "REJECTED",
+          reviewedAt: new Date(),
+          reviewedBy: req.user!.userId,
+          rejectionReason: rejectionReason.trim(),
+        },
       });
-      if (!existing) {
-        return res.status(404).json({
-          success: false,
-          message: "Payment request not found",
+
+      if (claimed.count === 0) {
+        const existing = await tx.paymentRequest.findUnique({
+          where: { id },
+          select: { id: true, status: true },
         });
+        if (!existing) {
+          throw new ApprovalError(404, "Payment request not found");
+        }
+        throw new ApprovalError(
+          409,
+          `Payment request is already ${existing.status}`
+        );
       }
-      return res.status(409).json({
-        success: false,
-        message: `Payment request is already ${existing.status}`,
-      });
-    }
 
-    const updatedRequest = await prisma.paymentRequest.findUnique({
-      where: { id },
+      const rejected = await tx.paymentRequest.findUniqueOrThrow({
+        where: { id },
+        include: {
+          tenancy: {
+            select: { tenantUserId: true },
+          },
+        },
+      });
+
+      await tx.notification.create({
+        data: {
+          userId: rejected.tenancy.tenantUserId,
+          type: "PAYMENT_REJECTED",
+          title: "Payment Rejected",
+          message: `Your payment of ₹${rejected.amount} was rejected. Reason: ${rejectionReason.trim()}`,
+        },
+      });
+
+      return rejected;
     });
 
     return res.status(200).json({
@@ -434,6 +465,13 @@ export const rejectPaymentRequest = async (req: Request, res: Response) => {
       data: updatedRequest,
     });
   } catch (error) {
+    if (error instanceof ApprovalError) {
+      return res.status(error.statusCode).json({
+        success: false,
+        message: error.message,
+      });
+    }
+
     console.error("Reject payment request error:", error);
     return res.status(500).json({
       success: false,
