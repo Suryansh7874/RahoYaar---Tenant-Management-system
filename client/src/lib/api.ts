@@ -127,4 +127,514 @@ export const adminApi = {
         Authorization: `Bearer ${token}`,
       },
     }),
+
+  createRoom: (
+    token: string,
+    payload: { roomNumber: string; maxOccupancy: number }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: PublicRoom;
+    }>("/api/admin/rooms", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    }),
+
+  updateRoom: (
+    token: string,
+    id: string,
+    payload: { roomNumber?: string; maxOccupancy?: number; status?: RoomStatus }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: PublicRoom;
+    }>(`/api/admin/rooms/${id}`, {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    }),
+
+  getTenants: (token: string, status?: "ACTIVE" | "COMPLETED" | "TERMINATED") =>
+    request<{
+      success: boolean;
+      message: string;
+      data: AdminTenant[];
+    }>(`/api/admin/tenants${status ? `?status=${status}` : ""}`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  createTenant: (
+    token: string,
+    payload: {
+      name: string;
+      phone: string;
+      email?: string;
+      roomId: string;
+      joiningDate: string;
+      occupancyCount: number;
+      monthlyRent?: number;
+      securityDeposit?: number;
+    }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: {
+        tenant: AuthUser;
+        temporaryCredentials: {
+          phone: string;
+          temporaryPassword: string;
+        };
+      };
+    }>("/api/admin/tenants", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    }),
+
+  updateTenant: (
+    token: string,
+    id: string,
+    payload: { name?: string; phone?: string; email?: string | null }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: AuthUser;
+    }>(`/api/admin/tenants/${id}`, {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    }),
+
+  endTenancy: (
+    token: string,
+    tenancyId: string,
+    payload?: { status?: "COMPLETED" | "TERMINATED"; leavingDate?: string }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>(`/api/admin/tenants/tenancies/${tenancyId}/end`, {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  getTenantDocuments: (token: string, tenantUserId: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: TenantDocumentItem[];
+    }>(`/api/admin/tenants/${tenantUserId}/documents`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  getTenantDocumentUrl: (token: string, tenantUserId: string, docId: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: { signedUrl: string; expiresIn: number };
+    }>(`/api/admin/tenants/${tenantUserId}/documents/${docId}/url`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  getInvoices: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: AdminInvoice[];
+    }>("/api/admin/invoices?limit=100", {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  generateInvoice: (
+    token: string,
+    payload: { tenancyId: string; billingMonth: string }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>("/api/admin/invoices/generate", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    }),
+
+  getPayments: (
+    token: string,
+    status?: "PENDING" | "APPROVED" | "REJECTED"
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: AdminPaymentRequest[];
+    }>(`/api/admin/payments${status ? `?status=${status}` : ""}`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  approvePayment: (token: string, id: string) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>(`/api/admin/payments/${id}/approve`, {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  rejectPayment: (token: string, id: string, rejectionReason: string) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>(`/api/admin/payments/${id}/reject`, {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ rejectionReason }),
+    }),
+
+  getNotifications: (token: string, unreadOnly = false) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: {
+        notifications: NotificationItem[];
+        unreadCount: number;
+      };
+    }>(`/api/admin/notifications?limit=100${unreadOnly ? "&unreadOnly=true" : ""}`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  markNotificationRead: (token: string, id: string) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>(`/api/admin/notifications/${id}/read`, {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  markAllNotificationsRead: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>("/api/admin/notifications/read-all", {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  getSettings: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: AdminSettingsData;
+    }>("/api/admin/settings", {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  updateSettings: (
+    token: string,
+    payload: {
+      payeeName?: string;
+      upiId?: string;
+      contactPhone?: string;
+      contactEmail?: string;
+    }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: AdminSettingsData;
+    }>("/api/admin/settings", {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    }),
 };
+
+export interface AdminSettingsData {
+  id: string;
+  upiId: string | null;
+  payeeName: string | null;
+  upiQrFileKey: string | null;
+  contactPhone: string | null;
+  contactEmail: string | null;
+}
+
+export interface TenantInvoiceItem {
+  id: string;
+  tenancyId: string;
+  billingMonth: string;
+  rentAmount: string;
+  amountPaid: string;
+  dueDate: string;
+  status: InvoiceStatus;
+  tenancy: {
+    id: string;
+    status: string;
+    room: {
+      id: string;
+      roomNumber: string;
+    };
+  };
+}
+
+export interface TenantPaymentItem {
+  id: string;
+  tenancyId: string;
+  amount: string;
+  paymentDate: string;
+  paymentMode: "UPI" | "CASH" | "BANK_TRANSFER" | "OTHER";
+  utrNumber: string | null;
+  remarks: string | null;
+  status: PaymentRequestStatus;
+  createdAt: string;
+  tenancy: {
+    id: string;
+    room: {
+      id: string;
+      roomNumber: string;
+    };
+  };
+}
+
+export const tenantApi = {
+  getProfile: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: {
+        id: string;
+        name: string;
+        phone: string;
+        email: string | null;
+      };
+    }>("/api/tenant/profile", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  getInvoices: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: TenantInvoiceItem[];
+    }>("/api/tenant/invoices?limit=10", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  getLedger: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: {
+        currentBalance: number;
+      };
+    }>("/api/tenant/ledger?limit=10", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  getPayments: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: TenantPaymentItem[];
+    }>("/api/tenant/payments", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  getNotifications: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: {
+        notifications: NotificationItem[];
+        unreadCount: number;
+      };
+    }>("/api/tenant/notifications?limit=10", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+};
+
+export interface NotificationItem {
+  id: string;
+  userId: string;
+  type: string;
+  title: string;
+  message: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export type PaymentRequestStatus = "PENDING" | "APPROVED" | "REJECTED";
+
+export interface AdminPaymentRequest {
+  id: string;
+  tenancyId: string;
+  amount: string;
+  paymentDate: string;
+  paymentMode: "UPI" | "CASH" | "BANK_TRANSFER" | "OTHER";
+  utrNumber: string | null;
+  remarks: string | null;
+  status: PaymentRequestStatus;
+  reviewedAt: string | null;
+  reviewedBy: string | null;
+  rejectionReason: string | null;
+  createdAt: string;
+  tenancy: {
+    id: string;
+    status: string;
+    tenant: {
+      id: string;
+      name: string;
+      phone: string;
+      email: string | null;
+    };
+    room: {
+      id: string;
+      roomNumber: string;
+    };
+  };
+}
+
+export type InvoiceStatus = "UNPAID" | "PARTIALLY_PAID" | "PAID" | "OVERDUE";
+
+export interface AdminInvoice {
+  id: string;
+  tenancyId: string;
+  billingMonth: string;
+  rentAmount: string;
+  amountPaid: string;
+  dueDate: string;
+  status: InvoiceStatus;
+  tenancy: {
+    id: string;
+    status: string;
+    tenant: {
+      id: string;
+      name: string;
+      phone: string;
+      email: string | null;
+    };
+    room: {
+      id: string;
+      roomNumber: string;
+    };
+  };
+  payments: Array<{
+    id: string;
+    amount: string;
+    paymentDate: string;
+    paymentMode: string;
+    referenceNumber: string | null;
+  }>;
+}
+
+export interface TenantDocumentItem {
+  id: string;
+  documentType: "PROFILE_PHOTO" | "AADHAAR";
+  fileName: string;
+  mimeType: string;
+  fileSize: number;
+  createdAt: string;
+}
+
+export interface AdminTenant {
+  id: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  role: UserRole;
+  status: string;
+  createdAt: string;
+  tenantProfile: {
+    id: string;
+    dateOfBirth: string | null;
+    gender: string | null;
+    currentAddress: string | null;
+    permanentAddress: string | null;
+    educationLevel: string | null;
+    collegeName: string | null;
+    course: string | null;
+    branch: string | null;
+    studyYear: string | null;
+    graduationYear: number | null;
+    examPreparation: string | null;
+    coachingName: string | null;
+    parentDetails: {
+      fatherName: string | null;
+      fatherPhone: string | null;
+      motherName: string | null;
+      motherPhone: string | null;
+      guardianName: string | null;
+      guardianPhone: string | null;
+      permanentAddress: string | null;
+    } | null;
+  } | null;
+  tenancies: Array<{
+    id: string;
+    joiningDate: string;
+    leavingDate: string | null;
+    occupancyCount: number;
+    monthlyRent: string;
+    rentDueDay: number;
+    status: "ACTIVE" | "COMPLETED" | "TERMINATED";
+    room: PublicRoom;
+    securityDeposit: {
+      id: string;
+      amount: string;
+      amountPaid: string;
+      amountRefunded: string;
+      notes: string | null;
+    } | null;
+  }>;
+}

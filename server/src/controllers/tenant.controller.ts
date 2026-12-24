@@ -356,6 +356,7 @@ export const getTenants = async (req: Request, res: Response) => {
             graduationYear: true,
             examPreparation: true,
             coachingName: true,
+            parentDetails: true,
           },
         },
         tenancies: {
@@ -402,6 +403,202 @@ export const getTenants = async (req: Request, res: Response) => {
     return res.status(500).json({
       success: false,
       message: "Failed to fetch tenants",
+    });
+  }
+};
+
+export const updateTenant = async (req: Request, res: Response) => {
+  try {
+    const id = req.params.id as string;
+    const { name, phone, email } = req.body;
+
+    const existing = await prisma.user.findFirst({
+      where: { id, role: "TENANT" },
+      select: { id: true, phone: true, email: true },
+    });
+
+    if (!existing) {
+      return res.status(404).json({
+        success: false,
+        message: "Tenant not found",
+      });
+    }
+
+    const updateData: {
+      name?: string;
+      phone?: string;
+      email?: string | null;
+    } = {};
+
+    if (name !== undefined) {
+      if (typeof name !== "string" || !name.trim()) {
+        return res.status(400).json({
+          success: false,
+          message: "name must be a non-empty string",
+        });
+      }
+      updateData.name = name.trim();
+    }
+
+    if (phone !== undefined) {
+      if (typeof phone !== "string" || !phone.trim()) {
+        return res.status(400).json({
+          success: false,
+          message: "phone must be a non-empty string",
+        });
+      }
+      const trimmedPhone = phone.trim();
+      if (trimmedPhone !== existing.phone) {
+        const dup = await prisma.user.findUnique({
+          where: { phone: trimmedPhone },
+        });
+        if (dup) {
+          return res.status(409).json({
+            success: false,
+            message: "A user with this phone number already exists",
+          });
+        }
+      }
+      updateData.phone = trimmedPhone;
+    }
+
+    if (email !== undefined) {
+      if (email === null || (typeof email === "string" && !email.trim())) {
+        updateData.email = null;
+      } else if (typeof email === "string") {
+        const trimmedEmail = email.trim();
+        if (trimmedEmail !== existing.email) {
+          const dup = await prisma.user.findUnique({
+            where: { email: trimmedEmail },
+          });
+          if (dup) {
+            return res.status(409).json({
+              success: false,
+              message: "A user with this email already exists",
+            });
+          }
+        }
+        updateData.email = trimmedEmail;
+      } else {
+        return res.status(400).json({
+          success: false,
+          message: "email must be a string or null",
+        });
+      }
+    }
+
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "No valid fields provided for update",
+      });
+    }
+
+    const updated = await prisma.user.update({
+      where: { id },
+      data: updateData,
+      select: {
+        id: true,
+        name: true,
+        phone: true,
+        email: true,
+        role: true,
+        status: true,
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Tenant updated successfully",
+      data: updated,
+    });
+  } catch (error) {
+    console.error("Update tenant error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update tenant",
+    });
+  }
+};
+
+export const endTenancy = async (req: Request, res: Response) => {
+  try {
+    const tenancyId = req.params.tenancyId as string;
+    const { status, leavingDate } = req.body;
+
+    const endStatus: TenancyStatus =
+      status === "TERMINATED" ? "TERMINATED" : "COMPLETED";
+    const parsedLeavingDate = leavingDate ? new Date(leavingDate) : new Date();
+
+    if (Number.isNaN(parsedLeavingDate.getTime())) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid leavingDate",
+      });
+    }
+
+    const result = await prisma.$transaction(async (tx) => {
+      const tenancy = await tx.tenancy.findUnique({
+        where: { id: tenancyId },
+        include: { room: true },
+      });
+
+      if (!tenancy) {
+        return { error: { status: 404, message: "Tenancy not found" } };
+      }
+
+      if (tenancy.status !== "ACTIVE") {
+        return {
+          error: { status: 400, message: "Tenancy is already ended" },
+        };
+      }
+
+      const updatedTenancy = await tx.tenancy.update({
+        where: { id: tenancy.id },
+        data: {
+          status: endStatus,
+          leavingDate: parsedLeavingDate,
+        },
+      });
+
+      const newOccupancy = Math.max(
+        0,
+        tenancy.room.currentOccupancy - tenancy.occupancyCount
+      );
+
+      await tx.room.update({
+        where: { id: tenancy.roomId },
+        data: {
+          currentOccupancy: newOccupancy,
+          status:
+            tenancy.room.status === "MAINTENANCE"
+              ? "MAINTENANCE"
+              : newOccupancy === 0
+              ? "AVAILABLE"
+              : "OCCUPIED",
+        },
+      });
+
+      return { updatedTenancy };
+    });
+
+    if ("error" in result && result.error) {
+      return res.status(result.error.status).json({
+        success: false,
+        message: result.error.message,
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Tenancy ended successfully",
+      data: result.updatedTenancy,
+    });
+  } catch (error) {
+    console.error("End tenancy error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to end tenancy",
     });
   }
 };

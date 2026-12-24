@@ -7,6 +7,12 @@ import { ResetPasswordPage } from "./pages/ResetPasswordPage";
 import { LandingPage } from "./pages/LandingPage";
 import { AdminLayout } from "./components/AdminLayout";
 import { AdminDashboardPage } from "./pages/AdminDashboardPage";
+import { AdminRoomsPage } from "./pages/AdminRoomsPage";
+import { AdminTenantsPage } from "./pages/AdminTenantsPage";
+import { AdminInvoicesPage } from "./pages/AdminInvoicesPage";
+import { AdminPaymentsPage } from "./pages/AdminPaymentsPage";
+import { AdminNotificationsPage } from "./pages/AdminNotificationsPage";
+import { AdminSettingsPage } from "./pages/AdminSettingsPage";
 
 function RoleHomePlaceholder({ title }: { title: string }) {
   const { user, logout } = useAuth();
@@ -28,17 +34,6 @@ function RoleHomePlaceholder({ title }: { title: string }) {
   );
 }
 
-function AdminSectionPlaceholder({ title }: { title: string }) {
-  return (
-    <div className="mx-auto max-w-4xl rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-      <h1 className="text-xl font-bold text-slate-900">{title}</h1>
-      <p className="mt-2 text-sm text-slate-600">
-        This section will be implemented in a future update.
-      </p>
-    </div>
-  );
-}
-
 export function App() {
   return (
     <BrowserRouter>
@@ -52,30 +47,15 @@ export function App() {
           <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboardPage />} />
-              <Route
-                path="rooms"
-                element={<AdminSectionPlaceholder title="Rooms Management" />}
-              />
-              <Route
-                path="tenants"
-                element={<AdminSectionPlaceholder title="Tenants Management" />}
-              />
-              <Route
-                path="invoices"
-                element={<AdminSectionPlaceholder title="Rent & Invoices" />}
-              />
-              <Route
-                path="payments"
-                element={<AdminSectionPlaceholder title="Payments" />}
-              />
+              <Route path="rooms" element={<AdminRoomsPage />} />
+              <Route path="tenants" element={<AdminTenantsPage />} />
+              <Route path="invoices" element={<AdminInvoicesPage />} />
+              <Route path="payments" element={<AdminPaymentsPage />} />
               <Route
                 path="notifications"
-                element={<AdminSectionPlaceholder title="Notifications" />}
+                element={<AdminNotificationsPage />}
               />
-              <Route
-                path="settings"
-                element={<AdminSectionPlaceholder title="Settings" />}
-              />
+              <Route path="settings" element={<AdminSettingsPage />} />
             </Route>
           </Route>
 
