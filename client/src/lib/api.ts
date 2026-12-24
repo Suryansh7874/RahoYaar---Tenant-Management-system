@@ -422,6 +422,26 @@ export interface TenantInvoiceItem {
       roomNumber: string;
     };
   };
+  payments?: Array<{
+    id: string;
+    amount: string;
+    paymentDate: string;
+    paymentMode: string;
+    referenceNumber: string | null;
+  }>;
+}
+
+export interface TenantLedgerEntry {
+  id: string;
+  tenancyId: string;
+  paymentId: string | null;
+  entryType: string;
+  debit: number;
+  credit: number;
+  description: string;
+  entryDate: string;
+  createdAt: string;
+  runningBalance: number;
 }
 
 export interface TenantPaymentItem {
@@ -433,6 +453,7 @@ export interface TenantPaymentItem {
   utrNumber: string | null;
   remarks: string | null;
   status: PaymentRequestStatus;
+  rejectionReason?: string | null;
   createdAt: string;
   tenancy: {
     id: string;
@@ -443,18 +464,104 @@ export interface TenantPaymentItem {
   };
 }
 
+export interface TenantProfileData {
+  id: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  tenantProfile: {
+    id: string;
+    dateOfBirth: string | null;
+    gender: string | null;
+    currentAddress: string | null;
+    permanentAddress: string | null;
+    educationLevel: string | null;
+    collegeName: string | null;
+    course: string | null;
+    branch: string | null;
+    studyYear: string | null;
+    graduationYear: number | null;
+    examPreparation: string | null;
+    coachingName: string | null;
+    parentDetails: {
+      fatherName: string | null;
+      fatherPhone: string | null;
+      motherName: string | null;
+      motherPhone: string | null;
+      guardianName: string | null;
+      guardianPhone: string | null;
+      permanentAddress: string | null;
+    } | null;
+  } | null;
+}
+
 export const tenantApi = {
   getProfile: (token: string) =>
     request<{
       success: boolean;
       message: string;
-      data: {
-        id: string;
-        name: string;
-        phone: string;
-        email: string | null;
-      };
+      data: TenantProfileData;
     }>("/api/tenant/profile", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  updateProfile: (token: string, payload: Record<string, unknown>) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>("/api/tenant/profile", {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    }),
+
+  getDocuments: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: TenantDocumentItem[];
+    }>("/api/tenant/documents", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  uploadDocument: async (
+    token: string,
+    type: "PROFILE_PHOTO" | "AADHAAR",
+    file: File
+  ) => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch(
+      `${API_BASE_URL}/api/tenant/documents/${type}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      }
+    );
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to upload document");
+    }
+    return data as {
+      success: boolean;
+      message: string;
+      data: TenantDocumentItem;
+    };
+  },
+
+  getDocumentUrl: (token: string, docId: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: { signedUrl: string; expiresIn: number };
+    }>(`/api/tenant/documents/${docId}/url`, {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     }),
@@ -475,8 +582,9 @@ export const tenantApi = {
       message: string;
       data: {
         currentBalance: number;
+        entries: TenantLedgerEntry[];
       };
-    }>("/api/tenant/ledger?limit=10", {
+    }>("/api/tenant/ledger?limit=50", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     }),
@@ -491,7 +599,28 @@ export const tenantApi = {
       headers: { Authorization: `Bearer ${token}` },
     }),
 
-  getNotifications: (token: string) =>
+  submitPayment: (
+    token: string,
+    payload: {
+      tenancyId: string;
+      amount: number;
+      paymentDate: string;
+      paymentMode: "UPI" | "CASH" | "BANK_TRANSFER" | "OTHER";
+      utrNumber?: string;
+      remarks?: string;
+    }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: TenantPaymentItem;
+    }>("/api/tenant/payments", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    }),
+
+  getNotifications: (token: string, unreadOnly = false) =>
     request<{
       success: boolean;
       message: string;
@@ -499,8 +628,29 @@ export const tenantApi = {
         notifications: NotificationItem[];
         unreadCount: number;
       };
-    }>("/api/tenant/notifications?limit=10", {
-      method: "GET",
+    }>(
+      `/api/tenant/notifications?limit=50${unreadOnly ? "&unreadOnly=true" : ""}`,
+      {
+        method: "GET",
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    ),
+
+  markNotificationRead: (token: string, id: string) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>(`/api/tenant/notifications/${id}/read`, {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  markAllNotificationsRead: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>("/api/tenant/notifications/read-all", {
+      method: "PATCH",
       headers: { Authorization: `Bearer ${token}` },
     }),
 };

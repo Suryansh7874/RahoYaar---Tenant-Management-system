@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { LoginPage } from "./pages/LoginPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
@@ -13,26 +13,13 @@ import { AdminInvoicesPage } from "./pages/AdminInvoicesPage";
 import { AdminPaymentsPage } from "./pages/AdminPaymentsPage";
 import { AdminNotificationsPage } from "./pages/AdminNotificationsPage";
 import { AdminSettingsPage } from "./pages/AdminSettingsPage";
-
-function RoleHomePlaceholder({ title }: { title: string }) {
-  const { user, logout } = useAuth();
-  return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm border border-slate-200 text-center">
-        <h1 className="text-xl font-bold text-slate-900">{title}</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Signed in as {user?.name} ({user?.role})
-        </p>
-        <button
-          onClick={logout}
-          className="mt-6 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
-        >
-          Sign out
-        </button>
-      </div>
-    </div>
-  );
-}
+import { TenantLayout } from "./components/TenantLayout";
+import { TenantDashboardPage } from "./pages/TenantDashboardPage";
+import { TenantProfilePage } from "./pages/TenantProfilePage";
+import { TenantDocumentsPage } from "./pages/TenantDocumentsPage";
+import { TenantLedgerPage } from "./pages/TenantLedgerPage";
+import { TenantPaymentsPage } from "./pages/TenantPaymentsPage";
+import { TenantNotificationsPage } from "./pages/TenantNotificationsPage";
 
 export function App() {
   return (
@@ -60,10 +47,17 @@ export function App() {
           </Route>
 
           <Route element={<ProtectedRoute allowedRoles={["TENANT"]} />}>
-            <Route
-              path="/tenant"
-              element={<RoleHomePlaceholder title="Tenant Portal" />}
-            />
+            <Route path="/tenant" element={<TenantLayout />}>
+              <Route index element={<TenantDashboardPage />} />
+              <Route path="profile" element={<TenantProfilePage />} />
+              <Route path="documents" element={<TenantDocumentsPage />} />
+              <Route path="ledger" element={<TenantLedgerPage />} />
+              <Route path="payments" element={<TenantPaymentsPage />} />
+              <Route
+                path="notifications"
+                element={<TenantNotificationsPage />}
+              />
+            </Route>
           </Route>
 
           <Route path="*" element={<Navigate to="/login" replace />} />
