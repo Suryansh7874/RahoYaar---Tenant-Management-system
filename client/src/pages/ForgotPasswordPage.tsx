@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { authApi } from "../lib/api";
+import { ThemeToggle } from "../context/ThemeContext";
 import { Button, Card, Input } from "../components/ui";
 
 export function ForgotPasswordPage() {
@@ -36,19 +37,22 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4 py-10">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-10">
+      <div className="fixed top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <Link
             to="/"
-            className="text-2xl font-extrabold tracking-tight text-[#0B1739]"
+            className="text-2xl font-extrabold tracking-tight text-[#0B1739] dark:text-white"
           >
-            Raho<span className="text-blue-600">Yaar</span>
+            Raho<span className="text-blue-600 dark:text-blue-400">Yaar</span>
           </Link>
-          <h1 className="mt-4 text-xl font-bold text-slate-900">
+          <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
             Forgot Password
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Enter your registered email to receive a password reset link
           </p>
         </div>

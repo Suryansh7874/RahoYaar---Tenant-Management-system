@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { ThemeToggle } from "../context/ThemeContext";
 import { Button, Card, Input } from "../components/ui";
 
 export function LoginPage() {
@@ -41,16 +42,19 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4 py-10">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-10">
+      <div className="fixed top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <Link
             to="/"
-            className="text-2xl font-extrabold tracking-tight text-[#0B1739]"
+            className="text-2xl font-extrabold tracking-tight text-[#0B1739] dark:text-white"
           >
-            Raho<span className="text-blue-600">Yaar</span>
+            Raho<span className="text-blue-600 dark:text-blue-400">Yaar</span>
           </Link>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             Sign in to your tenant or admin account
           </p>
         </div>

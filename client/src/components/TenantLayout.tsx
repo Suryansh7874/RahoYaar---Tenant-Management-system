@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { ThemeToggle } from "../context/ThemeContext";
 
 const TENANT_NAV_ITEMS = [
   { label: "Dashboard", to: "/tenant", end: true },
@@ -22,19 +23,22 @@ export function TenantLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col md:flex-row">
       {/* Mobile top bar */}
       <header className="flex items-center justify-between border-b border-slate-800 bg-[#0B1739] px-4 py-3 text-white md:hidden">
         <span className="text-lg font-bold tracking-tight text-white">
           Raho<span className="text-blue-400">Yaar</span>
         </span>
-        <button
-          type="button"
-          onClick={() => setSidebarOpen((prev) => !prev)}
-          className="rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800"
-        >
-          {sidebarOpen ? "Close" : "Menu"}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setSidebarOpen((prev) => !prev)}
+            className="rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800"
+          >
+            {sidebarOpen ? "Close" : "Menu"}
+          </button>
+        </div>
       </header>
 
       {/* Deep Navy Sidebar */}
@@ -44,13 +48,16 @@ export function TenantLayout() {
         } md:flex md:w-64 md:shrink-0 md:flex-col md:justify-between bg-[#0B1739] text-slate-200 border-r border-slate-800`}
       >
         <div className="p-6">
-          <div className="hidden md:block mb-8">
-            <span className="text-xl font-bold tracking-tight text-white">
-              Raho<span className="text-blue-400">Yaar</span>
-            </span>
-            <p className="mt-1 text-xs font-medium text-blue-300/80">
-              Tenant Portal
-            </p>
+          <div className="hidden md:flex md:items-center md:justify-between mb-8">
+            <div>
+              <span className="text-xl font-bold tracking-tight text-white">
+                Raho<span className="text-blue-400">Yaar</span>
+              </span>
+              <p className="mt-1 text-xs font-medium text-blue-300/80">
+                Tenant Portal
+              </p>
+            </div>
+            <ThemeToggle />
           </div>
 
           <nav className="space-y-1">
