@@ -1,0 +1,43 @@
+import { Router } from "express";
+import {
+  getTenantProfile,
+  updateTenantProfile,
+} from "../controllers/tenantProfile.controller";
+import {
+  uploadTenantDocument,
+  listOwnDocuments,
+  getOwnDocumentUrl,
+} from "../controllers/document.controller";
+import {
+  getTenantInvoices,
+  getTenantLedger,
+} from "../controllers/invoice.controller";
+import {
+  submitPaymentRequest,
+  getTenantPayments,
+} from "../controllers/payment.controller";
+import { authenticate } from "../middleware/auth.middleware";
+import { uploadDocument } from "../middleware/upload.middleware";
+
+const router = Router();
+
+router.use(authenticate);
+
+router.get("/profile", getTenantProfile);
+router.patch("/profile", updateTenantProfile);
+
+router.post(
+  "/documents/:type",
+  uploadDocument.single("file"),
+  uploadTenantDocument
+);
+router.get("/documents", listOwnDocuments);
+router.get("/documents/:id/url", getOwnDocumentUrl);
+
+router.get("/invoices", getTenantInvoices);
+router.get("/ledger", getTenantLedger);
+
+router.post("/payments", submitPaymentRequest);
+router.get("/payments", getTenantPayments);
+
+export default router;

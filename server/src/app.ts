@@ -3,6 +3,12 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import authRoutes from "./routes/auth.routes";
+import adminRoutes from "./routes/admin.routes";
+import roomRoutes from "./routes/room.routes";
+import tenantRoutes from "./routes/tenant.routes";
+import tenantProfileRoutes from "./routes/tenantProfile.routes";
+import invoiceRoutes from "./routes/invoice.routes";
+import paymentRoutes from "./routes/payment.routes";
 
 const app = express();
 
@@ -18,6 +24,12 @@ app.use(cors({
 // Parse incoming JSON requests
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/admin/rooms", roomRoutes);
+app.use("/api/admin/tenants", tenantRoutes);
+app.use("/api/tenant", tenantProfileRoutes);
+app.use("/api/admin/invoices", invoiceRoutes);
+app.use("/api/admin/payments", paymentRoutes);
 
 // Health check API
 app.get("/api/health", (req, res) => {

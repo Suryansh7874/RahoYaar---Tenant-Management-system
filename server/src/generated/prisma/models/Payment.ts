@@ -261,11 +261,11 @@ export type PaymentOrderByWithRelationInput = {
 
 export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  paymentRequestId?: string
   AND?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
   OR?: Prisma.PaymentWhereInput[]
   NOT?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
   invoiceId?: Prisma.StringNullableFilter<"Payment"> | string | null
+  paymentRequestId?: Prisma.StringNullableFilter<"Payment"> | string | null
   amount?: Prisma.DecimalFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentDate?: Prisma.DateTimeFilter<"Payment"> | Date | string
   paymentMode?: Prisma.EnumPaymentModeFilter<"Payment"> | $Enums.PaymentMode
@@ -274,7 +274,7 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   invoice?: Prisma.XOR<Prisma.RentInvoiceNullableScalarRelationFilter, Prisma.RentInvoiceWhereInput> | null
   paymentRequest?: Prisma.XOR<Prisma.PaymentRequestNullableScalarRelationFilter, Prisma.PaymentRequestWhereInput> | null
   ledgerEntry?: Prisma.XOR<Prisma.LedgerEntryNullableScalarRelationFilter, Prisma.LedgerEntryWhereInput> | null
-}, "id" | "paymentRequestId">
+}, "id">
 
 export type PaymentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -314,7 +314,7 @@ export type PaymentCreateInput = {
   referenceNumber?: string | null
   createdAt?: Date | string
   invoice?: Prisma.RentInvoiceCreateNestedOneWithoutPaymentsInput
-  paymentRequest?: Prisma.PaymentRequestCreateNestedOneWithoutPaymentInput
+  paymentRequest?: Prisma.PaymentRequestCreateNestedOneWithoutPaymentsInput
   ledgerEntry?: Prisma.LedgerEntryCreateNestedOneWithoutPaymentInput
 }
 
@@ -338,7 +338,7 @@ export type PaymentUpdateInput = {
   referenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoice?: Prisma.RentInvoiceUpdateOneWithoutPaymentsNestedInput
-  paymentRequest?: Prisma.PaymentRequestUpdateOneWithoutPaymentNestedInput
+  paymentRequest?: Prisma.PaymentRequestUpdateOneWithoutPaymentsNestedInput
   ledgerEntry?: Prisma.LedgerEntryUpdateOneWithoutPaymentNestedInput
 }
 
@@ -395,11 +395,6 @@ export type PaymentOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type PaymentNullableScalarRelationFilter = {
-  is?: Prisma.PaymentWhereInput | null
-  isNot?: Prisma.PaymentWhereInput | null
-}
-
 export type PaymentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
@@ -439,6 +434,11 @@ export type PaymentMinOrderByAggregateInput = {
 
 export type PaymentSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+}
+
+export type PaymentNullableScalarRelationFilter = {
+  is?: Prisma.PaymentWhereInput | null
+  isNot?: Prisma.PaymentWhereInput | null
 }
 
 export type PaymentCreateNestedManyWithoutInvoiceInput = {
@@ -483,36 +483,46 @@ export type PaymentUncheckedUpdateManyWithoutInvoiceNestedInput = {
   deleteMany?: Prisma.PaymentScalarWhereInput | Prisma.PaymentScalarWhereInput[]
 }
 
-export type PaymentCreateNestedOneWithoutPaymentRequestInput = {
-  create?: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput>
-  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput
-  connect?: Prisma.PaymentWhereUniqueInput
+export type PaymentCreateNestedManyWithoutPaymentRequestInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput> | Prisma.PaymentCreateWithoutPaymentRequestInput[] | Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput[]
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput | Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput[]
+  createMany?: Prisma.PaymentCreateManyPaymentRequestInputEnvelope
+  connect?: Prisma.PaymentWhereUniqueInput | Prisma.PaymentWhereUniqueInput[]
 }
 
-export type PaymentUncheckedCreateNestedOneWithoutPaymentRequestInput = {
-  create?: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput>
-  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput
-  connect?: Prisma.PaymentWhereUniqueInput
+export type PaymentUncheckedCreateNestedManyWithoutPaymentRequestInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput> | Prisma.PaymentCreateWithoutPaymentRequestInput[] | Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput[]
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput | Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput[]
+  createMany?: Prisma.PaymentCreateManyPaymentRequestInputEnvelope
+  connect?: Prisma.PaymentWhereUniqueInput | Prisma.PaymentWhereUniqueInput[]
 }
 
-export type PaymentUpdateOneWithoutPaymentRequestNestedInput = {
-  create?: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput>
-  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput
-  upsert?: Prisma.PaymentUpsertWithoutPaymentRequestInput
-  disconnect?: Prisma.PaymentWhereInput | boolean
-  delete?: Prisma.PaymentWhereInput | boolean
-  connect?: Prisma.PaymentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentUpdateToOneWithWhereWithoutPaymentRequestInput, Prisma.PaymentUpdateWithoutPaymentRequestInput>, Prisma.PaymentUncheckedUpdateWithoutPaymentRequestInput>
+export type PaymentUpdateManyWithoutPaymentRequestNestedInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput> | Prisma.PaymentCreateWithoutPaymentRequestInput[] | Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput[]
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput | Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput[]
+  upsert?: Prisma.PaymentUpsertWithWhereUniqueWithoutPaymentRequestInput | Prisma.PaymentUpsertWithWhereUniqueWithoutPaymentRequestInput[]
+  createMany?: Prisma.PaymentCreateManyPaymentRequestInputEnvelope
+  set?: Prisma.PaymentWhereUniqueInput | Prisma.PaymentWhereUniqueInput[]
+  disconnect?: Prisma.PaymentWhereUniqueInput | Prisma.PaymentWhereUniqueInput[]
+  delete?: Prisma.PaymentWhereUniqueInput | Prisma.PaymentWhereUniqueInput[]
+  connect?: Prisma.PaymentWhereUniqueInput | Prisma.PaymentWhereUniqueInput[]
+  update?: Prisma.PaymentUpdateWithWhereUniqueWithoutPaymentRequestInput | Prisma.PaymentUpdateWithWhereUniqueWithoutPaymentRequestInput[]
+  updateMany?: Prisma.PaymentUpdateManyWithWhereWithoutPaymentRequestInput | Prisma.PaymentUpdateManyWithWhereWithoutPaymentRequestInput[]
+  deleteMany?: Prisma.PaymentScalarWhereInput | Prisma.PaymentScalarWhereInput[]
 }
 
-export type PaymentUncheckedUpdateOneWithoutPaymentRequestNestedInput = {
-  create?: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput>
-  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput
-  upsert?: Prisma.PaymentUpsertWithoutPaymentRequestInput
-  disconnect?: Prisma.PaymentWhereInput | boolean
-  delete?: Prisma.PaymentWhereInput | boolean
-  connect?: Prisma.PaymentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentUpdateToOneWithWhereWithoutPaymentRequestInput, Prisma.PaymentUpdateWithoutPaymentRequestInput>, Prisma.PaymentUncheckedUpdateWithoutPaymentRequestInput>
+export type PaymentUncheckedUpdateManyWithoutPaymentRequestNestedInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput> | Prisma.PaymentCreateWithoutPaymentRequestInput[] | Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput[]
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput | Prisma.PaymentCreateOrConnectWithoutPaymentRequestInput[]
+  upsert?: Prisma.PaymentUpsertWithWhereUniqueWithoutPaymentRequestInput | Prisma.PaymentUpsertWithWhereUniqueWithoutPaymentRequestInput[]
+  createMany?: Prisma.PaymentCreateManyPaymentRequestInputEnvelope
+  set?: Prisma.PaymentWhereUniqueInput | Prisma.PaymentWhereUniqueInput[]
+  disconnect?: Prisma.PaymentWhereUniqueInput | Prisma.PaymentWhereUniqueInput[]
+  delete?: Prisma.PaymentWhereUniqueInput | Prisma.PaymentWhereUniqueInput[]
+  connect?: Prisma.PaymentWhereUniqueInput | Prisma.PaymentWhereUniqueInput[]
+  update?: Prisma.PaymentUpdateWithWhereUniqueWithoutPaymentRequestInput | Prisma.PaymentUpdateWithWhereUniqueWithoutPaymentRequestInput[]
+  updateMany?: Prisma.PaymentUpdateManyWithWhereWithoutPaymentRequestInput | Prisma.PaymentUpdateManyWithWhereWithoutPaymentRequestInput[]
+  deleteMany?: Prisma.PaymentScalarWhereInput | Prisma.PaymentScalarWhereInput[]
 }
 
 export type PaymentCreateNestedOneWithoutLedgerEntryInput = {
@@ -538,7 +548,7 @@ export type PaymentCreateWithoutInvoiceInput = {
   paymentMode: $Enums.PaymentMode
   referenceNumber?: string | null
   createdAt?: Date | string
-  paymentRequest?: Prisma.PaymentRequestCreateNestedOneWithoutPaymentInput
+  paymentRequest?: Prisma.PaymentRequestCreateNestedOneWithoutPaymentsInput
   ledgerEntry?: Prisma.LedgerEntryCreateNestedOneWithoutPaymentInput
 }
 
@@ -620,37 +630,25 @@ export type PaymentCreateOrConnectWithoutPaymentRequestInput = {
   create: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput>
 }
 
-export type PaymentUpsertWithoutPaymentRequestInput = {
-  update: Prisma.XOR<Prisma.PaymentUpdateWithoutPaymentRequestInput, Prisma.PaymentUncheckedUpdateWithoutPaymentRequestInput>
-  create: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput>
-  where?: Prisma.PaymentWhereInput
+export type PaymentCreateManyPaymentRequestInputEnvelope = {
+  data: Prisma.PaymentCreateManyPaymentRequestInput | Prisma.PaymentCreateManyPaymentRequestInput[]
+  skipDuplicates?: boolean
 }
 
-export type PaymentUpdateToOneWithWhereWithoutPaymentRequestInput = {
-  where?: Prisma.PaymentWhereInput
+export type PaymentUpsertWithWhereUniqueWithoutPaymentRequestInput = {
+  where: Prisma.PaymentWhereUniqueInput
+  update: Prisma.XOR<Prisma.PaymentUpdateWithoutPaymentRequestInput, Prisma.PaymentUncheckedUpdateWithoutPaymentRequestInput>
+  create: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentRequestInput, Prisma.PaymentUncheckedCreateWithoutPaymentRequestInput>
+}
+
+export type PaymentUpdateWithWhereUniqueWithoutPaymentRequestInput = {
+  where: Prisma.PaymentWhereUniqueInput
   data: Prisma.XOR<Prisma.PaymentUpdateWithoutPaymentRequestInput, Prisma.PaymentUncheckedUpdateWithoutPaymentRequestInput>
 }
 
-export type PaymentUpdateWithoutPaymentRequestInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
-  referenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invoice?: Prisma.RentInvoiceUpdateOneWithoutPaymentsNestedInput
-  ledgerEntry?: Prisma.LedgerEntryUpdateOneWithoutPaymentNestedInput
-}
-
-export type PaymentUncheckedUpdateWithoutPaymentRequestInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
-  referenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  ledgerEntry?: Prisma.LedgerEntryUncheckedUpdateOneWithoutPaymentNestedInput
+export type PaymentUpdateManyWithWhereWithoutPaymentRequestInput = {
+  where: Prisma.PaymentScalarWhereInput
+  data: Prisma.XOR<Prisma.PaymentUpdateManyMutationInput, Prisma.PaymentUncheckedUpdateManyWithoutPaymentRequestInput>
 }
 
 export type PaymentCreateWithoutLedgerEntryInput = {
@@ -661,7 +659,7 @@ export type PaymentCreateWithoutLedgerEntryInput = {
   referenceNumber?: string | null
   createdAt?: Date | string
   invoice?: Prisma.RentInvoiceCreateNestedOneWithoutPaymentsInput
-  paymentRequest?: Prisma.PaymentRequestCreateNestedOneWithoutPaymentInput
+  paymentRequest?: Prisma.PaymentRequestCreateNestedOneWithoutPaymentsInput
 }
 
 export type PaymentUncheckedCreateWithoutLedgerEntryInput = {
@@ -699,7 +697,7 @@ export type PaymentUpdateWithoutLedgerEntryInput = {
   referenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoice?: Prisma.RentInvoiceUpdateOneWithoutPaymentsNestedInput
-  paymentRequest?: Prisma.PaymentRequestUpdateOneWithoutPaymentNestedInput
+  paymentRequest?: Prisma.PaymentRequestUpdateOneWithoutPaymentsNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutLedgerEntryInput = {
@@ -730,7 +728,7 @@ export type PaymentUpdateWithoutInvoiceInput = {
   paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
   referenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  paymentRequest?: Prisma.PaymentRequestUpdateOneWithoutPaymentNestedInput
+  paymentRequest?: Prisma.PaymentRequestUpdateOneWithoutPaymentsNestedInput
   ledgerEntry?: Prisma.LedgerEntryUpdateOneWithoutPaymentNestedInput
 }
 
@@ -748,6 +746,48 @@ export type PaymentUncheckedUpdateWithoutInvoiceInput = {
 export type PaymentUncheckedUpdateManyWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   paymentRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  referenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PaymentCreateManyPaymentRequestInput = {
+  id?: string
+  invoiceId?: string | null
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentDate: Date | string
+  paymentMode: $Enums.PaymentMode
+  referenceNumber?: string | null
+  createdAt?: Date | string
+}
+
+export type PaymentUpdateWithoutPaymentRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  referenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invoice?: Prisma.RentInvoiceUpdateOneWithoutPaymentsNestedInput
+  ledgerEntry?: Prisma.LedgerEntryUpdateOneWithoutPaymentNestedInput
+}
+
+export type PaymentUncheckedUpdateWithoutPaymentRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  referenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ledgerEntry?: Prisma.LedgerEntryUncheckedUpdateOneWithoutPaymentNestedInput
+}
+
+export type PaymentUncheckedUpdateManyWithoutPaymentRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode

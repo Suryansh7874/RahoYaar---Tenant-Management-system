@@ -215,8 +215,8 @@ model PaymentRequest {
   reviewedBy      String?
   rejectionReason String?
 
-  tenancy Tenancy  @relation(fields: [tenancyId], references: [id])
-  payment Payment?
+  tenancy Tenancy   @relation(fields: [tenancyId], references: [id])
+  payments Payment[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -227,7 +227,7 @@ model PaymentRequest {
 model Payment {
   id               String      @id @default(uuid())
   invoiceId        String?
-  paymentRequestId String?     @unique
+  paymentRequestId String?
   amount           Decimal     @db.Decimal(10, 2)
   paymentDate      DateTime
   paymentMode      PaymentMode
