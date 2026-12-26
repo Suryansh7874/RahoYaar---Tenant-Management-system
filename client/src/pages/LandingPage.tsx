@@ -24,7 +24,8 @@ const EMERGENCY_EMAILS = [
   "ajayswarn@gmail.com",
 ] as const;
 
-const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/zGAtVoi8a8bDgVD77";
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=531%2F27%20Bhindia%20Tola%2C%20Bada%20Chandganj%2C%20Aliganj%2C%20Lucknow%20226024";
 
 export function LandingPage() {
   const [rooms, setRooms] = useState<PublicRoom[]>([]);

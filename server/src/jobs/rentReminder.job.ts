@@ -1,4 +1,5 @@
 import prisma from "../config/prisma";
+import { sendExtremeOverdueEmail } from "../config/mailer";
 
 const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
 
@@ -45,7 +46,7 @@ export const runRentReminderCheck = async (): Promise<void> => {
         tenancy: {
           select: {
             tenantUserId: true,
-            tenant: { select: { name: true } },
+            tenant: { select: { name: true, email: true } },
             room: { select: { roomNumber: true } },
           },
         },
@@ -97,6 +98,56 @@ export const runRentReminderCheck = async (): Promise<void> => {
               `${bill.tenancy.tenant.name} (Room ${bill.tenancy.room.roomNumber}) has ₹${outstanding} unpaid for ${bill.billingMonth} (>2 days past due).`,
               `${bill.id}:ADMIN_OVERDUE_2D`
             );
+          }
+        }
+
+        if (
+          diffDays <= -7 &&
+          !bill.extremeOverdueEmailSentAt &&
+          bill.tenancy.tenant.email
+        ) {
+          const freshBill = await prisma.monthlyBill.findUnique({
+            where: { id: bill.id },
+            select: {
+              totalAmount: true,
+              amountPaid: true,
+              status: true,
+              extremeOverdueEmailSentAt: true,
+            },
+          });
+
+          const freshOutstanding = freshBill
+            ? Math.max(
+                0,
+                Number(freshBill.totalAmount) - Number(freshBill.amountPaid)
+              )
+            : 0;
+
+          if (
+            freshBill &&
+            freshBill.status !== "PAID" &&
+            freshOutstanding > 0 &&
+            !freshBill.extremeOverdueEmailSentAt
+          ) {
+            try {
+              await sendExtremeOverdueEmail(
+                bill.tenancy.tenant.email,
+                bill.tenancy.tenant.name,
+                bill.billingMonth,
+                freshOutstanding,
+                bill.dueDate
+              );
+
+              await prisma.monthlyBill.update({
+                where: { id: bill.id },
+                data: { extremeOverdueEmailSentAt: new Date() },
+              });
+            } catch (mailError) {
+              console.error(
+                `Failed to send extreme-overdue email for bill ${bill.id}:`,
+                mailError
+              );
+            }
           }
         }
       }

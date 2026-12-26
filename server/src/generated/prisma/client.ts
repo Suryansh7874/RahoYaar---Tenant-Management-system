@@ -70,11 +70,6 @@ export type Room = Prisma.RoomModel
  */
 export type Tenancy = Prisma.TenancyModel
 /**
- * Model RentInvoice
- * 
- */
-export type RentInvoice = Prisma.RentInvoiceModel
-/**
  * Model PaymentRequest
  * 
  */

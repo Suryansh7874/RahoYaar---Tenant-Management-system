@@ -53,6 +53,7 @@ export type MonthlyBillMinAggregateOutputType = {
   amountPaid: runtime.Decimal | null
   dueDate: Date | null
   status: $Enums.InvoiceStatus | null
+  extremeOverdueEmailSentAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +69,7 @@ export type MonthlyBillMaxAggregateOutputType = {
   amountPaid: runtime.Decimal | null
   dueDate: Date | null
   status: $Enums.InvoiceStatus | null
+  extremeOverdueEmailSentAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -83,6 +85,7 @@ export type MonthlyBillCountAggregateOutputType = {
   amountPaid: number
   dueDate: number
   status: number
+  extremeOverdueEmailSentAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -116,6 +119,7 @@ export type MonthlyBillMinAggregateInputType = {
   amountPaid?: true
   dueDate?: true
   status?: true
+  extremeOverdueEmailSentAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -131,6 +135,7 @@ export type MonthlyBillMaxAggregateInputType = {
   amountPaid?: true
   dueDate?: true
   status?: true
+  extremeOverdueEmailSentAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -146,6 +151,7 @@ export type MonthlyBillCountAggregateInputType = {
   amountPaid?: true
   dueDate?: true
   status?: true
+  extremeOverdueEmailSentAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -248,6 +254,7 @@ export type MonthlyBillGroupByOutputType = {
   amountPaid: runtime.Decimal
   dueDate: Date
   status: $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: MonthlyBillCountAggregateOutputType | null
@@ -286,6 +293,7 @@ export type MonthlyBillWhereInput = {
   amountPaid?: Prisma.DecimalFilter<"MonthlyBill"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFilter<"MonthlyBill"> | Date | string
   status?: Prisma.EnumInvoiceStatusFilter<"MonthlyBill"> | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.DateTimeNullableFilter<"MonthlyBill"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"MonthlyBill"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MonthlyBill"> | Date | string
   tenancy?: Prisma.XOR<Prisma.TenancyScalarRelationFilter, Prisma.TenancyWhereInput>
@@ -303,6 +311,7 @@ export type MonthlyBillOrderByWithRelationInput = {
   amountPaid?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  extremeOverdueEmailSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   tenancy?: Prisma.TenancyOrderByWithRelationInput
@@ -324,6 +333,7 @@ export type MonthlyBillWhereUniqueInput = Prisma.AtLeast<{
   amountPaid?: Prisma.DecimalFilter<"MonthlyBill"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFilter<"MonthlyBill"> | Date | string
   status?: Prisma.EnumInvoiceStatusFilter<"MonthlyBill"> | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.DateTimeNullableFilter<"MonthlyBill"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"MonthlyBill"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MonthlyBill"> | Date | string
   tenancy?: Prisma.XOR<Prisma.TenancyScalarRelationFilter, Prisma.TenancyWhereInput>
@@ -341,6 +351,7 @@ export type MonthlyBillOrderByWithAggregationInput = {
   amountPaid?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  extremeOverdueEmailSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.MonthlyBillCountOrderByAggregateInput
@@ -364,6 +375,7 @@ export type MonthlyBillScalarWhereWithAggregatesInput = {
   amountPaid?: Prisma.DecimalWithAggregatesFilter<"MonthlyBill"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeWithAggregatesFilter<"MonthlyBill"> | Date | string
   status?: Prisma.EnumInvoiceStatusWithAggregatesFilter<"MonthlyBill"> | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MonthlyBill"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MonthlyBill"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"MonthlyBill"> | Date | string
 }
@@ -378,6 +390,7 @@ export type MonthlyBillCreateInput = {
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate: Date | string
   status?: $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenancy: Prisma.TenancyCreateNestedOneWithoutMonthlyBillsInput
@@ -395,6 +408,7 @@ export type MonthlyBillUncheckedCreateInput = {
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate: Date | string
   status?: $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   paymentRequests?: Prisma.PaymentRequestUncheckedCreateNestedManyWithoutMonthlyBillInput
@@ -410,6 +424,7 @@ export type MonthlyBillUpdateInput = {
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenancy?: Prisma.TenancyUpdateOneRequiredWithoutMonthlyBillsNestedInput
@@ -427,6 +442,7 @@ export type MonthlyBillUncheckedUpdateInput = {
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentRequests?: Prisma.PaymentRequestUncheckedUpdateManyWithoutMonthlyBillNestedInput
@@ -443,6 +459,7 @@ export type MonthlyBillCreateManyInput = {
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate: Date | string
   status?: $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -457,6 +474,7 @@ export type MonthlyBillUpdateManyMutationInput = {
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -472,6 +490,7 @@ export type MonthlyBillUncheckedUpdateManyInput = {
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -507,6 +526,7 @@ export type MonthlyBillCountOrderByAggregateInput = {
   amountPaid?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  extremeOverdueEmailSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -530,6 +550,7 @@ export type MonthlyBillMaxOrderByAggregateInput = {
   amountPaid?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  extremeOverdueEmailSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -545,6 +566,7 @@ export type MonthlyBillMinOrderByAggregateInput = {
   amountPaid?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  extremeOverdueEmailSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -623,6 +645,10 @@ export type NullableDecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type EnumInvoiceStatusFieldUpdateOperationsInput = {
+  set?: $Enums.InvoiceStatus
+}
+
 export type MonthlyBillCreateWithoutTenancyInput = {
   id?: string
   billingMonth: string
@@ -633,6 +659,7 @@ export type MonthlyBillCreateWithoutTenancyInput = {
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate: Date | string
   status?: $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   paymentRequests?: Prisma.PaymentRequestCreateNestedManyWithoutMonthlyBillInput
@@ -648,6 +675,7 @@ export type MonthlyBillUncheckedCreateWithoutTenancyInput = {
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate: Date | string
   status?: $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   paymentRequests?: Prisma.PaymentRequestUncheckedCreateNestedManyWithoutMonthlyBillInput
@@ -693,6 +721,7 @@ export type MonthlyBillScalarWhereInput = {
   amountPaid?: Prisma.DecimalFilter<"MonthlyBill"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFilter<"MonthlyBill"> | Date | string
   status?: Prisma.EnumInvoiceStatusFilter<"MonthlyBill"> | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.DateTimeNullableFilter<"MonthlyBill"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"MonthlyBill"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MonthlyBill"> | Date | string
 }
@@ -707,6 +736,7 @@ export type MonthlyBillCreateWithoutPaymentRequestsInput = {
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate: Date | string
   status?: $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenancy: Prisma.TenancyCreateNestedOneWithoutMonthlyBillsInput
@@ -723,6 +753,7 @@ export type MonthlyBillUncheckedCreateWithoutPaymentRequestsInput = {
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate: Date | string
   status?: $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -753,6 +784,7 @@ export type MonthlyBillUpdateWithoutPaymentRequestsInput = {
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenancy?: Prisma.TenancyUpdateOneRequiredWithoutMonthlyBillsNestedInput
@@ -769,6 +801,7 @@ export type MonthlyBillUncheckedUpdateWithoutPaymentRequestsInput = {
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -783,6 +816,7 @@ export type MonthlyBillCreateManyTenancyInput = {
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate: Date | string
   status?: $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -797,6 +831,7 @@ export type MonthlyBillUpdateWithoutTenancyInput = {
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentRequests?: Prisma.PaymentRequestUpdateManyWithoutMonthlyBillNestedInput
@@ -812,6 +847,7 @@ export type MonthlyBillUncheckedUpdateWithoutTenancyInput = {
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentRequests?: Prisma.PaymentRequestUncheckedUpdateManyWithoutMonthlyBillNestedInput
@@ -827,6 +863,7 @@ export type MonthlyBillUncheckedUpdateManyWithoutTenancyInput = {
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  extremeOverdueEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -873,6 +910,7 @@ export type MonthlyBillSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   amountPaid?: boolean
   dueDate?: boolean
   status?: boolean
+  extremeOverdueEmailSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenancy?: boolean | Prisma.TenancyDefaultArgs<ExtArgs>
@@ -891,6 +929,7 @@ export type MonthlyBillSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   amountPaid?: boolean
   dueDate?: boolean
   status?: boolean
+  extremeOverdueEmailSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenancy?: boolean | Prisma.TenancyDefaultArgs<ExtArgs>
@@ -907,6 +946,7 @@ export type MonthlyBillSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   amountPaid?: boolean
   dueDate?: boolean
   status?: boolean
+  extremeOverdueEmailSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenancy?: boolean | Prisma.TenancyDefaultArgs<ExtArgs>
@@ -923,11 +963,12 @@ export type MonthlyBillSelectScalar = {
   amountPaid?: boolean
   dueDate?: boolean
   status?: boolean
+  extremeOverdueEmailSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MonthlyBillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenancyId" | "billingMonth" | "rentAmount" | "meterReading" | "electricityAmount" | "totalAmount" | "amountPaid" | "dueDate" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["monthlyBill"]>
+export type MonthlyBillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenancyId" | "billingMonth" | "rentAmount" | "meterReading" | "electricityAmount" | "totalAmount" | "amountPaid" | "dueDate" | "status" | "extremeOverdueEmailSentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["monthlyBill"]>
 export type MonthlyBillInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenancy?: boolean | Prisma.TenancyDefaultArgs<ExtArgs>
   paymentRequests?: boolean | Prisma.MonthlyBill$paymentRequestsArgs<ExtArgs>
@@ -957,6 +998,7 @@ export type $MonthlyBillPayload<ExtArgs extends runtime.Types.Extensions.Interna
     amountPaid: runtime.Decimal
     dueDate: Date
     status: $Enums.InvoiceStatus
+    extremeOverdueEmailSentAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["monthlyBill"]>
@@ -1394,6 +1436,7 @@ export interface MonthlyBillFieldRefs {
   readonly amountPaid: Prisma.FieldRef<"MonthlyBill", 'Decimal'>
   readonly dueDate: Prisma.FieldRef<"MonthlyBill", 'DateTime'>
   readonly status: Prisma.FieldRef<"MonthlyBill", 'InvoiceStatus'>
+  readonly extremeOverdueEmailSentAt: Prisma.FieldRef<"MonthlyBill", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"MonthlyBill", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"MonthlyBill", 'DateTime'>
 }

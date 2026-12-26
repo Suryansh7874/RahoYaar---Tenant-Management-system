@@ -10,7 +10,6 @@ import { AdminLayout } from "./components/AdminLayout";
 import { AdminDashboardPage } from "./pages/AdminDashboardPage";
 import { AdminRoomsPage } from "./pages/AdminRoomsPage";
 import { AdminTenantsPage } from "./pages/AdminTenantsPage";
-import { AdminInvoicesPage } from "./pages/AdminInvoicesPage";
 import { AdminPaymentsPage } from "./pages/AdminPaymentsPage";
 import { AdminNotificationsPage } from "./pages/AdminNotificationsPage";
 import { AdminSettingsPage } from "./pages/AdminSettingsPage";
@@ -38,7 +37,6 @@ export function App() {
               <Route index element={<AdminDashboardPage />} />
               <Route path="rooms" element={<AdminRoomsPage />} />
               <Route path="tenants" element={<AdminTenantsPage />} />
-              <Route path="invoices" element={<AdminInvoicesPage />} />
               <Route path="payments" element={<AdminPaymentsPage />} />
               <Route
                 path="notifications"

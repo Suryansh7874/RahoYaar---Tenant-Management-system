@@ -403,7 +403,6 @@ export const ModelName = {
   TenantDocument: 'TenantDocument',
   Room: 'Room',
   Tenancy: 'Tenancy',
-  RentInvoice: 'RentInvoice',
   PaymentRequest: 'PaymentRequest',
   Payment: 'Payment',
   LedgerEntry: 'LedgerEntry',
@@ -428,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "tenantProfile" | "parentDetails" | "tenantDocument" | "room" | "tenancy" | "rentInvoice" | "paymentRequest" | "payment" | "ledgerEntry" | "securityDeposit" | "notification" | "adminSettings" | "auditLog" | "monthlyBill" | "houseRule"
+    modelProps: "user" | "tenantProfile" | "parentDetails" | "tenantDocument" | "room" | "tenancy" | "paymentRequest" | "payment" | "ledgerEntry" | "securityDeposit" | "notification" | "adminSettings" | "auditLog" | "monthlyBill" | "houseRule"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -873,80 +872,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TenancyCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TenancyCountAggregateOutputType> | number
-        }
-      }
-    }
-    RentInvoice: {
-      payload: Prisma.$RentInvoicePayload<ExtArgs>
-      fields: Prisma.RentInvoiceFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.RentInvoiceFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.RentInvoiceFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload>
-        }
-        findFirst: {
-          args: Prisma.RentInvoiceFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.RentInvoiceFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload>
-        }
-        findMany: {
-          args: Prisma.RentInvoiceFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload>[]
-        }
-        create: {
-          args: Prisma.RentInvoiceCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload>
-        }
-        createMany: {
-          args: Prisma.RentInvoiceCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.RentInvoiceCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload>[]
-        }
-        delete: {
-          args: Prisma.RentInvoiceDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload>
-        }
-        update: {
-          args: Prisma.RentInvoiceUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload>
-        }
-        deleteMany: {
-          args: Prisma.RentInvoiceDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.RentInvoiceUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.RentInvoiceUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload>[]
-        }
-        upsert: {
-          args: Prisma.RentInvoiceUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentInvoicePayload>
-        }
-        aggregate: {
-          args: Prisma.RentInvoiceAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateRentInvoice>
-        }
-        groupBy: {
-          args: Prisma.RentInvoiceGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RentInvoiceGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.RentInvoiceCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RentInvoiceCountAggregateOutputType> | number
         }
       }
     }
@@ -1753,21 +1678,6 @@ export const TenancyScalarFieldEnum = {
 export type TenancyScalarFieldEnum = (typeof TenancyScalarFieldEnum)[keyof typeof TenancyScalarFieldEnum]
 
 
-export const RentInvoiceScalarFieldEnum = {
-  id: 'id',
-  tenancyId: 'tenancyId',
-  billingMonth: 'billingMonth',
-  rentAmount: 'rentAmount',
-  amountPaid: 'amountPaid',
-  dueDate: 'dueDate',
-  status: 'status',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type RentInvoiceScalarFieldEnum = (typeof RentInvoiceScalarFieldEnum)[keyof typeof RentInvoiceScalarFieldEnum]
-
-
 export const PaymentRequestScalarFieldEnum = {
   id: 'id',
   tenancyId: 'tenancyId',
@@ -1790,7 +1700,6 @@ export type PaymentRequestScalarFieldEnum = (typeof PaymentRequestScalarFieldEnu
 
 export const PaymentScalarFieldEnum = {
   id: 'id',
-  invoiceId: 'invoiceId',
   paymentRequestId: 'paymentRequestId',
   amount: 'amount',
   paymentDate: 'paymentDate',
@@ -1884,6 +1793,7 @@ export const MonthlyBillScalarFieldEnum = {
   amountPaid: 'amountPaid',
   dueDate: 'dueDate',
   status: 'status',
+  extremeOverdueEmailSentAt: 'extremeOverdueEmailSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2079,20 +1989,6 @@ export type ListEnumTenancyStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
- * Reference to a field of type 'InvoiceStatus'
- */
-export type EnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus'>
-    
-
-
-/**
- * Reference to a field of type 'InvoiceStatus[]'
- */
-export type ListEnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'PaymentMode'
  */
 export type EnumPaymentModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMode'>
@@ -2166,6 +2062,20 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceStatus'
+ */
+export type EnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceStatus[]'
+ */
+export type ListEnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus[]'>
     
 
 
@@ -2339,7 +2249,6 @@ export type GlobalOmitConfig = {
   tenantDocument?: Prisma.TenantDocumentOmit
   room?: Prisma.RoomOmit
   tenancy?: Prisma.TenancyOmit
-  rentInvoice?: Prisma.RentInvoiceOmit
   paymentRequest?: Prisma.PaymentRequestOmit
   payment?: Prisma.PaymentOmit
   ledgerEntry?: Prisma.LedgerEntryOmit

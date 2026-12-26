@@ -57,7 +57,6 @@ export const ModelName = {
   TenantDocument: 'TenantDocument',
   Room: 'Room',
   Tenancy: 'Tenancy',
-  RentInvoice: 'RentInvoice',
   PaymentRequest: 'PaymentRequest',
   Payment: 'Payment',
   LedgerEntry: 'LedgerEntry',
@@ -183,21 +182,6 @@ export const TenancyScalarFieldEnum = {
 export type TenancyScalarFieldEnum = (typeof TenancyScalarFieldEnum)[keyof typeof TenancyScalarFieldEnum]
 
 
-export const RentInvoiceScalarFieldEnum = {
-  id: 'id',
-  tenancyId: 'tenancyId',
-  billingMonth: 'billingMonth',
-  rentAmount: 'rentAmount',
-  amountPaid: 'amountPaid',
-  dueDate: 'dueDate',
-  status: 'status',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type RentInvoiceScalarFieldEnum = (typeof RentInvoiceScalarFieldEnum)[keyof typeof RentInvoiceScalarFieldEnum]
-
-
 export const PaymentRequestScalarFieldEnum = {
   id: 'id',
   tenancyId: 'tenancyId',
@@ -220,7 +204,6 @@ export type PaymentRequestScalarFieldEnum = (typeof PaymentRequestScalarFieldEnu
 
 export const PaymentScalarFieldEnum = {
   id: 'id',
-  invoiceId: 'invoiceId',
   paymentRequestId: 'paymentRequestId',
   amount: 'amount',
   paymentDate: 'paymentDate',
@@ -314,6 +297,7 @@ export const MonthlyBillScalarFieldEnum = {
   amountPaid: 'amountPaid',
   dueDate: 'dueDate',
   status: 'status',
+  extremeOverdueEmailSentAt: 'extremeOverdueEmailSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

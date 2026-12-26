@@ -21,7 +21,6 @@ export const getDashboardStats = async (_req: Request, res: Response) => {
       activeTenancies,
       currentMonthBills,
       unpaidBills,
-      unpaidInvoices,
       monthPayments,
       recentPayments,
     ] = await Promise.all([
@@ -71,20 +70,6 @@ export const getDashboardStats = async (_req: Request, res: Response) => {
           },
         },
       }),
-      prisma.rentInvoice.findMany({
-        where: { status: { in: ["UNPAID", "PARTIALLY_PAID", "OVERDUE"] } },
-        select: {
-          rentAmount: true,
-          amountPaid: true,
-          dueDate: true,
-          tenancy: {
-            select: {
-              tenant: { select: { id: true, name: true } },
-              room: { select: { roomNumber: true } },
-            },
-          },
-        },
-      }),
       prisma.payment.findMany({
         where: {
           paymentDate: { gte: monthStart, lt: nextMonthStart },
@@ -100,16 +85,6 @@ export const getDashboardStats = async (_req: Request, res: Response) => {
           paymentDate: true,
           paymentMode: true,
           paymentRequest: {
-            select: {
-              tenancy: {
-                select: {
-                  tenant: { select: { name: true } },
-                  room: { select: { roomNumber: true } },
-                },
-              },
-            },
-          },
-          invoice: {
             select: {
               tenancy: {
                 select: {
@@ -157,23 +132,8 @@ export const getDashboardStats = async (_req: Request, res: Response) => {
       }
     }
 
-    for (const inv of unpaidInvoices) {
-      const rem = Math.max(0, Number(inv.rentAmount) - Number(inv.amountPaid));
-      totalOutstanding += rem;
-      if (rem > 0 && inv.dueDate < now) {
-        const key = inv.tenancy.tenant.id;
-        const prev = overdueMap.get(key);
-        overdueMap.set(key, {
-          tenantId: key,
-          tenantName: inv.tenancy.tenant.name,
-          roomNumber: inv.tenancy.room.roomNumber,
-          outstandingAmount: (prev?.outstandingAmount ?? 0) + rem,
-        });
-      }
-    }
-
     const recentApprovedPayments = recentPayments.map((p) => {
-      const tenancy = p.paymentRequest?.tenancy ?? p.invoice?.tenancy;
+      const tenancy = p.paymentRequest?.tenancy;
       return {
         id: p.id,
         tenantName: tenancy?.tenant.name ?? "Tenant",

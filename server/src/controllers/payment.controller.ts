@@ -519,158 +519,78 @@ export const approvePaymentRequest = async (req: Request, res: Response) => {
         throw new ApprovalError(404, "Payment request not found");
       }
 
-      if (paymentRequest.monthlyBillId) {
-        const bill = await tx.monthlyBill.findUnique({
-          where: { id: paymentRequest.monthlyBillId },
-        });
-
-        if (!bill) {
-          throw new ApprovalError(404, "Associated monthly bill not found");
-        }
-
-        const totalAmount = Number(bill.totalAmount);
-        const currentPaid = Number(bill.amountPaid);
-        const remaining = totalAmount - currentPaid;
-        const reqAmount = Number(paymentRequest.amount);
-
-        if (Math.round(reqAmount * 100) > Math.round(remaining * 100)) {
-          throw new ApprovalError(
-            400,
-            "Payment amount exceeds remaining monthly bill balance"
-          );
-        }
-
-        const newAmountPaid = currentPaid + reqAmount;
-        const newStatus =
-          Math.round(newAmountPaid * 100) >= Math.round(totalAmount * 100)
-            ? "PAID"
-            : "PARTIALLY_PAID";
-
-        await tx.monthlyBill.update({
-          where: { id: bill.id },
-          data: {
-            amountPaid: newAmountPaid,
-            status: newStatus,
-          },
-        });
-
-        const payment = await tx.payment.create({
-          data: {
-            paymentRequestId: paymentRequest.id,
-            amount: reqAmount,
-            paymentDate: paymentRequest.paymentDate,
-            paymentMode: paymentRequest.paymentMode,
-            referenceNumber: paymentRequest.utrNumber,
-          },
-        });
-
-        await tx.ledgerEntry.create({
-          data: {
-            tenancyId: paymentRequest.tenancyId,
-            paymentId: payment.id,
-            entryType: "PAYMENT_CREDIT",
-            debit: 0,
-            credit: reqAmount,
-            description: `Payment approved for ${bill.billingMonth}`,
-          },
-        });
-
-        await tx.notification.create({
-          data: {
-            userId: paymentRequest.tenancy.tenantUserId,
-            type: "PAYMENT_APPROVED",
-            title: "Payment Approved",
-            message: `Your payment of ₹${paymentRequest.amount} for ${bill.billingMonth} has been approved.`,
-          },
-        });
-
-        return { paymentRequest, payments: [payment] };
+      if (!paymentRequest.monthlyBillId) {
+        throw new ApprovalError(
+          400,
+          "Payment request is not linked to a monthly bill"
+        );
       }
 
-      // Legacy RentInvoice allocation
-      const invoices = await tx.rentInvoice.findMany({
-        where: {
-          tenancyId: paymentRequest.tenancyId,
-          status: { in: ["UNPAID", "PARTIALLY_PAID", "OVERDUE"] },
-        },
-        orderBy: { dueDate: "asc" },
+      const bill = await tx.monthlyBill.findUnique({
+        where: { id: paymentRequest.monthlyBillId },
       });
 
-      if (invoices.length === 0) {
+      if (!bill) {
+        throw new ApprovalError(404, "Associated monthly bill not found");
+      }
+
+      const totalAmount = Number(bill.totalAmount);
+      const currentPaid = Number(bill.amountPaid);
+      const remaining = totalAmount - currentPaid;
+      const reqAmount = Number(paymentRequest.amount);
+
+      if (Math.round(reqAmount * 100) > Math.round(remaining * 100)) {
         throw new ApprovalError(
           400,
-          "No unpaid or partially paid invoices found for this tenancy"
+          "Payment amount exceeds remaining monthly bill balance"
         );
       }
 
-      let remainingAmount = Number(paymentRequest.amount);
-      const createdPayments: unknown[] = [];
+      const newAmountPaid = currentPaid + reqAmount;
+      const newStatus =
+        Math.round(newAmountPaid * 100) >= Math.round(totalAmount * 100)
+          ? "PAID"
+          : "PARTIALLY_PAID";
 
-      for (let i = 0; i < invoices.length && remainingAmount > 0; i++) {
-        const invoice = invoices[i];
-        const rentAmount = Number(invoice.rentAmount);
-        const currentPaid = Number(invoice.amountPaid);
-        const outstanding = rentAmount - currentPaid;
+      await tx.monthlyBill.update({
+        where: { id: bill.id },
+        data: {
+          amountPaid: newAmountPaid,
+          status: newStatus,
+        },
+      });
 
-        if (outstanding <= 0) {
-          continue;
-        }
+      const payment = await tx.payment.create({
+        data: {
+          paymentRequestId: paymentRequest.id,
+          amount: reqAmount,
+          paymentDate: paymentRequest.paymentDate,
+          paymentMode: paymentRequest.paymentMode,
+          referenceNumber: paymentRequest.utrNumber,
+        },
+      });
 
-        const allocated = Math.min(remainingAmount, outstanding);
-        const newAmountPaid = currentPaid + allocated;
-        const newStatus = newAmountPaid >= rentAmount ? "PAID" : "PARTIALLY_PAID";
-
-        await tx.rentInvoice.update({
-          where: { id: invoice.id },
-          data: {
-            amountPaid: newAmountPaid,
-            status: newStatus,
-          },
-        });
-
-        const payment = await tx.payment.create({
-          data: {
-            invoiceId: invoice.id,
-            paymentRequestId: paymentRequest.id,
-            amount: allocated,
-            paymentDate: paymentRequest.paymentDate,
-            paymentMode: paymentRequest.paymentMode,
-            referenceNumber: paymentRequest.utrNumber,
-          },
-        });
-
-        await tx.ledgerEntry.create({
-          data: {
-            tenancyId: paymentRequest.tenancyId,
-            paymentId: payment.id,
-            entryType: "PAYMENT_CREDIT",
-            debit: 0,
-            credit: allocated,
-            description: `Payment approved for ${invoice.billingMonth}`,
-          },
-        });
-
-        createdPayments.push(payment);
-        remainingAmount -= allocated;
-      }
-
-      if (Math.round(remainingAmount * 100) > 0) {
-        throw new ApprovalError(
-          400,
-          "Payment amount exceeds total outstanding invoice balance"
-        );
-      }
+      await tx.ledgerEntry.create({
+        data: {
+          tenancyId: paymentRequest.tenancyId,
+          paymentId: payment.id,
+          entryType: "PAYMENT_CREDIT",
+          debit: 0,
+          credit: reqAmount,
+          description: `Payment approved for ${bill.billingMonth}`,
+        },
+      });
 
       await tx.notification.create({
         data: {
           userId: paymentRequest.tenancy.tenantUserId,
           type: "PAYMENT_APPROVED",
           title: "Payment Approved",
-          message: `Your payment of ₹${paymentRequest.amount} has been approved.`,
+          message: `Your payment of ₹${paymentRequest.amount} for ${bill.billingMonth} has been approved.`,
         },
       });
 
-      return { paymentRequest, payments: createdPayments };
+      return { paymentRequest, payments: [payment] };
     });
 
     return res.status(200).json({

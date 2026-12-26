@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import {
   tenantApi,
-  type TenantInvoiceItem,
+  type MonthlyBillItem,
   type TenantPaymentItem,
 } from "../lib/api";
 import { Badge, Card } from "../components/ui";
@@ -11,7 +11,9 @@ import { Badge, Card } from "../components/ui";
 export function TenantDashboardPage() {
   const { token, user } = useAuth();
   const [tenantName, setTenantName] = useState(user?.name || "Tenant");
-  const [invoices, setInvoices] = useState<TenantInvoiceItem[]>([]);
+  const [monthlyBill, setMonthlyBill] = useState<MonthlyBillItem | null>(null);
+  const [assignedRoom, setAssignedRoom] = useState<string | null>(null);
+  const [fixedRent, setFixedRent] = useState<number | null>(null);
   const [currentBalance, setCurrentBalance] = useState<number>(0);
   const [payments, setPayments] = useState<TenantPaymentItem[]>([]);
   const [unreadCount, setUnreadCount] = useState<number>(0);
@@ -24,15 +26,25 @@ export function TenantDashboardPage() {
 
     Promise.all([
       tenantApi.getProfile(token),
-      tenantApi.getInvoices(token),
+      tenantApi.getBillingSummary(token),
       tenantApi.getLedger(token),
       tenantApi.getPayments(token),
       tenantApi.getNotifications(token),
     ])
-      .then(([profileRes, invoicesRes, ledgerRes, paymentsRes, notifRes]) => {
+      .then(([profileRes, billingRes, ledgerRes, paymentsRes, notifRes]) => {
         if (!cancelled) {
           setTenantName(profileRes.data.name || user?.name || "Tenant");
-          setInvoices(invoicesRes.data);
+          setMonthlyBill(billingRes.data.monthlyBill);
+          setAssignedRoom(
+            billingRes.data.tenancy?.room.roomNumber ??
+              paymentsRes.data[0]?.tenancy?.room?.roomNumber ??
+              null
+          );
+          setFixedRent(
+            billingRes.data.tenancy
+              ? Number(billingRes.data.tenancy.monthlyRent)
+              : null
+          );
           setCurrentBalance(ledgerRes.data.currentBalance);
           setPayments(paymentsRes.data);
           setUnreadCount(notifRes.data.unreadCount);
@@ -55,32 +67,24 @@ export function TenantDashboardPage() {
     };
   }, [token, user?.name]);
 
-  const latestInvoice = invoices[0] ?? null;
-  const nextDueInvoice =
-    invoices.find(
-      (inv) =>
-        inv.status === "UNPAID" ||
-        inv.status === "PARTIALLY_PAID" ||
-        inv.status === "OVERDUE"
-    ) ?? latestInvoice;
-
-  const assignedRoom =
-    latestInvoice?.tenancy?.room?.roomNumber ??
-    payments[0]?.tenancy?.room?.roomNumber ??
-    null;
+  const outstanding = monthlyBill
+    ? Math.max(
+        0,
+        Number(monthlyBill.totalAmount) - Number(monthlyBill.amountPaid)
+      )
+    : currentBalance;
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
-      {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0B1739] dark:text-white">
             Welcome, {tenantName}
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             {assignedRoom
               ? `Assigned Room: Room ${assignedRoom}`
-              : "Room assignment details will appear once an invoice or payment is recorded."}
+              : "Room assignment details will appear once an active tenancy is assigned."}
           </p>
         </div>
 
@@ -93,7 +97,6 @@ export function TenantDashboardPage() {
         </Link>
       </div>
 
-      {/* Quick Links */}
       <div className="flex flex-wrap gap-2.5">
         <Link
           to="/tenant/profile"
@@ -143,7 +146,6 @@ export function TenantDashboardPage() {
 
       {!isLoading && !error && (
         <>
-          {/* Summary Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Card className="p-5">
               <div className="flex items-center justify-between">
@@ -154,8 +156,8 @@ export function TenantDashboardPage() {
                   🏠
                 </span>
               </div>
-              <p className="mt-2 text-2xl font-bold text-[#0B1739]">
-                {nextDueInvoice ? `₹${nextDueInvoice.rentAmount}` : "—"}
+              <p className="mt-2 text-2xl font-bold text-[#0B1739] dark:text-white">
+                {fixedRent !== null ? `₹${fixedRent}` : "—"}
               </p>
             </Card>
             <Card className="p-5">
@@ -167,9 +169,9 @@ export function TenantDashboardPage() {
                   📅
                 </span>
               </div>
-              <p className="mt-2 text-2xl font-bold text-[#0B1739]">
-                {nextDueInvoice
-                  ? new Date(nextDueInvoice.dueDate).toLocaleDateString()
+              <p className="mt-2 text-2xl font-bold text-[#0B1739] dark:text-white">
+                {monthlyBill
+                  ? new Date(monthlyBill.dueDate).toLocaleDateString()
                   : "—"}
               </p>
             </Card>
@@ -182,8 +184,8 @@ export function TenantDashboardPage() {
                   💳
                 </span>
               </div>
-              <p className="mt-2 text-2xl font-bold text-[#0B1739]">
-                ₹{currentBalance}
+              <p className="mt-2 text-2xl font-bold text-[#0B1739] dark:text-white">
+                ₹{outstanding}
               </p>
             </Card>
             <Card className="p-5">
@@ -195,72 +197,70 @@ export function TenantDashboardPage() {
                   ✅
                 </span>
               </div>
-              <p className="mt-2 text-2xl font-bold text-[#0B1739]">
-                {currentBalance <= 0 ? "Up to Date" : "Due"}
+              <p className="mt-2 text-2xl font-bold text-[#0B1739] dark:text-white">
+                {outstanding <= 0 ? "Up to Date" : "Due"}
               </p>
             </Card>
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Latest Invoice */}
             <Card className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-semibold text-[#0B1739]">
-                  Latest Invoice
+                <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">
+                  Current Monthly Bill
                 </h2>
                 <Link
-                  to="/tenant/ledger"
+                  to="/tenant/payments"
                   className="text-xs font-semibold text-blue-600 hover:text-blue-500"
                 >
-                  View all →
+                  Pay now →
                 </Link>
               </div>
-              {!latestInvoice ? (
+              {!monthlyBill ? (
                 <p className="text-sm text-slate-500">
-                  No invoices generated yet.
+                  No monthly bill submitted for this month yet.
                 </p>
               ) : (
                 <div className="space-y-2.5 text-sm">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Billing Month</span>
-                    <span className="font-semibold text-[#0B1739]">
-                      {latestInvoice.billingMonth}
+                    <span className="font-semibold text-[#0B1739] dark:text-white">
+                      {monthlyBill.billingMonth}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Rent Amount</span>
-                    <span className="font-semibold text-[#0B1739]">
-                      ₹{latestInvoice.rentAmount}
+                    <span className="text-slate-500">Total Payable</span>
+                    <span className="font-semibold text-[#0B1739] dark:text-white">
+                      ₹{monthlyBill.totalAmount}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Paid</span>
-                    <span className="font-semibold text-[#0B1739]">
-                      ₹{latestInvoice.amountPaid}
+                    <span className="font-semibold text-[#0B1739] dark:text-white">
+                      ₹{monthlyBill.amountPaid}
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Status</span>
                     <Badge
                       tone={
-                        latestInvoice.status === "PAID"
+                        monthlyBill.status === "PAID"
                           ? "success"
-                          : latestInvoice.status === "PARTIALLY_PAID"
+                          : monthlyBill.status === "PARTIALLY_PAID"
                           ? "warning"
                           : "danger"
                       }
                     >
-                      {latestInvoice.status}
+                      {monthlyBill.status}
                     </Badge>
                   </div>
                 </div>
               )}
             </Card>
 
-            {/* Recent Payment History */}
             <Card className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-semibold text-[#0B1739]">
+                <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">
                   Recent Payment History
                 </h2>
                 <Link
@@ -279,10 +279,10 @@ export function TenantDashboardPage() {
                   {payments.slice(0, 5).map((p) => (
                     <div
                       key={p.id}
-                      className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm"
+                      className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/40 px-3.5 py-2.5 text-sm"
                     >
                       <div>
-                        <p className="font-semibold text-[#0B1739]">
+                        <p className="font-semibold text-[#0B1739] dark:text-white">
                           ₹{p.amount} ({p.paymentMode})
                         </p>
                         <p className="text-xs text-slate-500">

@@ -683,16 +683,6 @@ export const tenantApi = {
       headers: { Authorization: `Bearer ${token}` },
     }),
 
-  getInvoices: (token: string) =>
-    request<{
-      success: boolean;
-      message: string;
-      data: TenantInvoiceItem[];
-    }>("/api/tenant/invoices?limit=10", {
-      method: "GET",
-      headers: { Authorization: `Bearer ${token}` },
-    }),
-
   getLedger: (token: string) =>
     request<{
       success: boolean;

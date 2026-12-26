@@ -8,10 +8,7 @@ import {
   listOwnDocuments,
   getOwnDocumentUrl,
 } from "../controllers/document.controller";
-import {
-  getTenantInvoices,
-  getTenantLedger,
-} from "../controllers/invoice.controller";
+import { getTenantLedger } from "../controllers/invoice.controller";
 import {
   submitPaymentRequest,
   getTenantPayments,
@@ -41,7 +38,6 @@ router.post(
 router.get("/documents", listOwnDocuments);
 router.get("/documents/:id/url", getOwnDocumentUrl);
 
-router.get("/invoices", getTenantInvoices);
 router.get("/ledger", getTenantLedger);
 
 router.get("/billing-summary", getTenantBillingSummary);

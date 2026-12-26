@@ -1,0 +1,3 @@
+ALTER TABLE "Payment" DROP CONSTRAINT IF EXISTS "Payment_invoiceId_fkey";
+ALTER TABLE "Payment" DROP COLUMN IF EXISTS "invoiceId";
+DROP TABLE IF EXISTS "RentInvoice";

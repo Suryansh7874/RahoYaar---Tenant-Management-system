@@ -174,7 +174,6 @@ model Tenancy {
 
   tenant          User             @relation(fields: [tenantUserId], references: [id])
   room            Room             @relation(fields: [roomId], references: [id])
-  invoices        RentInvoice[]
   paymentRequests PaymentRequest[]
   ledgerEntries   LedgerEntry[]
   monthlyBills MonthlyBill[]
@@ -184,25 +183,6 @@ model Tenancy {
 
   @@index([tenantUserId, status])
   @@index([roomId, status])
-}
-
-model RentInvoice {
-  id           String        @id @default(uuid())
-  tenancyId    String
-  billingMonth String        @db.VarChar(7)
-  rentAmount   Decimal       @db.Decimal(10, 2)
-  amountPaid   Decimal       @default(0) @db.Decimal(10, 2)
-  dueDate      DateTime
-  status       InvoiceStatus @default(UNPAID)
-
-  tenancy  Tenancy   @relation(fields: [tenancyId], references: [id])
-  payments Payment[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([tenancyId, billingMonth])
-  @@index([status, dueDate])
 }
 
 model PaymentRequest {
@@ -231,14 +211,12 @@ model PaymentRequest {
 
 model Payment {
   id               String      @id @default(uuid())
-  invoiceId        String?
   paymentRequestId String?
   amount           Decimal     @db.Decimal(10, 2)
   paymentDate      DateTime
   paymentMode      PaymentMode
   referenceNumber  String?
 
-  invoice        RentInvoice?    @relation(fields: [invoiceId], references: [id])
   paymentRequest PaymentRequest? @relation(fields: [paymentRequestId], references: [id])
   ledgerEntry    LedgerEntry?
 
@@ -328,8 +306,9 @@ model MonthlyBill {
   totalAmount      Decimal       @db.Decimal(10, 2)
   amountPaid       Decimal       @default(0) @db.Decimal(10, 2)
 
-  dueDate          DateTime
-  status           InvoiceStatus @default(UNPAID)
+  dueDate                  DateTime
+  status                   InvoiceStatus @default(UNPAID)
+  extremeOverdueEmailSentAt DateTime?
 
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt

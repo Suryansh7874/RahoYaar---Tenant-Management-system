@@ -8,7 +8,6 @@ const NAV_ITEMS = [
   { label: "Dashboard", to: "/admin", end: true },
   { label: "Rooms", to: "/admin/rooms", end: false },
   { label: "Tenants", to: "/admin/tenants", end: false },
-  { label: "Rent & Invoices", to: "/admin/invoices", end: false },
   { label: "Payments", to: "/admin/payments", end: false },
   { label: "Notifications", to: "/admin/notifications", end: false },
   { label: "Settings", to: "/admin/settings", end: false },
