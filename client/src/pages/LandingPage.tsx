@@ -1,10 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  publicApi,
-  type PublicRoom,
-  type RoomStatus,
-} from "../lib/api";
+import { publicApi, type PublicRoom, type RoomStatus } from "../lib/api";
 import { HOSTEL_LIVING_RULES } from "../data/hostelRules";
 import { ThemeToggle } from "../context/ThemeContext";
 import { Badge, Card } from "../components/ui";
@@ -24,14 +20,49 @@ const EMERGENCY_EMAILS = [
   "ajayswarn@gmail.com",
 ] as const;
 
-const GOOGLE_MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=531%2F27%20Bhindia%20Tola%2C%20Bada%20Chandganj%2C%20Aliganj%2C%20Lucknow%20226024";
+const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/WY6QziHSVzRt15oSA";
+
+function useScrollReveal() {
+  const ref = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    const fallback = window.setTimeout(() => setVisible(true), 1000);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
+  }, []);
+
+  return { ref, visible };
+}
 
 export function LandingPage() {
   const [rooms, setRooms] = useState<PublicRoom[]>([]);
-  const [rules, setRules] = useState<Array<{ id: string; icon: string; title: string; description: string }>>(HOSTEL_LIVING_RULES);
+  const [rules, setRules] = useState<
+    Array<{ id: string; icon: string; title: string; description: string }>
+  >(HOSTEL_LIVING_RULES);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const availReveal = useScrollReveal();
+  const infoReveal = useScrollReveal();
+  const rulesReveal = useScrollReveal();
 
   useEffect(() => {
     let cancelled = false;
@@ -62,17 +93,21 @@ export function LandingPage() {
     };
   }, []);
 
+  const availableRoomsCount = rooms.filter(
+    (r) => r.status === "AVAILABLE"
+  ).length;
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 overflow-x-hidden">
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-slate-800 bg-[#0B1739]/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#08122E]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <Link to="/" className="text-xl font-bold tracking-tight text-white">
             Raho<span className="text-blue-400">Yaar</span>
           </Link>
           <nav
             aria-label="Primary navigation"
-            className="flex items-center gap-3 sm:gap-6"
+            className="flex items-center gap-4 sm:gap-6"
           >
             <a
               href="#availability"
@@ -81,22 +116,16 @@ export function LandingPage() {
               Rooms
             </a>
             <a
+              href="#location"
+              className="hidden text-sm font-medium text-slate-300 hover:text-white transition-colors md:inline"
+            >
+              Location &amp; Contact
+            </a>
+            <a
               href="#rules"
               className="hidden text-sm font-medium text-slate-300 hover:text-white transition-colors sm:inline"
             >
               Living Rules
-            </a>
-            <a
-              href="#location"
-              className="hidden text-sm font-medium text-slate-300 hover:text-white transition-colors md:inline"
-            >
-              Location
-            </a>
-            <a
-              href="#contacts"
-              className="hidden text-sm font-medium text-slate-300 hover:text-white transition-colors md:inline"
-            >
-              Contacts
             </a>
             <ThemeToggle />
             <Link
@@ -110,34 +139,89 @@ export function LandingPage() {
       </header>
 
       <main>
-        {/* Hero Section */}
-        <section className="bg-gradient-to-b from-[#0B1739] to-[#11224E] text-white">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 text-center">
-            <span className="inline-flex items-center rounded-full border border-blue-400/30 bg-blue-500/15 px-3.5 py-1 text-xs font-semibold text-blue-200">
-              Student &amp; Working Professional Hostel
-            </span>
-            <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Comfortable Living,{" "}
-              <span className="text-blue-400">Simplified.</span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-lg">
-              Welcome to RahoYaar — well-maintained rooms, transparent rent
-              management, and a peaceful community built for students and
-              professionals in Aliganj, Lucknow.
-            </p>
-            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <Link
-                to="/login"
-                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
-              >
-                Get Started / Login
-              </Link>
-              <a
-                href="#availability"
-                className="inline-flex items-center justify-center rounded-lg border border-slate-600 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
-              >
-                Check Room Availability
-              </a>
+        {/* Asymmetric Split Hero */}
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#08122E] via-[#1B3B82] to-[#0B1739] animate-gradient-shift text-white">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-8 left-1/4 h-72 w-72 rounded-full bg-blue-500/30 blur-3xl animate-float-slow"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-8 right-1/4 h-72 w-72 rounded-full bg-sky-400/25 blur-3xl animate-float-medium"
+          />
+
+          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12">
+            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <span className="inline-flex items-center rounded-full border border-blue-400/30 bg-blue-500/15 px-3.5 py-1 text-xs font-semibold tracking-wide text-blue-200">
+                Aliganj, Lucknow • Student &amp; Professional Hostel
+              </span>
+              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-tight">
+                Comfortable Living,{" "}
+                <span className="bg-gradient-to-r from-blue-400 to-sky-300 bg-clip-text text-transparent">
+                  Simplified.
+                </span>
+              </h1>
+              <p className="mx-auto max-w-xl text-sm leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
+                Well-maintained rooms, transparent monthly billing, and a
+                peaceful community built for students and working professionals.
+              </p>
+              <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
+                <Link
+                  to="/login"
+                  className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 hover:-translate-y-0.5 transition-all"
+                >
+                  Tenant &amp; Admin Login
+                </Link>
+                <a
+                  href="#availability"
+                  className="inline-flex items-center justify-center rounded-lg border border-slate-500/60 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/10 transition-all"
+                >
+                  Explore Rooms
+                </a>
+              </div>
+            </div>
+
+            {/* Hero Live Summary Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-md shadow-2xl space-y-4">
+                <div className="flex items-center justify-between border-b border-white/15 pb-3">
+                  <span className="text-sm font-semibold text-white">
+                    Live Hostel Snapshot
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                    Live
+                  </span>
+                </div>
+                {isLoading ? (
+                  <p className="text-xs text-slate-300">
+                    Loading room availability...
+                  </p>
+                ) : error ? (
+                  <p className="text-xs text-rose-300">{error}</p>
+                ) : (
+                  <div className="grid grid-cols-2 gap-3 text-center">
+                    <div className="rounded-xl bg-white/10 p-4">
+                      <p className="text-2xl font-extrabold text-white">
+                        {rooms.length}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-300">Total Rooms</p>
+                    </div>
+                    <div className="rounded-xl bg-white/10 p-4">
+                      <p className="text-2xl font-extrabold text-emerald-300">
+                        {availableRoomsCount}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-300">Available</p>
+                    </div>
+                  </div>
+                )}
+                <a
+                  href="#availability"
+                  className="block w-full rounded-lg bg-white/15 py-2 text-center text-xs font-semibold text-white hover:bg-white/25 transition-colors"
+                >
+                  View Room Details ↓
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -145,15 +229,20 @@ export function LandingPage() {
         {/* Live Room Availability */}
         <section
           id="availability"
-          className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16"
+          ref={availReveal.ref}
+          className={`mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 reveal-section ${
+            availReveal.visible ? "is-visible" : ""
+          }`}
         >
-          <div className="mb-8 text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-              Live Room Availability
-            </h2>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Real-time occupancy across our rooms
-            </p>
+          <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-[#0B1739] dark:text-white sm:text-3xl">
+                Room Availability
+              </h2>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                Real-time occupancy across all hostel rooms
+              </p>
+            </div>
           </div>
 
           {isLoading && (
@@ -170,14 +259,14 @@ export function LandingPage() {
           {!isLoading && error && (
             <div
               role="alert"
-              className="mx-auto max-w-lg rounded-xl border border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/60 p-6 text-center text-sm text-red-700 dark:text-red-300"
+              className="rounded-xl border border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/60 p-6 text-center text-sm text-red-700 dark:text-red-300"
             >
               {error}
             </div>
           )}
 
           {!isLoading && !error && rooms.length === 0 && (
-            <Card className="mx-auto max-w-lg p-8 text-center text-sm text-slate-600 dark:text-slate-400">
+            <Card className="p-8 text-center text-sm text-slate-600 dark:text-slate-400">
               No rooms are currently listed. Please check back soon.
             </Card>
           )}
@@ -186,24 +275,39 @@ export function LandingPage() {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {rooms.map((room) => {
                 const badge = STATUS_BADGE[room.status];
+                const pct =
+                  room.maxOccupancy > 0
+                    ? Math.min(
+                        100,
+                        Math.round(
+                          (room.currentOccupancy / room.maxOccupancy) * 100
+                        )
+                      )
+                    : 0;
                 return (
                   <Card
                     key={room.id}
-                    className="p-6 transition-shadow hover:shadow-md"
+                    className="p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-lg font-bold text-[#0B1739] dark:text-white">
                         Room {room.roomNumber}
                       </h3>
                       <Badge tone={badge.tone}>{badge.label}</Badge>
                     </div>
-                    <div className="mt-6 flex items-baseline justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
-                      <span className="text-sm text-slate-500 dark:text-slate-400">
-                        Occupancy
-                      </span>
-                      <span className="text-lg font-bold text-slate-900 dark:text-white">
-                        {room.currentOccupancy}/{room.maxOccupancy}
-                      </span>
+                    <div className="mt-5 space-y-2">
+                      <div className="flex items-baseline justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span>Occupancy</span>
+                        <span className="text-sm font-bold text-[#0B1739] dark:text-white">
+                          {room.currentOccupancy}/{room.maxOccupancy}
+                        </span>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                        <div
+                          className="h-full rounded-full bg-blue-600 transition-all"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
                     </div>
                   </Card>
                 );
@@ -212,36 +316,130 @@ export function LandingPage() {
           )}
         </section>
 
+        {/* Location & Emergency Contacts Split Band */}
+        <section
+          id="location"
+          ref={infoReveal.ref}
+          className={`border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60 py-16 sm:py-20 reveal-section ${
+            infoReveal.visible ? "is-visible" : ""
+          }`}
+        >
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-2">
+            {/* Property Location */}
+            <Card className="p-6 sm:p-8 flex flex-col justify-between gap-6 transition-shadow hover:shadow-md">
+              <div className="space-y-3">
+                <span className="inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                  Property Location
+                </span>
+                <h2 className="text-2xl font-bold text-[#0B1739] dark:text-white">
+                  Visit RahoYaar Hostel
+                </h2>
+                <address className="not-italic text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                  531/27 Bhindia Tola, Bada Chandganj,
+                  <br />
+                  Aliganj, Lucknow - 226024
+                </address>
+              </div>
+              <div>
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
+                >
+                  Get Directions on Google Maps
+                </a>
+              </div>
+            </Card>
+
+            {/* Emergency Contacts */}
+            <div id="contacts">
+              <Card className="p-6 sm:p-8 space-y-5 transition-shadow hover:shadow-md h-full">
+              <div>
+                <span className="inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                  Emergency Contacts
+                </span>
+                <h2 className="mt-3 text-2xl font-bold text-[#0B1739] dark:text-white">
+                  24/7 Management Support
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+                    Phone Numbers
+                  </h3>
+                  <ul className="space-y-2">
+                    {EMERGENCY_PHONES.map((phone) => (
+                      <li key={phone}>
+                        <a
+                          href={`tel:${phone}`}
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-500 dark:text-blue-400"
+                        >
+                          <span aria-hidden="true">📞</span>
+                          <span>{phone}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+                    Email Addresses
+                  </h3>
+                  <ul className="space-y-2">
+                    {EMERGENCY_EMAILS.map((email) => (
+                      <li key={email}>
+                        <a
+                          href={`mailto:${email}`}
+                          className="inline-flex items-center gap-2 break-all text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-500 dark:text-blue-400"
+                        >
+                          <span aria-hidden="true">✉️</span>
+                          <span>{email}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              </Card>
+            </div>
+          </div>
+        </section>
+
         {/* Hostel Living Rules */}
         <section
           id="rules"
-          className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60 py-14 sm:py-16"
+          ref={rulesReveal.ref}
+          className={`border-t border-slate-200 dark:border-slate-800 py-16 sm:py-20 reveal-section ${
+            rulesReveal.visible ? "is-visible" : ""
+          }`}
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mb-10 text-center">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-[#0B1739] dark:text-white sm:text-3xl">
                 Hostel Living Rules
               </h2>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Simple guidelines to ensure a safe, clean, and respectful
-                environment for everyone
+                Clear guidelines for a safe, clean, and respectful community
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rules.map((rule) => (
+              {rules.map((rule, idx) => (
                 <article
                   key={rule.id}
-                  className="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900 p-5"
+                  className="flex items-start gap-4 rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <span
                     aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800 text-xl shadow-sm"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 text-lg font-bold text-[#0B1739] dark:text-white"
                   >
-                    {rule.icon}
+                    {rule.icon || idx + 1}
                   </span>
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-semibold text-[#0B1739] dark:text-white">
                       {rule.title}
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
@@ -253,107 +451,21 @@ export function LandingPage() {
             </div>
           </div>
         </section>
-
-        {/* Property Location */}
-        <section
-          id="location"
-          className="border-t border-slate-200 dark:border-slate-800 py-14 sm:py-16"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mb-8 text-center">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                Property Location
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Conveniently located in Aliganj, Lucknow
-              </p>
-            </div>
-
-            <Card className="mx-auto max-w-3xl p-6 sm:p-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-              <div className="space-y-2">
-                <span className="inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
-                  RahoYaar Hostel
-                </span>
-                <address className="not-italic text-sm sm:text-base font-medium leading-relaxed text-slate-800 dark:text-slate-200">
-                  531/27 Bhindia Tola, Bada Chandganj,
-                  <br />
-                  Aliganj, Lucknow - 226024
-                </address>
-              </div>
-
-              <a
-                href={GOOGLE_MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
-              >
-                Get Directions
-              </a>
-            </Card>
-          </div>
-        </section>
-
-        {/* Emergency Contacts */}
-        <section
-          id="contacts"
-          className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60 py-14 sm:py-16"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mb-8 text-center">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                Emergency Contacts
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Reach out to hostel management anytime for urgent assistance
-              </p>
-            </div>
-
-            <div className="mx-auto grid max-w-4xl grid-cols-1 gap-5 md:grid-cols-2">
-              <Card className="p-6 space-y-3">
-                <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Phone Numbers
-                </h3>
-                <ul className="space-y-2.5">
-                  {EMERGENCY_PHONES.map((phone) => (
-                    <li key={phone}>
-                      <a
-                        href={`tel:${phone}`}
-                        className="inline-flex items-center gap-2 text-base font-semibold text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
-                      >
-                        <span aria-hidden="true">📞</span>
-                        <span>{phone}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-
-              <Card className="p-6 space-y-3">
-                <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Email Addresses
-                </h3>
-                <ul className="space-y-2.5">
-                  {EMERGENCY_EMAILS.map((email) => (
-                    <li key={email}>
-                      <a
-                        href={`mailto:${email}`}
-                        className="inline-flex items-center gap-2 break-all text-sm sm:text-base font-semibold text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
-                      >
-                        <span aria-hidden="true">✉️</span>
-                        <span>{email}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 bg-[#0B1739] py-8 text-center text-xs text-slate-400">
-        © {new Date().getFullYear()} RahoYaar. All rights reserved.
+      <footer className="border-t border-slate-800 bg-[#08122E] py-10 text-slate-400">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 text-xs">
+          <div>
+            <span className="text-base font-bold text-white">
+              Raho<span className="text-blue-400">Yaar</span>
+            </span>
+            <p className="mt-1">
+              531/27 Bhindia Tola, Bada Chandganj, Aliganj, Lucknow - 226024
+            </p>
+          </div>
+          <p>© {new Date().getFullYear()} RahoYaar. All rights reserved.</p>
+        </div>
       </footer>
     </div>
   );
