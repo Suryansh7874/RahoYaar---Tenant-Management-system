@@ -1,6 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 
 export const TENANT_DOCUMENTS_BUCKET = "tenant-documents";
+export const ADMIN_ASSETS_BUCKET =
+  process.env.SUPABASE_ADMIN_BUCKET || "admin-assets";
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY;

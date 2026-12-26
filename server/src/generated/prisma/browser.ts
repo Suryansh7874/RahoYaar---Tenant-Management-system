@@ -87,3 +87,13 @@ export type AdminSettings = Prisma.AdminSettingsModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model MonthlyBill
+ * 
+ */
+export type MonthlyBill = Prisma.MonthlyBillModel
+/**
+ * Model HouseRule
+ * 
+ */
+export type HouseRule = Prisma.HouseRuleModel

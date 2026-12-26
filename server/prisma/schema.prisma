@@ -177,6 +177,7 @@ model Tenancy {
   invoices        RentInvoice[]
   paymentRequests PaymentRequest[]
   ledgerEntries   LedgerEntry[]
+  monthlyBills MonthlyBill[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -216,6 +217,8 @@ model PaymentRequest {
   reviewedAt      DateTime?
   reviewedBy      String?
   rejectionReason String?
+  monthlyBillId String?
+  monthlyBill   MonthlyBill? @relation(fields: [monthlyBillId], references: [id])
 
   tenancy Tenancy   @relation(fields: [tenancyId], references: [id])
   payments Payment[]
@@ -294,8 +297,9 @@ model AdminSettings {
   upiId        String?
   payeeName    String?
   upiQrFileKey String?
-  contactPhone String?
-  contactEmail String?
+  contactPhone        String?
+  contactEmail        String?
+  paymentInstructions String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -311,4 +315,40 @@ model AuditLog {
   metadata    Json?
 
   createdAt DateTime @default(now())
+}
+
+model MonthlyBill {
+  id               String        @id @default(uuid())
+  tenancyId        String
+  billingMonth     String        @db.VarChar(7)
+
+  rentAmount       Decimal       @db.Decimal(10, 2)
+  meterReading     Decimal?      @db.Decimal(12, 2)
+  electricityAmount Decimal      @default(0) @db.Decimal(10, 2)
+  totalAmount      Decimal       @db.Decimal(10, 2)
+  amountPaid       Decimal       @default(0) @db.Decimal(10, 2)
+
+  dueDate          DateTime
+  status           InvoiceStatus @default(UNPAID)
+
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  tenancy          Tenancy       @relation(fields: [tenancyId], references: [id])
+  paymentRequests  PaymentRequest[]
+
+  @@unique([tenancyId, billingMonth])
+  @@index([tenancyId])
+  @@index([status])
+}
+
+model HouseRule {
+  id          String   @id @default(uuid())
+  icon        String   @default("📌")
+  title       String
+  description String
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

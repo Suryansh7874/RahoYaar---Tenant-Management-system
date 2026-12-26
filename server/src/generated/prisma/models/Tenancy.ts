@@ -278,6 +278,7 @@ export type TenancyWhereInput = {
   invoices?: Prisma.RentInvoiceListRelationFilter
   paymentRequests?: Prisma.PaymentRequestListRelationFilter
   ledgerEntries?: Prisma.LedgerEntryListRelationFilter
+  monthlyBills?: Prisma.MonthlyBillListRelationFilter
 }
 
 export type TenancyOrderByWithRelationInput = {
@@ -298,6 +299,7 @@ export type TenancyOrderByWithRelationInput = {
   invoices?: Prisma.RentInvoiceOrderByRelationAggregateInput
   paymentRequests?: Prisma.PaymentRequestOrderByRelationAggregateInput
   ledgerEntries?: Prisma.LedgerEntryOrderByRelationAggregateInput
+  monthlyBills?: Prisma.MonthlyBillOrderByRelationAggregateInput
 }
 
 export type TenancyWhereUniqueInput = Prisma.AtLeast<{
@@ -321,6 +323,7 @@ export type TenancyWhereUniqueInput = Prisma.AtLeast<{
   invoices?: Prisma.RentInvoiceListRelationFilter
   paymentRequests?: Prisma.PaymentRequestListRelationFilter
   ledgerEntries?: Prisma.LedgerEntryListRelationFilter
+  monthlyBills?: Prisma.MonthlyBillListRelationFilter
 }, "id">
 
 export type TenancyOrderByWithAggregationInput = {
@@ -375,6 +378,7 @@ export type TenancyCreateInput = {
   invoices?: Prisma.RentInvoiceCreateNestedManyWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyUncheckedCreateInput = {
@@ -393,6 +397,7 @@ export type TenancyUncheckedCreateInput = {
   invoices?: Prisma.RentInvoiceUncheckedCreateNestedManyWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestUncheckedCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyUpdateInput = {
@@ -411,6 +416,7 @@ export type TenancyUpdateInput = {
   invoices?: Prisma.RentInvoiceUpdateManyWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyUncheckedUpdateInput = {
@@ -429,6 +435,7 @@ export type TenancyUncheckedUpdateInput = {
   invoices?: Prisma.RentInvoiceUncheckedUpdateManyWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUncheckedUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyCreateManyInput = {
@@ -692,6 +699,20 @@ export type TenancyUpdateOneRequiredWithoutSecurityDepositNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenancyUpdateToOneWithWhereWithoutSecurityDepositInput, Prisma.TenancyUpdateWithoutSecurityDepositInput>, Prisma.TenancyUncheckedUpdateWithoutSecurityDepositInput>
 }
 
+export type TenancyCreateNestedOneWithoutMonthlyBillsInput = {
+  create?: Prisma.XOR<Prisma.TenancyCreateWithoutMonthlyBillsInput, Prisma.TenancyUncheckedCreateWithoutMonthlyBillsInput>
+  connectOrCreate?: Prisma.TenancyCreateOrConnectWithoutMonthlyBillsInput
+  connect?: Prisma.TenancyWhereUniqueInput
+}
+
+export type TenancyUpdateOneRequiredWithoutMonthlyBillsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenancyCreateWithoutMonthlyBillsInput, Prisma.TenancyUncheckedCreateWithoutMonthlyBillsInput>
+  connectOrCreate?: Prisma.TenancyCreateOrConnectWithoutMonthlyBillsInput
+  upsert?: Prisma.TenancyUpsertWithoutMonthlyBillsInput
+  connect?: Prisma.TenancyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenancyUpdateToOneWithWhereWithoutMonthlyBillsInput, Prisma.TenancyUpdateWithoutMonthlyBillsInput>, Prisma.TenancyUncheckedUpdateWithoutMonthlyBillsInput>
+}
+
 export type TenancyCreateWithoutTenantInput = {
   id?: string
   joiningDate: Date | string
@@ -707,6 +728,7 @@ export type TenancyCreateWithoutTenantInput = {
   invoices?: Prisma.RentInvoiceCreateNestedManyWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyUncheckedCreateWithoutTenantInput = {
@@ -724,6 +746,7 @@ export type TenancyUncheckedCreateWithoutTenantInput = {
   invoices?: Prisma.RentInvoiceUncheckedCreateNestedManyWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestUncheckedCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyCreateOrConnectWithoutTenantInput = {
@@ -784,6 +807,7 @@ export type TenancyCreateWithoutRoomInput = {
   invoices?: Prisma.RentInvoiceCreateNestedManyWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyUncheckedCreateWithoutRoomInput = {
@@ -801,6 +825,7 @@ export type TenancyUncheckedCreateWithoutRoomInput = {
   invoices?: Prisma.RentInvoiceUncheckedCreateNestedManyWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestUncheckedCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyCreateOrConnectWithoutRoomInput = {
@@ -844,6 +869,7 @@ export type TenancyCreateWithoutInvoicesInput = {
   room: Prisma.RoomCreateNestedOneWithoutTenanciesInput
   paymentRequests?: Prisma.PaymentRequestCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyUncheckedCreateWithoutInvoicesInput = {
@@ -861,6 +887,7 @@ export type TenancyUncheckedCreateWithoutInvoicesInput = {
   securityDeposit?: Prisma.SecurityDepositUncheckedCreateNestedOneWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestUncheckedCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyCreateOrConnectWithoutInvoicesInput = {
@@ -894,6 +921,7 @@ export type TenancyUpdateWithoutInvoicesInput = {
   room?: Prisma.RoomUpdateOneRequiredWithoutTenanciesNestedInput
   paymentRequests?: Prisma.PaymentRequestUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyUncheckedUpdateWithoutInvoicesInput = {
@@ -911,6 +939,7 @@ export type TenancyUncheckedUpdateWithoutInvoicesInput = {
   securityDeposit?: Prisma.SecurityDepositUncheckedUpdateOneWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUncheckedUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyCreateWithoutPaymentRequestsInput = {
@@ -928,6 +957,7 @@ export type TenancyCreateWithoutPaymentRequestsInput = {
   room: Prisma.RoomCreateNestedOneWithoutTenanciesInput
   invoices?: Prisma.RentInvoiceCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyUncheckedCreateWithoutPaymentRequestsInput = {
@@ -945,6 +975,7 @@ export type TenancyUncheckedCreateWithoutPaymentRequestsInput = {
   securityDeposit?: Prisma.SecurityDepositUncheckedCreateNestedOneWithoutTenancyInput
   invoices?: Prisma.RentInvoiceUncheckedCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyCreateOrConnectWithoutPaymentRequestsInput = {
@@ -978,6 +1009,7 @@ export type TenancyUpdateWithoutPaymentRequestsInput = {
   room?: Prisma.RoomUpdateOneRequiredWithoutTenanciesNestedInput
   invoices?: Prisma.RentInvoiceUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyUncheckedUpdateWithoutPaymentRequestsInput = {
@@ -995,6 +1027,7 @@ export type TenancyUncheckedUpdateWithoutPaymentRequestsInput = {
   securityDeposit?: Prisma.SecurityDepositUncheckedUpdateOneWithoutTenancyNestedInput
   invoices?: Prisma.RentInvoiceUncheckedUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyCreateWithoutLedgerEntriesInput = {
@@ -1012,6 +1045,7 @@ export type TenancyCreateWithoutLedgerEntriesInput = {
   room: Prisma.RoomCreateNestedOneWithoutTenanciesInput
   invoices?: Prisma.RentInvoiceCreateNestedManyWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyUncheckedCreateWithoutLedgerEntriesInput = {
@@ -1029,6 +1063,7 @@ export type TenancyUncheckedCreateWithoutLedgerEntriesInput = {
   securityDeposit?: Prisma.SecurityDepositUncheckedCreateNestedOneWithoutTenancyInput
   invoices?: Prisma.RentInvoiceUncheckedCreateNestedManyWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestUncheckedCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyCreateOrConnectWithoutLedgerEntriesInput = {
@@ -1062,6 +1097,7 @@ export type TenancyUpdateWithoutLedgerEntriesInput = {
   room?: Prisma.RoomUpdateOneRequiredWithoutTenanciesNestedInput
   invoices?: Prisma.RentInvoiceUpdateManyWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyUncheckedUpdateWithoutLedgerEntriesInput = {
@@ -1079,6 +1115,7 @@ export type TenancyUncheckedUpdateWithoutLedgerEntriesInput = {
   securityDeposit?: Prisma.SecurityDepositUncheckedUpdateOneWithoutTenancyNestedInput
   invoices?: Prisma.RentInvoiceUncheckedUpdateManyWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUncheckedUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyCreateWithoutSecurityDepositInput = {
@@ -1096,6 +1133,7 @@ export type TenancyCreateWithoutSecurityDepositInput = {
   invoices?: Prisma.RentInvoiceCreateNestedManyWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyUncheckedCreateWithoutSecurityDepositInput = {
@@ -1113,6 +1151,7 @@ export type TenancyUncheckedCreateWithoutSecurityDepositInput = {
   invoices?: Prisma.RentInvoiceUncheckedCreateNestedManyWithoutTenancyInput
   paymentRequests?: Prisma.PaymentRequestUncheckedCreateNestedManyWithoutTenancyInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutTenancyInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedCreateNestedManyWithoutTenancyInput
 }
 
 export type TenancyCreateOrConnectWithoutSecurityDepositInput = {
@@ -1146,6 +1185,7 @@ export type TenancyUpdateWithoutSecurityDepositInput = {
   invoices?: Prisma.RentInvoiceUpdateManyWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyUncheckedUpdateWithoutSecurityDepositInput = {
@@ -1160,6 +1200,95 @@ export type TenancyUncheckedUpdateWithoutSecurityDepositInput = {
   status?: Prisma.EnumTenancyStatusFieldUpdateOperationsInput | $Enums.TenancyStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invoices?: Prisma.RentInvoiceUncheckedUpdateManyWithoutTenancyNestedInput
+  paymentRequests?: Prisma.PaymentRequestUncheckedUpdateManyWithoutTenancyNestedInput
+  ledgerEntries?: Prisma.LedgerEntryUncheckedUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedUpdateManyWithoutTenancyNestedInput
+}
+
+export type TenancyCreateWithoutMonthlyBillsInput = {
+  id?: string
+  joiningDate: Date | string
+  leavingDate?: Date | string | null
+  occupancyCount?: number
+  monthlyRent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  rentDueDay: number
+  status?: $Enums.TenancyStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  securityDeposit?: Prisma.SecurityDepositCreateNestedOneWithoutTenancyInput
+  tenant: Prisma.UserCreateNestedOneWithoutTenanciesInput
+  room: Prisma.RoomCreateNestedOneWithoutTenanciesInput
+  invoices?: Prisma.RentInvoiceCreateNestedManyWithoutTenancyInput
+  paymentRequests?: Prisma.PaymentRequestCreateNestedManyWithoutTenancyInput
+  ledgerEntries?: Prisma.LedgerEntryCreateNestedManyWithoutTenancyInput
+}
+
+export type TenancyUncheckedCreateWithoutMonthlyBillsInput = {
+  id?: string
+  tenantUserId: string
+  roomId: string
+  joiningDate: Date | string
+  leavingDate?: Date | string | null
+  occupancyCount?: number
+  monthlyRent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  rentDueDay: number
+  status?: $Enums.TenancyStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  securityDeposit?: Prisma.SecurityDepositUncheckedCreateNestedOneWithoutTenancyInput
+  invoices?: Prisma.RentInvoiceUncheckedCreateNestedManyWithoutTenancyInput
+  paymentRequests?: Prisma.PaymentRequestUncheckedCreateNestedManyWithoutTenancyInput
+  ledgerEntries?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutTenancyInput
+}
+
+export type TenancyCreateOrConnectWithoutMonthlyBillsInput = {
+  where: Prisma.TenancyWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenancyCreateWithoutMonthlyBillsInput, Prisma.TenancyUncheckedCreateWithoutMonthlyBillsInput>
+}
+
+export type TenancyUpsertWithoutMonthlyBillsInput = {
+  update: Prisma.XOR<Prisma.TenancyUpdateWithoutMonthlyBillsInput, Prisma.TenancyUncheckedUpdateWithoutMonthlyBillsInput>
+  create: Prisma.XOR<Prisma.TenancyCreateWithoutMonthlyBillsInput, Prisma.TenancyUncheckedCreateWithoutMonthlyBillsInput>
+  where?: Prisma.TenancyWhereInput
+}
+
+export type TenancyUpdateToOneWithWhereWithoutMonthlyBillsInput = {
+  where?: Prisma.TenancyWhereInput
+  data: Prisma.XOR<Prisma.TenancyUpdateWithoutMonthlyBillsInput, Prisma.TenancyUncheckedUpdateWithoutMonthlyBillsInput>
+}
+
+export type TenancyUpdateWithoutMonthlyBillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  joiningDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leavingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  occupancyCount?: Prisma.IntFieldUpdateOperationsInput | number
+  monthlyRent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  rentDueDay?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumTenancyStatusFieldUpdateOperationsInput | $Enums.TenancyStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  securityDeposit?: Prisma.SecurityDepositUpdateOneWithoutTenancyNestedInput
+  tenant?: Prisma.UserUpdateOneRequiredWithoutTenanciesNestedInput
+  room?: Prisma.RoomUpdateOneRequiredWithoutTenanciesNestedInput
+  invoices?: Prisma.RentInvoiceUpdateManyWithoutTenancyNestedInput
+  paymentRequests?: Prisma.PaymentRequestUpdateManyWithoutTenancyNestedInput
+  ledgerEntries?: Prisma.LedgerEntryUpdateManyWithoutTenancyNestedInput
+}
+
+export type TenancyUncheckedUpdateWithoutMonthlyBillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  joiningDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leavingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  occupancyCount?: Prisma.IntFieldUpdateOperationsInput | number
+  monthlyRent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  rentDueDay?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumTenancyStatusFieldUpdateOperationsInput | $Enums.TenancyStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  securityDeposit?: Prisma.SecurityDepositUncheckedUpdateOneWithoutTenancyNestedInput
   invoices?: Prisma.RentInvoiceUncheckedUpdateManyWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUncheckedUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedUpdateManyWithoutTenancyNestedInput
@@ -1193,6 +1322,7 @@ export type TenancyUpdateWithoutTenantInput = {
   invoices?: Prisma.RentInvoiceUpdateManyWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyUncheckedUpdateWithoutTenantInput = {
@@ -1210,6 +1340,7 @@ export type TenancyUncheckedUpdateWithoutTenantInput = {
   invoices?: Prisma.RentInvoiceUncheckedUpdateManyWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUncheckedUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyUncheckedUpdateManyWithoutTenantInput = {
@@ -1253,6 +1384,7 @@ export type TenancyUpdateWithoutRoomInput = {
   invoices?: Prisma.RentInvoiceUpdateManyWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyUncheckedUpdateWithoutRoomInput = {
@@ -1270,6 +1402,7 @@ export type TenancyUncheckedUpdateWithoutRoomInput = {
   invoices?: Prisma.RentInvoiceUncheckedUpdateManyWithoutTenancyNestedInput
   paymentRequests?: Prisma.PaymentRequestUncheckedUpdateManyWithoutTenancyNestedInput
   ledgerEntries?: Prisma.LedgerEntryUncheckedUpdateManyWithoutTenancyNestedInput
+  monthlyBills?: Prisma.MonthlyBillUncheckedUpdateManyWithoutTenancyNestedInput
 }
 
 export type TenancyUncheckedUpdateManyWithoutRoomInput = {
@@ -1294,12 +1427,14 @@ export type TenancyCountOutputType = {
   invoices: number
   paymentRequests: number
   ledgerEntries: number
+  monthlyBills: number
 }
 
 export type TenancyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoices?: boolean | TenancyCountOutputTypeCountInvoicesArgs
   paymentRequests?: boolean | TenancyCountOutputTypeCountPaymentRequestsArgs
   ledgerEntries?: boolean | TenancyCountOutputTypeCountLedgerEntriesArgs
+  monthlyBills?: boolean | TenancyCountOutputTypeCountMonthlyBillsArgs
 }
 
 /**
@@ -1333,6 +1468,13 @@ export type TenancyCountOutputTypeCountLedgerEntriesArgs<ExtArgs extends runtime
   where?: Prisma.LedgerEntryWhereInput
 }
 
+/**
+ * TenancyCountOutputType without action
+ */
+export type TenancyCountOutputTypeCountMonthlyBillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MonthlyBillWhereInput
+}
+
 
 export type TenancySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1352,6 +1494,7 @@ export type TenancySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   invoices?: boolean | Prisma.Tenancy$invoicesArgs<ExtArgs>
   paymentRequests?: boolean | Prisma.Tenancy$paymentRequestsArgs<ExtArgs>
   ledgerEntries?: boolean | Prisma.Tenancy$ledgerEntriesArgs<ExtArgs>
+  monthlyBills?: boolean | Prisma.Tenancy$monthlyBillsArgs<ExtArgs>
   _count?: boolean | Prisma.TenancyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenancy"]>
 
@@ -1409,6 +1552,7 @@ export type TenancyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   invoices?: boolean | Prisma.Tenancy$invoicesArgs<ExtArgs>
   paymentRequests?: boolean | Prisma.Tenancy$paymentRequestsArgs<ExtArgs>
   ledgerEntries?: boolean | Prisma.Tenancy$ledgerEntriesArgs<ExtArgs>
+  monthlyBills?: boolean | Prisma.Tenancy$monthlyBillsArgs<ExtArgs>
   _count?: boolean | Prisma.TenancyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TenancyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1429,6 +1573,7 @@ export type $TenancyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     invoices: Prisma.$RentInvoicePayload<ExtArgs>[]
     paymentRequests: Prisma.$PaymentRequestPayload<ExtArgs>[]
     ledgerEntries: Prisma.$LedgerEntryPayload<ExtArgs>[]
+    monthlyBills: Prisma.$MonthlyBillPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1842,6 +1987,7 @@ export interface Prisma__TenancyClient<T, Null = never, ExtArgs extends runtime.
   invoices<T extends Prisma.Tenancy$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenancy$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RentInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   paymentRequests<T extends Prisma.Tenancy$paymentRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenancy$paymentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ledgerEntries<T extends Prisma.Tenancy$ledgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenancy$ledgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  monthlyBills<T extends Prisma.Tenancy$monthlyBillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenancy$monthlyBillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlyBillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2371,6 +2517,30 @@ export type Tenancy$ledgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.LedgerEntryScalarFieldEnum | Prisma.LedgerEntryScalarFieldEnum[]
+}
+
+/**
+ * Tenancy.monthlyBills
+ */
+export type Tenancy$monthlyBillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MonthlyBill
+   */
+  select?: Prisma.MonthlyBillSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MonthlyBill
+   */
+  omit?: Prisma.MonthlyBillOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MonthlyBillInclude<ExtArgs> | null
+  where?: Prisma.MonthlyBillWhereInput
+  orderBy?: Prisma.MonthlyBillOrderByWithRelationInput | Prisma.MonthlyBillOrderByWithRelationInput[]
+  cursor?: Prisma.MonthlyBillWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MonthlyBillScalarFieldEnum | Prisma.MonthlyBillScalarFieldEnum[]
 }
 
 /**

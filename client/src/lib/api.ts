@@ -88,10 +88,25 @@ export interface PublicRoom {
   status: RoomStatus;
 }
 
+export interface HouseRuleItem {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  sortOrder: number;
+  isActive: boolean;
+}
+
 export const publicApi = {
   getRoomAvailability: () =>
     request<{ success: boolean; message: string; data: PublicRoom[] }>(
       "/api/public/rooms/availability",
+      { method: "GET" }
+    ),
+
+  getHouseRules: () =>
+    request<{ success: boolean; message: string; data: HouseRuleItem[] }>(
+      "/api/public/house-rules",
       { method: "GET" }
     ),
 };
@@ -104,6 +119,25 @@ export interface AdminDashboardStats {
   activeTenants: number;
   formerTenants: number;
   pendingPaymentRequests: number;
+  currentMonth: string;
+  expectedRentThisMonth: number;
+  electricityThisMonth: number;
+  collectedThisMonth: number;
+  totalOutstanding: number;
+  overdueTenants: Array<{
+    tenantId: string;
+    tenantName: string;
+    roomNumber: string;
+    outstandingAmount: number;
+  }>;
+  recentApprovedPayments: Array<{
+    id: string;
+    tenantName: string;
+    roomNumber: string;
+    amount: number;
+    paymentDate: string;
+    paymentMode: string;
+  }>;
 }
 
 export const adminApi = {
@@ -276,21 +310,6 @@ export const adminApi = {
       },
     }),
 
-  generateInvoice: (
-    token: string,
-    payload: { tenancyId: string; billingMonth: string }
-  ) =>
-    request<{
-      success: boolean;
-      message: string;
-    }>("/api/admin/invoices/generate", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(payload),
-    }),
-
   getPayments: (
     token: string,
     status?: "PENDING" | "APPROVED" | "REJECTED"
@@ -385,6 +404,7 @@ export const adminApi = {
       upiId?: string;
       contactPhone?: string;
       contactEmail?: string;
+      paymentInstructions?: string;
     }
   ) =>
     request<{
@@ -398,6 +418,83 @@ export const adminApi = {
       },
       body: JSON.stringify(payload),
     }),
+
+  uploadQr: async (token: string, file: File) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    const response = await fetch(`${API_BASE_URL}/api/admin/settings/qr`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to upload QR image");
+    }
+    return data as {
+      success: boolean;
+      message: string;
+      data: AdminSettingsData;
+    };
+  },
+
+  removeQr: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: AdminSettingsData;
+    }>("/api/admin/settings/qr", {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  getHouseRules: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: HouseRuleItem[];
+    }>("/api/admin/house-rules", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  createHouseRule: (
+    token: string,
+    payload: { title: string; description: string; icon?: string }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: HouseRuleItem;
+    }>("/api/admin/house-rules", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    }),
+
+  updateHouseRule: (
+    token: string,
+    id: string,
+    payload: { title?: string; description?: string; icon?: string; isActive?: boolean }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: HouseRuleItem;
+    }>(`/api/admin/house-rules/${id}`, {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    }),
+
+  deleteHouseRule: (token: string, id: string) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>(`/api/admin/house-rules/${id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
 };
 
 export interface AdminSettingsData {
@@ -405,8 +502,10 @@ export interface AdminSettingsData {
   upiId: string | null;
   payeeName: string | null;
   upiQrFileKey: string | null;
+  qrUrl?: string | null;
   contactPhone: string | null;
   contactEmail: string | null;
+  paymentInstructions: string | null;
 }
 
 export interface TenantInvoiceItem {
@@ -447,9 +546,23 @@ export interface TenantLedgerEntry {
   runningBalance: number;
 }
 
+export interface MonthlyBillItem {
+  id: string;
+  tenancyId: string;
+  billingMonth: string;
+  rentAmount: string;
+  meterReading: string | null;
+  electricityAmount: string;
+  totalAmount: string;
+  amountPaid: string;
+  dueDate: string;
+  status: InvoiceStatus;
+}
+
 export interface TenantPaymentItem {
   id: string;
   tenancyId: string;
+  monthlyBillId?: string | null;
   amount: string;
   paymentDate: string;
   paymentMode: "UPI" | "CASH" | "BANK_TRANSFER" | "OTHER";
@@ -465,6 +578,7 @@ export interface TenantPaymentItem {
       roomNumber: string;
     };
   };
+  monthlyBill?: MonthlyBillItem | null;
 }
 
 export interface TenantProfileData {
@@ -592,6 +706,43 @@ export const tenantApi = {
       headers: { Authorization: `Bearer ${token}` },
     }),
 
+  getPaymentSettings: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: {
+        payeeName: string | null;
+        upiId: string | null;
+        paymentInstructions: string | null;
+        qrUrl: string | null;
+      };
+    }>("/api/tenant/payment-settings", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  getBillingSummary: (token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: {
+        tenancy: {
+          id: string;
+          monthlyRent: string;
+          rentDueDay: number;
+          room: {
+            id: string;
+            roomNumber: string;
+          };
+        } | null;
+        currentMonth: string;
+        monthlyBill: MonthlyBillItem | null;
+      };
+    }>("/api/tenant/billing-summary", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
   getPayments: (token: string) =>
     request<{
       success: boolean;
@@ -611,6 +762,9 @@ export const tenantApi = {
       paymentMode: "UPI" | "CASH" | "BANK_TRANSFER" | "OTHER";
       utrNumber?: string;
       remarks?: string;
+      billingMonth?: string;
+      meterReading?: number;
+      electricityAmount?: number;
     }
   ) =>
     request<{
@@ -697,6 +851,7 @@ export interface AdminPaymentRequest {
       roomNumber: string;
     };
   };
+  monthlyBill?: MonthlyBillItem | null;
 }
 
 export type InvoiceStatus = "UNPAID" | "PARTIALLY_PAID" | "PAID" | "OVERDUE";

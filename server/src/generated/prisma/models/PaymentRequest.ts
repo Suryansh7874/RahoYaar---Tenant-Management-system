@@ -46,6 +46,7 @@ export type PaymentRequestMinAggregateOutputType = {
   reviewedAt: Date | null
   reviewedBy: string | null
   rejectionReason: string | null
+  monthlyBillId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +63,7 @@ export type PaymentRequestMaxAggregateOutputType = {
   reviewedAt: Date | null
   reviewedBy: string | null
   rejectionReason: string | null
+  monthlyBillId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -78,6 +80,7 @@ export type PaymentRequestCountAggregateOutputType = {
   reviewedAt: number
   reviewedBy: number
   rejectionReason: number
+  monthlyBillId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -104,6 +107,7 @@ export type PaymentRequestMinAggregateInputType = {
   reviewedAt?: true
   reviewedBy?: true
   rejectionReason?: true
+  monthlyBillId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -120,6 +124,7 @@ export type PaymentRequestMaxAggregateInputType = {
   reviewedAt?: true
   reviewedBy?: true
   rejectionReason?: true
+  monthlyBillId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -136,6 +141,7 @@ export type PaymentRequestCountAggregateInputType = {
   reviewedAt?: true
   reviewedBy?: true
   rejectionReason?: true
+  monthlyBillId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -239,6 +245,7 @@ export type PaymentRequestGroupByOutputType = {
   reviewedAt: Date | null
   reviewedBy: string | null
   rejectionReason: string | null
+  monthlyBillId: string | null
   createdAt: Date
   updatedAt: Date
   _count: PaymentRequestCountAggregateOutputType | null
@@ -278,8 +285,10 @@ export type PaymentRequestWhereInput = {
   reviewedAt?: Prisma.DateTimeNullableFilter<"PaymentRequest"> | Date | string | null
   reviewedBy?: Prisma.StringNullableFilter<"PaymentRequest"> | string | null
   rejectionReason?: Prisma.StringNullableFilter<"PaymentRequest"> | string | null
+  monthlyBillId?: Prisma.StringNullableFilter<"PaymentRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PaymentRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PaymentRequest"> | Date | string
+  monthlyBill?: Prisma.XOR<Prisma.MonthlyBillNullableScalarRelationFilter, Prisma.MonthlyBillWhereInput> | null
   tenancy?: Prisma.XOR<Prisma.TenancyScalarRelationFilter, Prisma.TenancyWhereInput>
   payments?: Prisma.PaymentListRelationFilter
 }
@@ -296,8 +305,10 @@ export type PaymentRequestOrderByWithRelationInput = {
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  monthlyBillId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  monthlyBill?: Prisma.MonthlyBillOrderByWithRelationInput
   tenancy?: Prisma.TenancyOrderByWithRelationInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
 }
@@ -317,8 +328,10 @@ export type PaymentRequestWhereUniqueInput = Prisma.AtLeast<{
   reviewedAt?: Prisma.DateTimeNullableFilter<"PaymentRequest"> | Date | string | null
   reviewedBy?: Prisma.StringNullableFilter<"PaymentRequest"> | string | null
   rejectionReason?: Prisma.StringNullableFilter<"PaymentRequest"> | string | null
+  monthlyBillId?: Prisma.StringNullableFilter<"PaymentRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PaymentRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PaymentRequest"> | Date | string
+  monthlyBill?: Prisma.XOR<Prisma.MonthlyBillNullableScalarRelationFilter, Prisma.MonthlyBillWhereInput> | null
   tenancy?: Prisma.XOR<Prisma.TenancyScalarRelationFilter, Prisma.TenancyWhereInput>
   payments?: Prisma.PaymentListRelationFilter
 }, "id">
@@ -335,6 +348,7 @@ export type PaymentRequestOrderByWithAggregationInput = {
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  monthlyBillId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PaymentRequestCountOrderByAggregateInput
@@ -359,6 +373,7 @@ export type PaymentRequestScalarWhereWithAggregatesInput = {
   reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PaymentRequest"> | Date | string | null
   reviewedBy?: Prisma.StringNullableWithAggregatesFilter<"PaymentRequest"> | string | null
   rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"PaymentRequest"> | string | null
+  monthlyBillId?: Prisma.StringNullableWithAggregatesFilter<"PaymentRequest"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PaymentRequest"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PaymentRequest"> | Date | string
 }
@@ -376,6 +391,7 @@ export type PaymentRequestCreateInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyBill?: Prisma.MonthlyBillCreateNestedOneWithoutPaymentRequestsInput
   tenancy: Prisma.TenancyCreateNestedOneWithoutPaymentRequestsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPaymentRequestInput
 }
@@ -392,6 +408,7 @@ export type PaymentRequestUncheckedCreateInput = {
   reviewedAt?: Date | string | null
   reviewedBy?: string | null
   rejectionReason?: string | null
+  monthlyBillId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPaymentRequestInput
@@ -410,6 +427,7 @@ export type PaymentRequestUpdateInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyBill?: Prisma.MonthlyBillUpdateOneWithoutPaymentRequestsNestedInput
   tenancy?: Prisma.TenancyUpdateOneRequiredWithoutPaymentRequestsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPaymentRequestNestedInput
 }
@@ -426,6 +444,7 @@ export type PaymentRequestUncheckedUpdateInput = {
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  monthlyBillId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPaymentRequestNestedInput
@@ -443,6 +462,7 @@ export type PaymentRequestCreateManyInput = {
   reviewedAt?: Date | string | null
   reviewedBy?: string | null
   rejectionReason?: string | null
+  monthlyBillId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -474,6 +494,7 @@ export type PaymentRequestUncheckedUpdateManyInput = {
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  monthlyBillId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -500,6 +521,7 @@ export type PaymentRequestCountOrderByAggregateInput = {
   reviewedAt?: Prisma.SortOrder
   reviewedBy?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
+  monthlyBillId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -520,6 +542,7 @@ export type PaymentRequestMaxOrderByAggregateInput = {
   reviewedAt?: Prisma.SortOrder
   reviewedBy?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
+  monthlyBillId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -536,6 +559,7 @@ export type PaymentRequestMinOrderByAggregateInput = {
   reviewedAt?: Prisma.SortOrder
   reviewedBy?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
+  monthlyBillId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -615,6 +639,48 @@ export type PaymentRequestUpdateOneWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentRequestUpdateToOneWithWhereWithoutPaymentsInput, Prisma.PaymentRequestUpdateWithoutPaymentsInput>, Prisma.PaymentRequestUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type PaymentRequestCreateNestedManyWithoutMonthlyBillInput = {
+  create?: Prisma.XOR<Prisma.PaymentRequestCreateWithoutMonthlyBillInput, Prisma.PaymentRequestUncheckedCreateWithoutMonthlyBillInput> | Prisma.PaymentRequestCreateWithoutMonthlyBillInput[] | Prisma.PaymentRequestUncheckedCreateWithoutMonthlyBillInput[]
+  connectOrCreate?: Prisma.PaymentRequestCreateOrConnectWithoutMonthlyBillInput | Prisma.PaymentRequestCreateOrConnectWithoutMonthlyBillInput[]
+  createMany?: Prisma.PaymentRequestCreateManyMonthlyBillInputEnvelope
+  connect?: Prisma.PaymentRequestWhereUniqueInput | Prisma.PaymentRequestWhereUniqueInput[]
+}
+
+export type PaymentRequestUncheckedCreateNestedManyWithoutMonthlyBillInput = {
+  create?: Prisma.XOR<Prisma.PaymentRequestCreateWithoutMonthlyBillInput, Prisma.PaymentRequestUncheckedCreateWithoutMonthlyBillInput> | Prisma.PaymentRequestCreateWithoutMonthlyBillInput[] | Prisma.PaymentRequestUncheckedCreateWithoutMonthlyBillInput[]
+  connectOrCreate?: Prisma.PaymentRequestCreateOrConnectWithoutMonthlyBillInput | Prisma.PaymentRequestCreateOrConnectWithoutMonthlyBillInput[]
+  createMany?: Prisma.PaymentRequestCreateManyMonthlyBillInputEnvelope
+  connect?: Prisma.PaymentRequestWhereUniqueInput | Prisma.PaymentRequestWhereUniqueInput[]
+}
+
+export type PaymentRequestUpdateManyWithoutMonthlyBillNestedInput = {
+  create?: Prisma.XOR<Prisma.PaymentRequestCreateWithoutMonthlyBillInput, Prisma.PaymentRequestUncheckedCreateWithoutMonthlyBillInput> | Prisma.PaymentRequestCreateWithoutMonthlyBillInput[] | Prisma.PaymentRequestUncheckedCreateWithoutMonthlyBillInput[]
+  connectOrCreate?: Prisma.PaymentRequestCreateOrConnectWithoutMonthlyBillInput | Prisma.PaymentRequestCreateOrConnectWithoutMonthlyBillInput[]
+  upsert?: Prisma.PaymentRequestUpsertWithWhereUniqueWithoutMonthlyBillInput | Prisma.PaymentRequestUpsertWithWhereUniqueWithoutMonthlyBillInput[]
+  createMany?: Prisma.PaymentRequestCreateManyMonthlyBillInputEnvelope
+  set?: Prisma.PaymentRequestWhereUniqueInput | Prisma.PaymentRequestWhereUniqueInput[]
+  disconnect?: Prisma.PaymentRequestWhereUniqueInput | Prisma.PaymentRequestWhereUniqueInput[]
+  delete?: Prisma.PaymentRequestWhereUniqueInput | Prisma.PaymentRequestWhereUniqueInput[]
+  connect?: Prisma.PaymentRequestWhereUniqueInput | Prisma.PaymentRequestWhereUniqueInput[]
+  update?: Prisma.PaymentRequestUpdateWithWhereUniqueWithoutMonthlyBillInput | Prisma.PaymentRequestUpdateWithWhereUniqueWithoutMonthlyBillInput[]
+  updateMany?: Prisma.PaymentRequestUpdateManyWithWhereWithoutMonthlyBillInput | Prisma.PaymentRequestUpdateManyWithWhereWithoutMonthlyBillInput[]
+  deleteMany?: Prisma.PaymentRequestScalarWhereInput | Prisma.PaymentRequestScalarWhereInput[]
+}
+
+export type PaymentRequestUncheckedUpdateManyWithoutMonthlyBillNestedInput = {
+  create?: Prisma.XOR<Prisma.PaymentRequestCreateWithoutMonthlyBillInput, Prisma.PaymentRequestUncheckedCreateWithoutMonthlyBillInput> | Prisma.PaymentRequestCreateWithoutMonthlyBillInput[] | Prisma.PaymentRequestUncheckedCreateWithoutMonthlyBillInput[]
+  connectOrCreate?: Prisma.PaymentRequestCreateOrConnectWithoutMonthlyBillInput | Prisma.PaymentRequestCreateOrConnectWithoutMonthlyBillInput[]
+  upsert?: Prisma.PaymentRequestUpsertWithWhereUniqueWithoutMonthlyBillInput | Prisma.PaymentRequestUpsertWithWhereUniqueWithoutMonthlyBillInput[]
+  createMany?: Prisma.PaymentRequestCreateManyMonthlyBillInputEnvelope
+  set?: Prisma.PaymentRequestWhereUniqueInput | Prisma.PaymentRequestWhereUniqueInput[]
+  disconnect?: Prisma.PaymentRequestWhereUniqueInput | Prisma.PaymentRequestWhereUniqueInput[]
+  delete?: Prisma.PaymentRequestWhereUniqueInput | Prisma.PaymentRequestWhereUniqueInput[]
+  connect?: Prisma.PaymentRequestWhereUniqueInput | Prisma.PaymentRequestWhereUniqueInput[]
+  update?: Prisma.PaymentRequestUpdateWithWhereUniqueWithoutMonthlyBillInput | Prisma.PaymentRequestUpdateWithWhereUniqueWithoutMonthlyBillInput[]
+  updateMany?: Prisma.PaymentRequestUpdateManyWithWhereWithoutMonthlyBillInput | Prisma.PaymentRequestUpdateManyWithWhereWithoutMonthlyBillInput[]
+  deleteMany?: Prisma.PaymentRequestScalarWhereInput | Prisma.PaymentRequestScalarWhereInput[]
+}
+
 export type PaymentRequestCreateWithoutTenancyInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -628,6 +694,7 @@ export type PaymentRequestCreateWithoutTenancyInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyBill?: Prisma.MonthlyBillCreateNestedOneWithoutPaymentRequestsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPaymentRequestInput
 }
 
@@ -642,6 +709,7 @@ export type PaymentRequestUncheckedCreateWithoutTenancyInput = {
   reviewedAt?: Date | string | null
   reviewedBy?: string | null
   rejectionReason?: string | null
+  monthlyBillId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPaymentRequestInput
@@ -688,6 +756,7 @@ export type PaymentRequestScalarWhereInput = {
   reviewedAt?: Prisma.DateTimeNullableFilter<"PaymentRequest"> | Date | string | null
   reviewedBy?: Prisma.StringNullableFilter<"PaymentRequest"> | string | null
   rejectionReason?: Prisma.StringNullableFilter<"PaymentRequest"> | string | null
+  monthlyBillId?: Prisma.StringNullableFilter<"PaymentRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PaymentRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PaymentRequest"> | Date | string
 }
@@ -705,6 +774,7 @@ export type PaymentRequestCreateWithoutPaymentsInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyBill?: Prisma.MonthlyBillCreateNestedOneWithoutPaymentRequestsInput
   tenancy: Prisma.TenancyCreateNestedOneWithoutPaymentRequestsInput
 }
 
@@ -720,6 +790,7 @@ export type PaymentRequestUncheckedCreateWithoutPaymentsInput = {
   reviewedAt?: Date | string | null
   reviewedBy?: string | null
   rejectionReason?: string | null
+  monthlyBillId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -753,6 +824,7 @@ export type PaymentRequestUpdateWithoutPaymentsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyBill?: Prisma.MonthlyBillUpdateOneWithoutPaymentRequestsNestedInput
   tenancy?: Prisma.TenancyUpdateOneRequiredWithoutPaymentRequestsNestedInput
 }
 
@@ -768,8 +840,69 @@ export type PaymentRequestUncheckedUpdateWithoutPaymentsInput = {
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  monthlyBillId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PaymentRequestCreateWithoutMonthlyBillInput = {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentDate: Date | string
+  paymentMode: $Enums.PaymentMode
+  utrNumber?: string | null
+  remarks?: string | null
+  status?: $Enums.PaymentRequestStatus
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
+  rejectionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenancy: Prisma.TenancyCreateNestedOneWithoutPaymentRequestsInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutPaymentRequestInput
+}
+
+export type PaymentRequestUncheckedCreateWithoutMonthlyBillInput = {
+  id?: string
+  tenancyId: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentDate: Date | string
+  paymentMode: $Enums.PaymentMode
+  utrNumber?: string | null
+  remarks?: string | null
+  status?: $Enums.PaymentRequestStatus
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
+  rejectionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPaymentRequestInput
+}
+
+export type PaymentRequestCreateOrConnectWithoutMonthlyBillInput = {
+  where: Prisma.PaymentRequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.PaymentRequestCreateWithoutMonthlyBillInput, Prisma.PaymentRequestUncheckedCreateWithoutMonthlyBillInput>
+}
+
+export type PaymentRequestCreateManyMonthlyBillInputEnvelope = {
+  data: Prisma.PaymentRequestCreateManyMonthlyBillInput | Prisma.PaymentRequestCreateManyMonthlyBillInput[]
+  skipDuplicates?: boolean
+}
+
+export type PaymentRequestUpsertWithWhereUniqueWithoutMonthlyBillInput = {
+  where: Prisma.PaymentRequestWhereUniqueInput
+  update: Prisma.XOR<Prisma.PaymentRequestUpdateWithoutMonthlyBillInput, Prisma.PaymentRequestUncheckedUpdateWithoutMonthlyBillInput>
+  create: Prisma.XOR<Prisma.PaymentRequestCreateWithoutMonthlyBillInput, Prisma.PaymentRequestUncheckedCreateWithoutMonthlyBillInput>
+}
+
+export type PaymentRequestUpdateWithWhereUniqueWithoutMonthlyBillInput = {
+  where: Prisma.PaymentRequestWhereUniqueInput
+  data: Prisma.XOR<Prisma.PaymentRequestUpdateWithoutMonthlyBillInput, Prisma.PaymentRequestUncheckedUpdateWithoutMonthlyBillInput>
+}
+
+export type PaymentRequestUpdateManyWithWhereWithoutMonthlyBillInput = {
+  where: Prisma.PaymentRequestScalarWhereInput
+  data: Prisma.XOR<Prisma.PaymentRequestUpdateManyMutationInput, Prisma.PaymentRequestUncheckedUpdateManyWithoutMonthlyBillInput>
 }
 
 export type PaymentRequestCreateManyTenancyInput = {
@@ -783,6 +916,7 @@ export type PaymentRequestCreateManyTenancyInput = {
   reviewedAt?: Date | string | null
   reviewedBy?: string | null
   rejectionReason?: string | null
+  monthlyBillId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -800,6 +934,7 @@ export type PaymentRequestUpdateWithoutTenancyInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyBill?: Prisma.MonthlyBillUpdateOneWithoutPaymentRequestsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPaymentRequestNestedInput
 }
 
@@ -814,6 +949,7 @@ export type PaymentRequestUncheckedUpdateWithoutTenancyInput = {
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  monthlyBillId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPaymentRequestNestedInput
@@ -821,6 +957,73 @@ export type PaymentRequestUncheckedUpdateWithoutTenancyInput = {
 
 export type PaymentRequestUncheckedUpdateManyWithoutTenancyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  utrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPaymentRequestStatusFieldUpdateOperationsInput | $Enums.PaymentRequestStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  monthlyBillId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PaymentRequestCreateManyMonthlyBillInput = {
+  id?: string
+  tenancyId: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentDate: Date | string
+  paymentMode: $Enums.PaymentMode
+  utrNumber?: string | null
+  remarks?: string | null
+  status?: $Enums.PaymentRequestStatus
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
+  rejectionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PaymentRequestUpdateWithoutMonthlyBillInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  utrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPaymentRequestStatusFieldUpdateOperationsInput | $Enums.PaymentRequestStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenancy?: Prisma.TenancyUpdateOneRequiredWithoutPaymentRequestsNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutPaymentRequestNestedInput
+}
+
+export type PaymentRequestUncheckedUpdateWithoutMonthlyBillInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenancyId?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
+  utrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPaymentRequestStatusFieldUpdateOperationsInput | $Enums.PaymentRequestStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutPaymentRequestNestedInput
+}
+
+export type PaymentRequestUncheckedUpdateManyWithoutMonthlyBillInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenancyId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentMode?: Prisma.EnumPaymentModeFieldUpdateOperationsInput | $Enums.PaymentMode
@@ -877,8 +1080,10 @@ export type PaymentRequestSelect<ExtArgs extends runtime.Types.Extensions.Intern
   reviewedAt?: boolean
   reviewedBy?: boolean
   rejectionReason?: boolean
+  monthlyBillId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  monthlyBill?: boolean | Prisma.PaymentRequest$monthlyBillArgs<ExtArgs>
   tenancy?: boolean | Prisma.TenancyDefaultArgs<ExtArgs>
   payments?: boolean | Prisma.PaymentRequest$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentRequestCountOutputTypeDefaultArgs<ExtArgs>
@@ -896,8 +1101,10 @@ export type PaymentRequestSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   reviewedAt?: boolean
   reviewedBy?: boolean
   rejectionReason?: boolean
+  monthlyBillId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  monthlyBill?: boolean | Prisma.PaymentRequest$monthlyBillArgs<ExtArgs>
   tenancy?: boolean | Prisma.TenancyDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["paymentRequest"]>
 
@@ -913,8 +1120,10 @@ export type PaymentRequestSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   reviewedAt?: boolean
   reviewedBy?: boolean
   rejectionReason?: boolean
+  monthlyBillId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  monthlyBill?: boolean | Prisma.PaymentRequest$monthlyBillArgs<ExtArgs>
   tenancy?: boolean | Prisma.TenancyDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["paymentRequest"]>
 
@@ -930,26 +1139,31 @@ export type PaymentRequestSelectScalar = {
   reviewedAt?: boolean
   reviewedBy?: boolean
   rejectionReason?: boolean
+  monthlyBillId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PaymentRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenancyId" | "amount" | "paymentDate" | "paymentMode" | "utrNumber" | "remarks" | "status" | "reviewedAt" | "reviewedBy" | "rejectionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["paymentRequest"]>
+export type PaymentRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenancyId" | "amount" | "paymentDate" | "paymentMode" | "utrNumber" | "remarks" | "status" | "reviewedAt" | "reviewedBy" | "rejectionReason" | "monthlyBillId" | "createdAt" | "updatedAt", ExtArgs["result"]["paymentRequest"]>
 export type PaymentRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  monthlyBill?: boolean | Prisma.PaymentRequest$monthlyBillArgs<ExtArgs>
   tenancy?: boolean | Prisma.TenancyDefaultArgs<ExtArgs>
   payments?: boolean | Prisma.PaymentRequest$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentRequestCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PaymentRequestIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  monthlyBill?: boolean | Prisma.PaymentRequest$monthlyBillArgs<ExtArgs>
   tenancy?: boolean | Prisma.TenancyDefaultArgs<ExtArgs>
 }
 export type PaymentRequestIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  monthlyBill?: boolean | Prisma.PaymentRequest$monthlyBillArgs<ExtArgs>
   tenancy?: boolean | Prisma.TenancyDefaultArgs<ExtArgs>
 }
 
 export type $PaymentRequestPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PaymentRequest"
   objects: {
+    monthlyBill: Prisma.$MonthlyBillPayload<ExtArgs> | null
     tenancy: Prisma.$TenancyPayload<ExtArgs>
     payments: Prisma.$PaymentPayload<ExtArgs>[]
   }
@@ -965,6 +1179,7 @@ export type $PaymentRequestPayload<ExtArgs extends runtime.Types.Extensions.Inte
     reviewedAt: Date | null
     reviewedBy: string | null
     rejectionReason: string | null
+    monthlyBillId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["paymentRequest"]>
@@ -1361,6 +1576,7 @@ readonly fields: PaymentRequestFieldRefs;
  */
 export interface Prisma__PaymentRequestClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  monthlyBill<T extends Prisma.PaymentRequest$monthlyBillArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PaymentRequest$monthlyBillArgs<ExtArgs>>): Prisma.Prisma__MonthlyBillClient<runtime.Types.Result.GetResult<Prisma.$MonthlyBillPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   tenancy<T extends Prisma.TenancyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenancyDefaultArgs<ExtArgs>>): Prisma.Prisma__TenancyClient<runtime.Types.Result.GetResult<Prisma.$TenancyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   payments<T extends Prisma.PaymentRequest$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PaymentRequest$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1403,6 +1619,7 @@ export interface PaymentRequestFieldRefs {
   readonly reviewedAt: Prisma.FieldRef<"PaymentRequest", 'DateTime'>
   readonly reviewedBy: Prisma.FieldRef<"PaymentRequest", 'String'>
   readonly rejectionReason: Prisma.FieldRef<"PaymentRequest", 'String'>
+  readonly monthlyBillId: Prisma.FieldRef<"PaymentRequest", 'String'>
   readonly createdAt: Prisma.FieldRef<"PaymentRequest", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PaymentRequest", 'DateTime'>
 }
@@ -1803,6 +2020,25 @@ export type PaymentRequestDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many PaymentRequests to delete.
    */
   limit?: number
+}
+
+/**
+ * PaymentRequest.monthlyBill
+ */
+export type PaymentRequest$monthlyBillArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MonthlyBill
+   */
+  select?: Prisma.MonthlyBillSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MonthlyBill
+   */
+  omit?: Prisma.MonthlyBillOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MonthlyBillInclude<ExtArgs> | null
+  where?: Prisma.MonthlyBillWhereInput
 }
 
 /**

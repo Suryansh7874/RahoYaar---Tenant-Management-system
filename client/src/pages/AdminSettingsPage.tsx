@@ -1,12 +1,9 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useAuth } from "../context/AuthContext";
-import { adminApi } from "../lib/api";
-import { HOSTEL_LIVING_RULES, type HostelRule } from "../data/hostelRules";
+import { adminApi, type HouseRuleItem } from "../lib/api";
 import { Button, Card, Input } from "../components/ui";
 
 const DEFAULT_RENT_KEY = "rahoyaar_default_monthly_rent";
-const PAYMENT_INSTRUCTIONS_KEY = "rahoyaar_payment_instructions";
-const RULES_STORAGE_KEY = "rahoyaar_hostel_rules";
 
 export function AdminSettingsPage() {
   const { token } = useAuth();
@@ -19,39 +16,32 @@ export function AdminSettingsPage() {
   const [contactPhone, setContactPhone] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [upiId, setUpiId] = useState("");
+  const [qrUrl, setQrUrl] = useState<string | null>(null);
+  const [isUploadingQr, setIsUploadingQr] = useState(false);
   const [defaultRent, setDefaultRent] = useState(
     () => localStorage.getItem(DEFAULT_RENT_KEY) || "6000"
   );
-  const [paymentInstructions, setPaymentInstructions] = useState(
-    () =>
-      localStorage.getItem(PAYMENT_INSTRUCTIONS_KEY) ||
-      "Pay via UPI using the ID above and submit your UTR number in the Payments tab."
-  );
+  const [paymentInstructions, setPaymentInstructions] = useState("");
 
-  const [rules, setRules] = useState<HostelRule[]>(() => {
-    const saved = localStorage.getItem(RULES_STORAGE_KEY);
-    if (saved) {
-      try {
-        return JSON.parse(saved) as HostelRule[];
-      } catch {
-        return HOSTEL_LIVING_RULES;
-      }
-    }
-    return HOSTEL_LIVING_RULES;
-  });
+  const [rules, setRules] = useState<HouseRuleItem[]>([]);
+  const [newRuleTitle, setNewRuleTitle] = useState("");
+  const [newRuleDesc, setNewRuleDesc] = useState("");
+  const [isRuleBusy, setIsRuleBusy] = useState(false);
 
   useEffect(() => {
     if (!token) return;
     let cancelled = false;
 
-    adminApi
-      .getSettings(token)
-      .then((res) => {
+    Promise.all([adminApi.getSettings(token), adminApi.getHouseRules(token)])
+      .then(([res, rulesRes]) => {
         if (!cancelled) {
           setPayeeName(res.data.payeeName || "RahoYaar Hostel");
           setContactPhone(res.data.contactPhone || "");
           setContactEmail(res.data.contactEmail || "");
           setUpiId(res.data.upiId || "");
+          setPaymentInstructions(res.data.paymentInstructions || "");
+          setQrUrl(res.data.qrUrl ?? null);
+          setRules(rulesRes.data);
           setIsLoading(false);
         }
       })
@@ -88,9 +78,9 @@ export function AdminSettingsPage() {
         contactPhone: contactPhone.trim(),
         contactEmail: contactEmail.trim(),
         upiId: upiId.trim(),
+        paymentInstructions: paymentInstructions.trim(),
       });
       localStorage.setItem(DEFAULT_RENT_KEY, String(parsedRent));
-      localStorage.setItem(PAYMENT_INSTRUCTIONS_KEY, paymentInstructions.trim());
       setSuccessMessage(res.message);
     } catch (err) {
       setError(
@@ -111,9 +101,107 @@ export function AdminSettingsPage() {
     );
   };
 
-  const handleSaveRules = () => {
-    localStorage.setItem(RULES_STORAGE_KEY, JSON.stringify(rules));
-    setSuccessMessage("Hostel Living Rules updated.");
+  const handleSaveRule = async (rule: HouseRuleItem) => {
+    if (!token) return;
+    setError(null);
+    setSuccessMessage(null);
+    setIsRuleBusy(true);
+    try {
+      const res = await adminApi.updateHouseRule(token, rule.id, {
+        title: rule.title,
+        description: rule.description,
+      });
+      setRules((prev) => prev.map((r) => (r.id === rule.id ? res.data : r)));
+      setSuccessMessage(res.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update rule.");
+    } finally {
+      setIsRuleBusy(false);
+    }
+  };
+
+  const handleAddRule = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!token || !newRuleTitle.trim() || !newRuleDesc.trim()) return;
+    setError(null);
+    setSuccessMessage(null);
+    setIsRuleBusy(true);
+    try {
+      const res = await adminApi.createHouseRule(token, {
+        title: newRuleTitle.trim(),
+        description: newRuleDesc.trim(),
+      });
+      setRules((prev) => [...prev, res.data]);
+      setNewRuleTitle("");
+      setNewRuleDesc("");
+      setSuccessMessage(res.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to add rule.");
+    } finally {
+      setIsRuleBusy(false);
+    }
+  };
+
+  const handleDeleteRule = async (id: string) => {
+    if (!token) return;
+    setError(null);
+    setSuccessMessage(null);
+    setIsRuleBusy(true);
+    try {
+      const res = await adminApi.deleteHouseRule(token, id);
+      setRules((prev) => prev.filter((r) => r.id !== id));
+      setSuccessMessage(res.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to delete rule.");
+    } finally {
+      setIsRuleBusy(false);
+    }
+  };
+
+  const handleQrUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !token) return;
+    setError(null);
+    setSuccessMessage(null);
+    if (file.size > 5 * 1024 * 1024) {
+      setError("QR image must be 5 MB or less.");
+      return;
+    }
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+      setError("QR image must be JPEG or PNG.");
+      return;
+    }
+    setIsUploadingQr(true);
+    try {
+      const res = await adminApi.uploadQr(token, file);
+      setQrUrl(res.data.qrUrl ?? null);
+      setSuccessMessage(res.message);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to upload QR image."
+      );
+    } finally {
+      setIsUploadingQr(false);
+    }
+  };
+
+  const handleRemoveQr = async () => {
+    if (!token) return;
+    setError(null);
+    setSuccessMessage(null);
+    setIsUploadingQr(true);
+    try {
+      const res = await adminApi.removeQr(token);
+      setQrUrl(null);
+      setSuccessMessage(res.message);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to remove QR image."
+      );
+    } finally {
+      setIsUploadingQr(false);
+    }
   };
 
   return (
@@ -226,27 +314,82 @@ export function AdminSettingsPage() {
                 </Button>
               </div>
             </form>
+
+            <div className="mt-6 border-t border-slate-200 dark:border-slate-800 pt-5 space-y-3">
+              <h3 className="text-sm font-semibold text-[#0B1739] dark:text-white">
+                UPI QR Code
+              </h3>
+              {qrUrl && (
+                <img
+                  src={qrUrl}
+                  alt="UPI QR Code"
+                  className="h-40 w-40 rounded-lg border border-slate-200 object-contain bg-white p-2"
+                />
+              )}
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="inline-block cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700">
+                  {isUploadingQr
+                    ? "Processing..."
+                    : qrUrl
+                    ? "Replace QR Image"
+                    : "Upload QR Image"}
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png"
+                    className="hidden"
+                    disabled={isUploadingQr}
+                    onChange={handleQrUpload}
+                  />
+                </label>
+                {qrUrl && (
+                  <Button
+                    type="button"
+                    variant="danger"
+                    size="sm"
+                    disabled={isUploadingQr}
+                    onClick={handleRemoveQr}
+                  >
+                    Remove QR
+                  </Button>
+                )}
+              </div>
+            </div>
           </Card>
 
           <Card className="p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#0B1739]">
-                Hostel Living Rules
-              </h2>
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={handleSaveRules}
-              >
-                Save Rules
+            <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">
+              Hostel Living Rules
+            </h2>
+            <form
+              onSubmit={handleAddRule}
+              className="grid grid-cols-1 gap-2 rounded-xl border border-blue-200 bg-blue-50/40 dark:border-blue-900 dark:bg-blue-950/20 p-3 sm:grid-cols-4"
+            >
+              <Input
+                type="text"
+                value={newRuleTitle}
+                onChange={(e) => setNewRuleTitle(e.target.value)}
+                placeholder="New rule title"
+                disabled={isRuleBusy}
+                required
+              />
+              <Input
+                type="text"
+                value={newRuleDesc}
+                onChange={(e) => setNewRuleDesc(e.target.value)}
+                placeholder="New rule description"
+                className="sm:col-span-2"
+                disabled={isRuleBusy}
+                required
+              />
+              <Button type="submit" size="sm" disabled={isRuleBusy}>
+                Add Rule
               </Button>
-            </div>
+            </form>
             <div className="space-y-3">
               {rules.map((rule, index) => (
                 <div
                   key={rule.id}
-                  className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:grid-cols-3"
+                  className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-900 p-3 sm:grid-cols-4"
                 >
                   <Input
                     type="text"
@@ -264,6 +407,26 @@ export function AdminSettingsPage() {
                     }
                     className="sm:col-span-2"
                   />
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      disabled={isRuleBusy}
+                      onClick={() => handleSaveRule(rule)}
+                    >
+                      Save
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="danger"
+                      size="sm"
+                      disabled={isRuleBusy}
+                      onClick={() => handleDeleteRule(rule.id)}
+                    >
+                      Delete
+                    </Button>
+                  </div>
                 </div>
               ))}
             </div>

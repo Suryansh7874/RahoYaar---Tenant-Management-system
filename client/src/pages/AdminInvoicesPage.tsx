@@ -1,18 +1,11 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type FormEvent,
-} from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import {
   adminApi,
   type AdminInvoice,
-  type AdminTenant,
   type InvoiceStatus,
 } from "../lib/api";
-import { Badge, Button, Card, Input, Select, Table } from "../components/ui";
+import { Badge, Button, Card, Table } from "../components/ui";
 
 type InvoiceFilter = "ALL" | InvoiceStatus;
 
@@ -29,18 +22,9 @@ const STATUS_BADGE: Record<
 export function AdminInvoicesPage() {
   const { token } = useAuth();
   const [invoices, setInvoices] = useState<AdminInvoice[]>([]);
-  const [activeTenants, setActiveTenants] = useState<AdminTenant[]>([]);
   const [filter, setFilter] = useState<InvoiceFilter>("ALL");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
-
-  const [tenancyId, setTenancyId] = useState("");
-  const [billingMonth, setBillingMonth] = useState(() =>
-    new Date().toISOString().slice(0, 7)
-  );
-  const [isGenerating, setIsGenerating] = useState(false);
-
   const [selectedInvoice, setSelectedInvoice] = useState<AdminInvoice | null>(
     null
   );
@@ -50,12 +34,8 @@ export function AdminInvoicesPage() {
     setIsLoading(true);
     setError(null);
     try {
-      const [invoicesRes, tenantsRes] = await Promise.all([
-        adminApi.getInvoices(token),
-        adminApi.getTenants(token, "ACTIVE"),
-      ]);
+      const invoicesRes = await adminApi.getInvoices(token);
       setInvoices(invoicesRes.data);
-      setActiveTenants(tenantsRes.data);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to load invoices."
@@ -69,59 +49,20 @@ export function AdminInvoicesPage() {
     fetchData();
   }, [fetchData]);
 
-  const activeTenancyOptions = useMemo(() => {
-    return activeTenants.flatMap((tenant) =>
-      tenant.tenancies
-        .filter((t) => t.status === "ACTIVE")
-        .map((t) => ({
-          tenancyId: t.id,
-          label: `${tenant.name} — Room ${t.room.roomNumber} (₹${t.monthlyRent}/mo)`,
-        }))
-    );
-  }, [activeTenants]);
-
   const filteredInvoices = useMemo(() => {
     if (filter === "ALL") return invoices;
     return invoices.filter((inv) => inv.status === filter);
   }, [invoices, filter]);
 
-  const handleGenerate = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!token) return;
-    setError(null);
-    setSuccessMessage(null);
-
-    if (!tenancyId || !/^\d{4}-(0[1-9]|1[0-2])$/.test(billingMonth)) {
-      setError("Select an active tenancy and enter a valid YYYY-MM month.");
-      return;
-    }
-
-    setIsGenerating(true);
-    try {
-      const res = await adminApi.generateInvoice(token, {
-        tenancyId,
-        billingMonth,
-      });
-      setSuccessMessage(res.message);
-      setTenancyId("");
-      await fetchData();
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Failed to generate invoice."
-      );
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739] dark:text-white">
           Rent &amp; Invoices
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Generate monthly rent invoices and track payment status
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          Historical rent invoices and payment records (new monthly billing is
+          managed through Monthly Bills)
         </p>
       </div>
 
@@ -133,73 +74,6 @@ export function AdminInvoicesPage() {
           {error}
         </div>
       )}
-
-      {successMessage && (
-        <div
-          role="status"
-          className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
-        >
-          {successMessage}
-        </div>
-      )}
-
-      {/* Generate Invoice Form */}
-      <Card className="p-6">
-        <h2 className="text-base font-semibold text-[#0B1739] mb-4">
-          Generate Invoice
-        </h2>
-        <form
-          onSubmit={handleGenerate}
-          className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:items-end"
-          noValidate
-        >
-          <div>
-            <label
-              htmlFor="tenancyId"
-              className="block text-xs font-medium text-slate-700 mb-1.5"
-            >
-              Active Tenancy
-            </label>
-            <Select
-              id="tenancyId"
-              value={tenancyId}
-              onChange={(e) => setTenancyId(e.target.value)}
-              disabled={isGenerating}
-              required
-            >
-              <option value="">Select tenant &amp; room</option>
-              {activeTenancyOptions.map((opt) => (
-                <option key={opt.tenancyId} value={opt.tenancyId}>
-                  {opt.label}
-                </option>
-              ))}
-            </Select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="billingMonth"
-              className="block text-xs font-medium text-slate-700 mb-1.5"
-            >
-              Billing Month (YYYY-MM)
-            </label>
-            <Input
-              id="billingMonth"
-              type="month"
-              value={billingMonth}
-              onChange={(e) => setBillingMonth(e.target.value)}
-              disabled={isGenerating}
-              required
-            />
-          </div>
-
-          <div>
-            <Button type="submit" disabled={isGenerating} className="w-full">
-              {isGenerating ? "Generating..." : "Generate Invoice"}
-            </Button>
-          </div>
-        </form>
-      </Card>
 
       {/* Filters */}
       <div className="flex flex-wrap gap-2">
@@ -234,7 +108,6 @@ export function AdminInvoicesPage() {
           </div>
         ) : (
           <>
-            {/* Mobile Cards */}
             <div className="divide-y divide-slate-200 md:hidden">
               {filteredInvoices.map((inv) => {
                 const rent = Number(inv.rentAmount);
@@ -244,7 +117,7 @@ export function AdminInvoicesPage() {
                   <div key={inv.id} className="p-4 space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="font-semibold text-[#0B1739]">
+                        <p className="font-semibold text-[#0B1739] dark:text-white">
                           {inv.tenancy.tenant.name}
                         </p>
                         <p className="text-xs text-slate-500">
@@ -257,7 +130,7 @@ export function AdminInvoicesPage() {
                       <span>
                         Rent: ₹{rent} • Paid: ₹{paid}
                       </span>
-                      <span className="font-bold text-[#0B1739]">
+                      <span className="font-bold text-[#0B1739] dark:text-white">
                         Due: ₹{outstanding}
                       </span>
                     </div>
@@ -279,7 +152,6 @@ export function AdminInvoicesPage() {
               })}
             </div>
 
-            {/* Desktop Table */}
             <div className="hidden md:block">
               <Table>
                 <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
@@ -302,21 +174,25 @@ export function AdminInvoicesPage() {
                     const outstanding = Math.max(0, rent - paid);
                     return (
                       <tr key={inv.id} className="hover:bg-slate-50/70">
-                        <td className="px-6 py-4 font-medium text-[#0B1739]">
+                        <td className="px-6 py-4 font-medium text-[#0B1739] dark:text-white">
                           {inv.tenancy.tenant.name}
                         </td>
-                        <td className="px-6 py-4 text-slate-700">
+                        <td className="px-6 py-4 text-slate-700 dark:text-slate-300">
                           Room {inv.tenancy.room.roomNumber}
                         </td>
-                        <td className="px-6 py-4 text-slate-700">
+                        <td className="px-6 py-4 text-slate-700 dark:text-slate-300">
                           {inv.billingMonth}
                         </td>
-                        <td className="px-6 py-4 text-slate-700">₹{rent}</td>
-                        <td className="px-6 py-4 text-slate-700">₹{paid}</td>
-                        <td className="px-6 py-4 font-semibold text-[#0B1739]">
+                        <td className="px-6 py-4 text-slate-700 dark:text-slate-300">
+                          ₹{rent}
+                        </td>
+                        <td className="px-6 py-4 text-slate-700 dark:text-slate-300">
+                          ₹{paid}
+                        </td>
+                        <td className="px-6 py-4 font-semibold text-[#0B1739] dark:text-white">
                           ₹{outstanding}
                         </td>
-                        <td className="px-6 py-4 text-slate-700">
+                        <td className="px-6 py-4 text-slate-700 dark:text-slate-300">
                           {new Date(inv.dueDate).toLocaleDateString()}
                         </td>
                         <td className="px-6 py-4">
@@ -350,7 +226,7 @@ export function AdminInvoicesPage() {
           <Card className="w-full max-w-lg p-6 shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <h2 className="text-lg font-bold text-[#0B1739]">
+                <h2 className="text-lg font-bold text-[#0B1739] dark:text-white">
                   Invoice {selectedInvoice.billingMonth}
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -394,7 +270,7 @@ export function AdminInvoicesPage() {
             </div>
 
             <div className="border-t border-slate-200 pt-3">
-              <h3 className="text-sm font-semibold text-[#0B1739] mb-2">
+              <h3 className="text-sm font-semibold text-[#0B1739] dark:text-white mb-2">
                 Associated Payments ({selectedInvoice.payments.length})
               </h3>
               {selectedInvoice.payments.length === 0 ? (
@@ -406,10 +282,10 @@ export function AdminInvoicesPage() {
                   {selectedInvoice.payments.map((p) => (
                     <div
                       key={p.id}
-                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs"
+                      className="flex items-center justify-between rounded-lg bg-slate-50 dark:bg-slate-800/40 px-3 py-2 text-xs"
                     >
                       <div>
-                        <p className="font-semibold text-[#0B1739]">
+                        <p className="font-semibold text-[#0B1739] dark:text-white">
                           ₹{p.amount} ({p.paymentMode})
                         </p>
                         <p className="text-slate-500">

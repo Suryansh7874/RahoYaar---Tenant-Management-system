@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { publicApi, type PublicRoom, type RoomStatus } from "../lib/api";
+import {
+  publicApi,
+  type PublicRoom,
+  type RoomStatus,
+} from "../lib/api";
 import { HOSTEL_LIVING_RULES } from "../data/hostelRules";
 import { ThemeToggle } from "../context/ThemeContext";
 import { Badge, Card } from "../components/ui";
@@ -24,17 +28,20 @@ const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/zGAtVoi8a8bDgVD77";
 
 export function LandingPage() {
   const [rooms, setRooms] = useState<PublicRoom[]>([]);
+  const [rules, setRules] = useState<Array<{ id: string; icon: string; title: string; description: string }>>(HOSTEL_LIVING_RULES);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
-    publicApi
-      .getRoomAvailability()
-      .then((res) => {
+    Promise.all([publicApi.getRoomAvailability(), publicApi.getHouseRules()])
+      .then(([roomsRes, rulesRes]) => {
         if (!cancelled) {
-          setRooms(res.data);
+          setRooms(roomsRes.data);
+          if (rulesRes.data.length > 0) {
+            setRules(rulesRes.data);
+          }
           setIsLoading(false);
         }
       })
@@ -221,7 +228,7 @@ export function LandingPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {HOSTEL_LIVING_RULES.map((rule) => (
+              {rules.map((rule) => (
                 <article
                   key={rule.id}
                   className="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900 p-5"

@@ -15,7 +15,9 @@ import {
 import {
   submitPaymentRequest,
   getTenantPayments,
+  getTenantBillingSummary,
 } from "../controllers/payment.controller";
+import { getTenantPaymentSettings } from "../controllers/admin.controller";
 import {
   getTenantNotifications,
   markNotificationRead,
@@ -42,6 +44,8 @@ router.get("/documents/:id/url", getOwnDocumentUrl);
 router.get("/invoices", getTenantInvoices);
 router.get("/ledger", getTenantLedger);
 
+router.get("/billing-summary", getTenantBillingSummary);
+router.get("/payment-settings", getTenantPaymentSettings);
 router.post("/payments", submitPaymentRequest);
 router.get("/payments", getTenantPayments);
 

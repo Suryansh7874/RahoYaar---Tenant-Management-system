@@ -64,7 +64,9 @@ export const ModelName = {
   SecurityDeposit: 'SecurityDeposit',
   Notification: 'Notification',
   AdminSettings: 'AdminSettings',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  MonthlyBill: 'MonthlyBill',
+  HouseRule: 'HouseRule'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -208,6 +210,7 @@ export const PaymentRequestScalarFieldEnum = {
   reviewedAt: 'reviewedAt',
   reviewedBy: 'reviewedBy',
   rejectionReason: 'rejectionReason',
+  monthlyBillId: 'monthlyBillId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -278,6 +281,7 @@ export const AdminSettingsScalarFieldEnum = {
   upiQrFileKey: 'upiQrFileKey',
   contactPhone: 'contactPhone',
   contactEmail: 'contactEmail',
+  paymentInstructions: 'paymentInstructions',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -297,6 +301,38 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const MonthlyBillScalarFieldEnum = {
+  id: 'id',
+  tenancyId: 'tenancyId',
+  billingMonth: 'billingMonth',
+  rentAmount: 'rentAmount',
+  meterReading: 'meterReading',
+  electricityAmount: 'electricityAmount',
+  totalAmount: 'totalAmount',
+  amountPaid: 'amountPaid',
+  dueDate: 'dueDate',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MonthlyBillScalarFieldEnum = (typeof MonthlyBillScalarFieldEnum)[keyof typeof MonthlyBillScalarFieldEnum]
+
+
+export const HouseRuleScalarFieldEnum = {
+  id: 'id',
+  icon: 'icon',
+  title: 'title',
+  description: 'description',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HouseRuleScalarFieldEnum = (typeof HouseRuleScalarFieldEnum)[keyof typeof HouseRuleScalarFieldEnum]
 
 
 export const SortOrder = {

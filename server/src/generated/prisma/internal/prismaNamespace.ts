@@ -410,7 +410,9 @@ export const ModelName = {
   SecurityDeposit: 'SecurityDeposit',
   Notification: 'Notification',
   AdminSettings: 'AdminSettings',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  MonthlyBill: 'MonthlyBill',
+  HouseRule: 'HouseRule'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "tenantProfile" | "parentDetails" | "tenantDocument" | "room" | "tenancy" | "rentInvoice" | "paymentRequest" | "payment" | "ledgerEntry" | "securityDeposit" | "notification" | "adminSettings" | "auditLog"
+    modelProps: "user" | "tenantProfile" | "parentDetails" | "tenantDocument" | "room" | "tenancy" | "rentInvoice" | "paymentRequest" | "payment" | "ledgerEntry" | "securityDeposit" | "notification" | "adminSettings" | "auditLog" | "monthlyBill" | "houseRule"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1466,6 +1468,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MonthlyBill: {
+      payload: Prisma.$MonthlyBillPayload<ExtArgs>
+      fields: Prisma.MonthlyBillFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MonthlyBillFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MonthlyBillFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload>
+        }
+        findFirst: {
+          args: Prisma.MonthlyBillFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MonthlyBillFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload>
+        }
+        findMany: {
+          args: Prisma.MonthlyBillFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload>[]
+        }
+        create: {
+          args: Prisma.MonthlyBillCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload>
+        }
+        createMany: {
+          args: Prisma.MonthlyBillCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MonthlyBillCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload>[]
+        }
+        delete: {
+          args: Prisma.MonthlyBillDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload>
+        }
+        update: {
+          args: Prisma.MonthlyBillUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload>
+        }
+        deleteMany: {
+          args: Prisma.MonthlyBillDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MonthlyBillUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MonthlyBillUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload>[]
+        }
+        upsert: {
+          args: Prisma.MonthlyBillUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyBillPayload>
+        }
+        aggregate: {
+          args: Prisma.MonthlyBillAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMonthlyBill>
+        }
+        groupBy: {
+          args: Prisma.MonthlyBillGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonthlyBillGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MonthlyBillCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonthlyBillCountAggregateOutputType> | number
+        }
+      }
+    }
+    HouseRule: {
+      payload: Prisma.$HouseRulePayload<ExtArgs>
+      fields: Prisma.HouseRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HouseRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HouseRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload>
+        }
+        findFirst: {
+          args: Prisma.HouseRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HouseRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload>
+        }
+        findMany: {
+          args: Prisma.HouseRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload>[]
+        }
+        create: {
+          args: Prisma.HouseRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload>
+        }
+        createMany: {
+          args: Prisma.HouseRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HouseRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload>[]
+        }
+        delete: {
+          args: Prisma.HouseRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload>
+        }
+        update: {
+          args: Prisma.HouseRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.HouseRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HouseRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HouseRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.HouseRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HouseRulePayload>
+        }
+        aggregate: {
+          args: Prisma.HouseRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHouseRule>
+        }
+        groupBy: {
+          args: Prisma.HouseRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HouseRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HouseRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HouseRuleCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1630,6 +1780,7 @@ export const PaymentRequestScalarFieldEnum = {
   reviewedAt: 'reviewedAt',
   reviewedBy: 'reviewedBy',
   rejectionReason: 'rejectionReason',
+  monthlyBillId: 'monthlyBillId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1700,6 +1851,7 @@ export const AdminSettingsScalarFieldEnum = {
   upiQrFileKey: 'upiQrFileKey',
   contactPhone: 'contactPhone',
   contactEmail: 'contactEmail',
+  paymentInstructions: 'paymentInstructions',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1719,6 +1871,38 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const MonthlyBillScalarFieldEnum = {
+  id: 'id',
+  tenancyId: 'tenancyId',
+  billingMonth: 'billingMonth',
+  rentAmount: 'rentAmount',
+  meterReading: 'meterReading',
+  electricityAmount: 'electricityAmount',
+  totalAmount: 'totalAmount',
+  amountPaid: 'amountPaid',
+  dueDate: 'dueDate',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MonthlyBillScalarFieldEnum = (typeof MonthlyBillScalarFieldEnum)[keyof typeof MonthlyBillScalarFieldEnum]
+
+
+export const HouseRuleScalarFieldEnum = {
+  id: 'id',
+  icon: 'icon',
+  title: 'title',
+  description: 'description',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HouseRuleScalarFieldEnum = (typeof HouseRuleScalarFieldEnum)[keyof typeof HouseRuleScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2163,6 +2347,8 @@ export type GlobalOmitConfig = {
   notification?: Prisma.NotificationOmit
   adminSettings?: Prisma.AdminSettingsOmit
   auditLog?: Prisma.AuditLogOmit
+  monthlyBill?: Prisma.MonthlyBillOmit
+  houseRule?: Prisma.HouseRuleOmit
 }
 
 /* Types for Logging */

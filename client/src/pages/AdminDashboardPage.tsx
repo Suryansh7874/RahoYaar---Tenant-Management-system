@@ -58,8 +58,33 @@ export function AdminDashboardPage() {
         { label: "Total Rooms", value: stats.totalRooms, icon: "🏢" },
         { label: "Occupied Rooms", value: stats.occupiedRooms, icon: "🛏️" },
         { label: "Available Rooms", value: stats.availableRooms, icon: "✅" },
+        {
+          label: "Maintenance Rooms",
+          value: stats.maintenanceRooms,
+          icon: "🛠️",
+        },
         { label: "Active Tenants", value: stats.activeTenants, icon: "👥" },
         { label: "Former Tenants", value: stats.formerTenants, icon: "📋" },
+        {
+          label: `Expected Rent (${stats.currentMonth})`,
+          value: `₹${stats.expectedRentThisMonth}`,
+          icon: "📅",
+        },
+        {
+          label: `Collected (${stats.currentMonth})`,
+          value: `₹${stats.collectedThisMonth}`,
+          icon: "💰",
+        },
+        {
+          label: "Total Outstanding",
+          value: `₹${stats.totalOutstanding}`,
+          icon: "⚠️",
+        },
+        {
+          label: `Electricity (${stats.currentMonth})`,
+          value: `₹${stats.electricityThisMonth}`,
+          icon: "⚡",
+        },
         {
           label: "Pending Payments",
           value: stats.pendingPaymentRequests,
@@ -175,6 +200,71 @@ export function AdminDashboardPage() {
               </Link>
             </Card>
           )}
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Card className="p-6">
+              <h2 className="text-base font-semibold text-[#0B1739] dark:text-white mb-4">
+                Overdue Tenants ({stats.overdueTenants.length})
+              </h2>
+              {stats.overdueTenants.length === 0 ? (
+                <p className="text-sm text-slate-500">No overdue tenants.</p>
+              ) : (
+                <div className="space-y-2.5">
+                  {stats.overdueTenants.map((t) => (
+                    <div
+                      key={t.tenantId}
+                      className="flex items-center justify-between rounded-xl border border-rose-200 bg-rose-50/50 dark:border-rose-900 dark:bg-rose-950/30 px-3.5 py-2.5 text-sm"
+                    >
+                      <div>
+                        <p className="font-semibold text-[#0B1739] dark:text-white">
+                          {t.tenantName}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          Room {t.roomNumber}
+                        </p>
+                      </div>
+                      <span className="font-bold text-rose-700 dark:text-rose-400">
+                        ₹{t.outstandingAmount}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Card>
+
+            <Card className="p-6">
+              <h2 className="text-base font-semibold text-[#0B1739] dark:text-white mb-4">
+                Recent Approved Payments
+              </h2>
+              {stats.recentApprovedPayments.length === 0 ? (
+                <p className="text-sm text-slate-500">
+                  No approved payments yet.
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {stats.recentApprovedPayments.map((p) => (
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/40 px-3.5 py-2.5 text-sm"
+                    >
+                      <div>
+                        <p className="font-semibold text-[#0B1739] dark:text-white">
+                          {p.tenantName} (Room {p.roomNumber})
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {new Date(p.paymentDate).toLocaleDateString()} •{" "}
+                          {p.paymentMode}
+                        </p>
+                      </div>
+                      <span className="font-bold text-emerald-700 dark:text-emerald-400">
+                        ₹{p.amount}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Card>
+          </div>
         </>
       )}
 

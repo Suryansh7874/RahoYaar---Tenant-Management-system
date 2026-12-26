@@ -10,6 +10,7 @@ import tenantProfileRoutes from "./routes/tenantProfile.routes";
 import invoiceRoutes from "./routes/invoice.routes";
 import paymentRoutes from "./routes/payment.routes";
 import { getPublicRoomAvailability } from "./controllers/room.controller";
+import { getPublicHouseRules } from "./controllers/admin.controller";
 
 const app = express();
 
@@ -40,6 +41,7 @@ app.use("/api/admin/invoices", invoiceRoutes);
 app.use("/api/admin/payments", paymentRoutes);
 
 app.get("/api/public/rooms/availability", getPublicRoomAvailability);
+app.get("/api/public/house-rules", getPublicHouseRules);
 
 // Health check API
 app.get("/api/health", (req, res) => {

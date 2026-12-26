@@ -31,6 +31,7 @@ export type AdminSettingsMinAggregateOutputType = {
   upiQrFileKey: string | null
   contactPhone: string | null
   contactEmail: string | null
+  paymentInstructions: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +43,7 @@ export type AdminSettingsMaxAggregateOutputType = {
   upiQrFileKey: string | null
   contactPhone: string | null
   contactEmail: string | null
+  paymentInstructions: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +55,7 @@ export type AdminSettingsCountAggregateOutputType = {
   upiQrFileKey: number
   contactPhone: number
   contactEmail: number
+  paymentInstructions: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +69,7 @@ export type AdminSettingsMinAggregateInputType = {
   upiQrFileKey?: true
   contactPhone?: true
   contactEmail?: true
+  paymentInstructions?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +81,7 @@ export type AdminSettingsMaxAggregateInputType = {
   upiQrFileKey?: true
   contactPhone?: true
   contactEmail?: true
+  paymentInstructions?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +93,7 @@ export type AdminSettingsCountAggregateInputType = {
   upiQrFileKey?: true
   contactPhone?: true
   contactEmail?: true
+  paymentInstructions?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +178,7 @@ export type AdminSettingsGroupByOutputType = {
   upiQrFileKey: string | null
   contactPhone: string | null
   contactEmail: string | null
+  paymentInstructions: string | null
   createdAt: Date
   updatedAt: Date
   _count: AdminSettingsCountAggregateOutputType | null
@@ -204,6 +211,7 @@ export type AdminSettingsWhereInput = {
   upiQrFileKey?: Prisma.StringNullableFilter<"AdminSettings"> | string | null
   contactPhone?: Prisma.StringNullableFilter<"AdminSettings"> | string | null
   contactEmail?: Prisma.StringNullableFilter<"AdminSettings"> | string | null
+  paymentInstructions?: Prisma.StringNullableFilter<"AdminSettings"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AdminSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AdminSettings"> | Date | string
 }
@@ -215,6 +223,7 @@ export type AdminSettingsOrderByWithRelationInput = {
   upiQrFileKey?: Prisma.SortOrderInput | Prisma.SortOrder
   contactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   contactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentInstructions?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -229,6 +238,7 @@ export type AdminSettingsWhereUniqueInput = Prisma.AtLeast<{
   upiQrFileKey?: Prisma.StringNullableFilter<"AdminSettings"> | string | null
   contactPhone?: Prisma.StringNullableFilter<"AdminSettings"> | string | null
   contactEmail?: Prisma.StringNullableFilter<"AdminSettings"> | string | null
+  paymentInstructions?: Prisma.StringNullableFilter<"AdminSettings"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AdminSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AdminSettings"> | Date | string
 }, "id">
@@ -240,6 +250,7 @@ export type AdminSettingsOrderByWithAggregationInput = {
   upiQrFileKey?: Prisma.SortOrderInput | Prisma.SortOrder
   contactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   contactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentInstructions?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AdminSettingsCountOrderByAggregateInput
@@ -257,6 +268,7 @@ export type AdminSettingsScalarWhereWithAggregatesInput = {
   upiQrFileKey?: Prisma.StringNullableWithAggregatesFilter<"AdminSettings"> | string | null
   contactPhone?: Prisma.StringNullableWithAggregatesFilter<"AdminSettings"> | string | null
   contactEmail?: Prisma.StringNullableWithAggregatesFilter<"AdminSettings"> | string | null
+  paymentInstructions?: Prisma.StringNullableWithAggregatesFilter<"AdminSettings"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AdminSettings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AdminSettings"> | Date | string
 }
@@ -268,6 +280,7 @@ export type AdminSettingsCreateInput = {
   upiQrFileKey?: string | null
   contactPhone?: string | null
   contactEmail?: string | null
+  paymentInstructions?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -279,6 +292,7 @@ export type AdminSettingsUncheckedCreateInput = {
   upiQrFileKey?: string | null
   contactPhone?: string | null
   contactEmail?: string | null
+  paymentInstructions?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -290,6 +304,7 @@ export type AdminSettingsUpdateInput = {
   upiQrFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -301,6 +316,7 @@ export type AdminSettingsUncheckedUpdateInput = {
   upiQrFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -312,6 +328,7 @@ export type AdminSettingsCreateManyInput = {
   upiQrFileKey?: string | null
   contactPhone?: string | null
   contactEmail?: string | null
+  paymentInstructions?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -323,6 +340,7 @@ export type AdminSettingsUpdateManyMutationInput = {
   upiQrFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -334,6 +352,7 @@ export type AdminSettingsUncheckedUpdateManyInput = {
   upiQrFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -345,6 +364,7 @@ export type AdminSettingsCountOrderByAggregateInput = {
   upiQrFileKey?: Prisma.SortOrder
   contactPhone?: Prisma.SortOrder
   contactEmail?: Prisma.SortOrder
+  paymentInstructions?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -356,6 +376,7 @@ export type AdminSettingsMaxOrderByAggregateInput = {
   upiQrFileKey?: Prisma.SortOrder
   contactPhone?: Prisma.SortOrder
   contactEmail?: Prisma.SortOrder
+  paymentInstructions?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -367,6 +388,7 @@ export type AdminSettingsMinOrderByAggregateInput = {
   upiQrFileKey?: Prisma.SortOrder
   contactPhone?: Prisma.SortOrder
   contactEmail?: Prisma.SortOrder
+  paymentInstructions?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -380,6 +402,7 @@ export type AdminSettingsSelect<ExtArgs extends runtime.Types.Extensions.Interna
   upiQrFileKey?: boolean
   contactPhone?: boolean
   contactEmail?: boolean
+  paymentInstructions?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["adminSettings"]>
@@ -391,6 +414,7 @@ export type AdminSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   upiQrFileKey?: boolean
   contactPhone?: boolean
   contactEmail?: boolean
+  paymentInstructions?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["adminSettings"]>
@@ -402,6 +426,7 @@ export type AdminSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   upiQrFileKey?: boolean
   contactPhone?: boolean
   contactEmail?: boolean
+  paymentInstructions?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["adminSettings"]>
@@ -413,11 +438,12 @@ export type AdminSettingsSelectScalar = {
   upiQrFileKey?: boolean
   contactPhone?: boolean
   contactEmail?: boolean
+  paymentInstructions?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AdminSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "upiId" | "payeeName" | "upiQrFileKey" | "contactPhone" | "contactEmail" | "createdAt" | "updatedAt", ExtArgs["result"]["adminSettings"]>
+export type AdminSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "upiId" | "payeeName" | "upiQrFileKey" | "contactPhone" | "contactEmail" | "paymentInstructions" | "createdAt" | "updatedAt", ExtArgs["result"]["adminSettings"]>
 
 export type $AdminSettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AdminSettings"
@@ -429,6 +455,7 @@ export type $AdminSettingsPayload<ExtArgs extends runtime.Types.Extensions.Inter
     upiQrFileKey: string | null
     contactPhone: string | null
     contactEmail: string | null
+    paymentInstructions: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["adminSettings"]>
@@ -860,6 +887,7 @@ export interface AdminSettingsFieldRefs {
   readonly upiQrFileKey: Prisma.FieldRef<"AdminSettings", 'String'>
   readonly contactPhone: Prisma.FieldRef<"AdminSettings", 'String'>
   readonly contactEmail: Prisma.FieldRef<"AdminSettings", 'String'>
+  readonly paymentInstructions: Prisma.FieldRef<"AdminSettings", 'String'>
   readonly createdAt: Prisma.FieldRef<"AdminSettings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AdminSettings", 'DateTime'>
 }
