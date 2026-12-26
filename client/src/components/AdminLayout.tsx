@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ThemeToggle } from "../context/ThemeContext";
+import { NotificationBell } from "./NotificationBell";
 
 const NAV_ITEMS = [
   { label: "Dashboard", to: "/admin", end: true },
@@ -31,6 +32,7 @@ export function AdminLayout() {
           Raho<span className="text-blue-400">Yaar</span>
         </span>
         <div className="flex items-center gap-2">
+          <NotificationBell role="ADMIN" />
           <ThemeToggle />
           <button
             type="button"
@@ -58,7 +60,10 @@ export function AdminLayout() {
                 Admin Portal
               </p>
             </div>
-            <ThemeToggle />
+            <div className="flex items-center gap-2">
+              <NotificationBell role="ADMIN" />
+              <ThemeToggle />
+            </div>
           </div>
 
           <nav className="space-y-1">

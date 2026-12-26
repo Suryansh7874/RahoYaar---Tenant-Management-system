@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ThemeToggle } from "../context/ThemeContext";
+import { NotificationBell } from "./NotificationBell";
 
 const TENANT_NAV_ITEMS = [
   { label: "Dashboard", to: "/tenant", end: true },
@@ -30,6 +31,7 @@ export function TenantLayout() {
           Raho<span className="text-blue-400">Yaar</span>
         </span>
         <div className="flex items-center gap-2">
+          <NotificationBell role="TENANT" />
           <ThemeToggle />
           <button
             type="button"
@@ -57,7 +59,10 @@ export function TenantLayout() {
                 Tenant Portal
               </p>
             </div>
-            <ThemeToggle />
+            <div className="flex items-center gap-2">
+              <NotificationBell role="TENANT" />
+              <ThemeToggle />
+            </div>
           </div>
 
           <nav className="space-y-1">
