@@ -974,7 +974,6 @@ export interface CommunitySubmissionItem {
   title: string;
   description: string;
   category: string | null;
-  photoFileKey: string | null;
   createdAt: string;
   user: {
     id: string;
@@ -1024,47 +1023,23 @@ export const communityApi = {
       headers: { Authorization: `Bearer ${token}` },
     }),
 
-  createSubmission: async (
+  createSubmission: (
     token: string,
     payload: {
       type: "SUGGESTION" | "MAINTENANCE";
       title: string;
       description: string;
       category?: string;
-      photo?: File;
     }
-  ) => {
-    const formData = new FormData();
-    formData.append("type", payload.type);
-    formData.append("title", payload.title);
-    formData.append("description", payload.description);
-    if (payload.category) formData.append("category", payload.category);
-    if (payload.photo) formData.append("photo", payload.photo);
-
-    const response = await fetch(`${API_BASE_URL}/api/community/submissions`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body: formData,
-    });
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to create submission");
-    }
-    return data as {
-      success: boolean;
-      message: string;
-      data: CommunitySubmissionItem;
-    };
-  },
-
-  getSubmissionPhotoUrl: (token: string, id: string) =>
+  ) =>
     request<{
       success: boolean;
       message: string;
-      data: { signedUrl: string; expiresIn: number };
-    }>(`/api/community/submissions/${id}/photo-url`, {
-      method: "GET",
+      data: CommunitySubmissionItem;
+    }>("/api/community/submissions", {
+      method: "POST",
       headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
     }),
 
   deleteSubmission: (token: string, id: string) =>

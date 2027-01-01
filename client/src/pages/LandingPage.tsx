@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { publicApi, type PublicRoom, type RoomStatus } from "../lib/api";
 import { HOSTEL_LIVING_RULES } from "../data/hostelRules";
 import { ThemeToggle } from "../context/ThemeContext";
+import { InstallAppButton } from "../components/InstallAppButton";
 import { Badge, Card } from "../components/ui";
 
 const STATUS_BADGE: Record<
@@ -165,6 +166,7 @@ export function LandingPage() {
             >
               Living Rules
             </a>
+            <InstallAppButton />
             <ThemeToggle />
             <Link
               to="/login"

@@ -31,7 +31,6 @@ export type CommunitySubmissionMinAggregateOutputType = {
   title: string | null
   description: string | null
   category: string | null
-  photoFileKey: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -43,7 +42,6 @@ export type CommunitySubmissionMaxAggregateOutputType = {
   title: string | null
   description: string | null
   category: string | null
-  photoFileKey: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -55,7 +53,6 @@ export type CommunitySubmissionCountAggregateOutputType = {
   title: number
   description: number
   category: number
-  photoFileKey: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -69,7 +66,6 @@ export type CommunitySubmissionMinAggregateInputType = {
   title?: true
   description?: true
   category?: true
-  photoFileKey?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -81,7 +77,6 @@ export type CommunitySubmissionMaxAggregateInputType = {
   title?: true
   description?: true
   category?: true
-  photoFileKey?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -93,7 +88,6 @@ export type CommunitySubmissionCountAggregateInputType = {
   title?: true
   description?: true
   category?: true
-  photoFileKey?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -178,7 +172,6 @@ export type CommunitySubmissionGroupByOutputType = {
   title: string
   description: string
   category: string | null
-  photoFileKey: string | null
   createdAt: Date
   updatedAt: Date
   _count: CommunitySubmissionCountAggregateOutputType | null
@@ -211,7 +204,6 @@ export type CommunitySubmissionWhereInput = {
   title?: Prisma.StringFilter<"CommunitySubmission"> | string
   description?: Prisma.StringFilter<"CommunitySubmission"> | string
   category?: Prisma.StringNullableFilter<"CommunitySubmission"> | string | null
-  photoFileKey?: Prisma.StringNullableFilter<"CommunitySubmission"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CommunitySubmission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CommunitySubmission"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -224,7 +216,6 @@ export type CommunitySubmissionOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrderInput | Prisma.SortOrder
-  photoFileKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -240,7 +231,6 @@ export type CommunitySubmissionWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"CommunitySubmission"> | string
   description?: Prisma.StringFilter<"CommunitySubmission"> | string
   category?: Prisma.StringNullableFilter<"CommunitySubmission"> | string | null
-  photoFileKey?: Prisma.StringNullableFilter<"CommunitySubmission"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CommunitySubmission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CommunitySubmission"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -253,7 +243,6 @@ export type CommunitySubmissionOrderByWithAggregationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrderInput | Prisma.SortOrder
-  photoFileKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CommunitySubmissionCountOrderByAggregateInput
@@ -271,7 +260,6 @@ export type CommunitySubmissionScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"CommunitySubmission"> | string
   description?: Prisma.StringWithAggregatesFilter<"CommunitySubmission"> | string
   category?: Prisma.StringNullableWithAggregatesFilter<"CommunitySubmission"> | string | null
-  photoFileKey?: Prisma.StringNullableWithAggregatesFilter<"CommunitySubmission"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CommunitySubmission"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CommunitySubmission"> | Date | string
 }
@@ -282,7 +270,6 @@ export type CommunitySubmissionCreateInput = {
   title: string
   description: string
   category?: string | null
-  photoFileKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCommunitySubmissionsInput
@@ -295,7 +282,6 @@ export type CommunitySubmissionUncheckedCreateInput = {
   title: string
   description: string
   category?: string | null
-  photoFileKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -306,7 +292,6 @@ export type CommunitySubmissionUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCommunitySubmissionsNestedInput
@@ -319,7 +304,6 @@ export type CommunitySubmissionUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -331,7 +315,6 @@ export type CommunitySubmissionCreateManyInput = {
   title: string
   description: string
   category?: string | null
-  photoFileKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -342,7 +325,6 @@ export type CommunitySubmissionUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -354,7 +336,6 @@ export type CommunitySubmissionUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -376,7 +357,6 @@ export type CommunitySubmissionCountOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
-  photoFileKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -388,7 +368,6 @@ export type CommunitySubmissionMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
-  photoFileKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -400,7 +379,6 @@ export type CommunitySubmissionMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
-  photoFileKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -457,7 +435,6 @@ export type CommunitySubmissionCreateWithoutUserInput = {
   title: string
   description: string
   category?: string | null
-  photoFileKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -468,7 +445,6 @@ export type CommunitySubmissionUncheckedCreateWithoutUserInput = {
   title: string
   description: string
   category?: string | null
-  photoFileKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -509,7 +485,6 @@ export type CommunitySubmissionScalarWhereInput = {
   title?: Prisma.StringFilter<"CommunitySubmission"> | string
   description?: Prisma.StringFilter<"CommunitySubmission"> | string
   category?: Prisma.StringNullableFilter<"CommunitySubmission"> | string | null
-  photoFileKey?: Prisma.StringNullableFilter<"CommunitySubmission"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CommunitySubmission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CommunitySubmission"> | Date | string
 }
@@ -520,7 +495,6 @@ export type CommunitySubmissionCreateManyUserInput = {
   title: string
   description: string
   category?: string | null
-  photoFileKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -531,7 +505,6 @@ export type CommunitySubmissionUpdateWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -542,7 +515,6 @@ export type CommunitySubmissionUncheckedUpdateWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -553,7 +525,6 @@ export type CommunitySubmissionUncheckedUpdateManyWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photoFileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -567,7 +538,6 @@ export type CommunitySubmissionSelect<ExtArgs extends runtime.Types.Extensions.I
   title?: boolean
   description?: boolean
   category?: boolean
-  photoFileKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -580,7 +550,6 @@ export type CommunitySubmissionSelectCreateManyAndReturn<ExtArgs extends runtime
   title?: boolean
   description?: boolean
   category?: boolean
-  photoFileKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -593,7 +562,6 @@ export type CommunitySubmissionSelectUpdateManyAndReturn<ExtArgs extends runtime
   title?: boolean
   description?: boolean
   category?: boolean
-  photoFileKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -606,12 +574,11 @@ export type CommunitySubmissionSelectScalar = {
   title?: boolean
   description?: boolean
   category?: boolean
-  photoFileKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CommunitySubmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "type" | "title" | "description" | "category" | "photoFileKey" | "createdAt" | "updatedAt", ExtArgs["result"]["communitySubmission"]>
+export type CommunitySubmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "type" | "title" | "description" | "category" | "createdAt" | "updatedAt", ExtArgs["result"]["communitySubmission"]>
 export type CommunitySubmissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -634,7 +601,6 @@ export type $CommunitySubmissionPayload<ExtArgs extends runtime.Types.Extensions
     title: string
     description: string
     category: string | null
-    photoFileKey: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["communitySubmission"]>
@@ -1067,7 +1033,6 @@ export interface CommunitySubmissionFieldRefs {
   readonly title: Prisma.FieldRef<"CommunitySubmission", 'String'>
   readonly description: Prisma.FieldRef<"CommunitySubmission", 'String'>
   readonly category: Prisma.FieldRef<"CommunitySubmission", 'String'>
-  readonly photoFileKey: Prisma.FieldRef<"CommunitySubmission", 'String'>
   readonly createdAt: Prisma.FieldRef<"CommunitySubmission", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CommunitySubmission", 'DateTime'>
 }

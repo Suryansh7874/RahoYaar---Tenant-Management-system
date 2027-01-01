@@ -34,7 +34,6 @@ export function CommunityPage({ role }: CommunityPageProps) {
   const [maintCategory, setMaintCategory] = useState("Plumbing");
   const [maintTitle, setMaintTitle] = useState("");
   const [maintDesc, setMaintDesc] = useState("");
-  const [maintPhoto, setMaintPhoto] = useState<File | undefined>(undefined);
   const [isSubmittingMaint, setIsSubmittingMaint] = useState(false);
 
   // Admin Notice form
@@ -112,10 +111,6 @@ export function CommunityPage({ role }: CommunityPageProps) {
       setError("Title and description are required.");
       return;
     }
-    if (maintPhoto && maintPhoto.size > 5 * 1024 * 1024) {
-      setError("Photo must be 5 MB or less.");
-      return;
-    }
     setIsSubmittingMaint(true);
     try {
       const res = await communityApi.createSubmission(token, {
@@ -123,13 +118,11 @@ export function CommunityPage({ role }: CommunityPageProps) {
         title: maintTitle.trim(),
         description: maintDesc.trim(),
         category: maintCategory,
-        photo: maintPhoto,
       });
       setSuccessMessage(res.message);
       playFeedbackSound("success");
       setMaintTitle("");
       setMaintDesc("");
-      setMaintPhoto(undefined);
       await fetchAll();
     } catch (err) {
       setError(
@@ -154,16 +147,6 @@ export function CommunityPage({ role }: CommunityPageProps) {
       setError(
         err instanceof Error ? err.message : "Failed to delete submission."
       );
-    }
-  };
-
-  const handleViewPhoto = async (id: string) => {
-    if (!token) return;
-    try {
-      const res = await communityApi.getSubmissionPhotoUrl(token, id);
-      window.open(res.data.signedUrl, "_blank", "noopener,noreferrer");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to open photo.");
     }
   };
 
@@ -406,15 +389,7 @@ export function CommunityPage({ role }: CommunityPageProps) {
                       className="w-full rounded-lg border border-slate-300 dark:border-slate-700 dark:bg-slate-800 px-3.5 py-2 text-sm"
                       required
                     />
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <input
-                        type="file"
-                        accept="image/jpeg,image/png"
-                        onChange={(e) =>
-                          setMaintPhoto(e.target.files?.[0] || undefined)
-                        }
-                        className="text-xs text-slate-600 dark:text-slate-400"
-                      />
+                    <div className="flex justify-end">
                       <Button type="submit" disabled={isSubmittingMaint}>
                         {isSubmittingMaint
                           ? "Submitting..."
@@ -449,16 +424,6 @@ export function CommunityPage({ role }: CommunityPageProps) {
                           </p>
                         </div>
                         <div className="flex gap-2">
-                          {m.photoFileKey && (
-                            <Button
-                              type="button"
-                              variant="secondary"
-                              size="sm"
-                              onClick={() => handleViewPhoto(m.id)}
-                            >
-                              View Photo
-                            </Button>
-                          )}
                           {role === "ADMIN" && (
                             <Button
                               type="button"

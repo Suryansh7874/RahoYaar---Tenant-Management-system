@@ -2049,7 +2049,6 @@ export const CommunitySubmissionScalarFieldEnum = {
   title: 'title',
   description: 'description',
   category: 'category',
-  photoFileKey: 'photoFileKey',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

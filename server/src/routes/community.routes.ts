@@ -2,7 +2,6 @@ import { Router } from "express";
 import {
   listSubmissions,
   createSubmission,
-  getSubmissionPhotoUrl,
   deleteSubmission,
   listNotices,
   createNotice,
@@ -10,15 +9,13 @@ import {
   acknowledgeNotice,
 } from "../controllers/community.controller";
 import { authenticate, requireAdmin } from "../middleware/auth.middleware";
-import { uploadDocument } from "../middleware/upload.middleware";
 
 const router = Router();
 
 router.use(authenticate);
 
 router.get("/submissions", listSubmissions);
-router.post("/submissions", uploadDocument.single("photo"), createSubmission);
-router.get("/submissions/:id/photo-url", getSubmissionPhotoUrl);
+router.post("/submissions", createSubmission);
 router.delete("/submissions/:id", requireAdmin, deleteSubmission);
 
 router.get("/notices", listNotices);

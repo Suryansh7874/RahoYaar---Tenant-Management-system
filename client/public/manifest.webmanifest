@@ -1,0 +1,17 @@
+{
+  "name": "RahoYaar - Hostel & Tenant Management",
+  "short_name": "RahoYaar",
+  "description": "RahoYaar hostel and tenant management portal",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0B1739",
+  "background_color": "#0B1739",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

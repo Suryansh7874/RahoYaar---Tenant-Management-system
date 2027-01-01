@@ -1,34 +1,6 @@
-import crypto from "crypto";
 import { Request, Response } from "express";
 import prisma from "../config/prisma";
-import {
-  COMMUNITY_ASSETS_BUCKET,
-  getSupabaseAdmin,
-} from "../config/supabase";
 import { CommunitySubmissionType } from "../generated/prisma/enums";
-
-const detectImageType = (
-  buffer: Buffer
-): { mimeType: "image/jpeg" | "image/png"; ext: "jpg" | "png" } | null => {
-  if (
-    buffer.length >= 3 &&
-    buffer[0] === 0xff &&
-    buffer[1] === 0xd8 &&
-    buffer[2] === 0xff
-  ) {
-    return { mimeType: "image/jpeg", ext: "jpg" };
-  }
-  if (
-    buffer.length >= 8 &&
-    buffer[0] === 0x89 &&
-    buffer[1] === 0x50 &&
-    buffer[2] === 0x4e &&
-    buffer[3] === 0x47
-  ) {
-    return { mimeType: "image/png", ext: "png" };
-  }
-  return null;
-};
 
 export const listSubmissions = async (req: Request, res: Response) => {
   try {
@@ -54,7 +26,6 @@ export const listSubmissions = async (req: Request, res: Response) => {
         title: true,
         description: true,
         category: true,
-        photoFileKey: true,
         createdAt: true,
         user: {
           select: {
@@ -111,87 +82,38 @@ export const createSubmission = async (req: Request, res: Response) => {
       });
     }
 
-    let photoFileKey: string | null = null;
-
-    if (req.file?.buffer) {
-      if (type !== "MAINTENANCE") {
-        return res.status(400).json({
-          success: false,
-          message: "Photos are only allowed for MAINTENANCE requests",
-        });
-      }
-
-      const detected = detectImageType(req.file.buffer);
-      if (!detected) {
-        return res.status(400).json({
-          success: false,
-          message: "Photo must be a valid JPEG or PNG image",
-        });
-      }
-
-      const supabase = getSupabaseAdmin();
-      photoFileKey = `maintenance/${req.user.userId}/${crypto.randomUUID()}.${detected.ext}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from(COMMUNITY_ASSETS_BUCKET)
-        .upload(photoFileKey, req.file.buffer, {
-          contentType: detected.mimeType,
-          upsert: false,
-        });
-
-      if (uploadError) {
-        console.error("Maintenance photo upload error:", uploadError);
-        return res.status(502).json({
-          success: false,
-          message: "Failed to upload maintenance photo",
-        });
-      }
-    }
-
-    try {
-      const submission = await prisma.communitySubmission.create({
-        data: {
-          userId: req.user.userId,
-          type,
-          title: title.trim(),
-          description: description.trim(),
-          category:
-            typeof category === "string" && category.trim()
-              ? category.trim()
-              : null,
-          photoFileKey,
-        },
-        select: {
-          id: true,
-          type: true,
-          title: true,
-          description: true,
-          category: true,
-          photoFileKey: true,
-          createdAt: true,
-          user: {
-            select: {
-              id: true,
-              name: true,
-            },
+    const submission = await prisma.communitySubmission.create({
+      data: {
+        userId: req.user.userId,
+        type,
+        title: title.trim(),
+        description: description.trim(),
+        category:
+          typeof category === "string" && category.trim()
+            ? category.trim()
+            : null,
+      },
+      select: {
+        id: true,
+        type: true,
+        title: true,
+        description: true,
+        category: true,
+        createdAt: true,
+        user: {
+          select: {
+            id: true,
+            name: true,
           },
         },
-      });
+      },
+    });
 
-      return res.status(201).json({
-        success: true,
-        message: "Submission created successfully",
-        data: submission,
-      });
-    } catch (dbError) {
-      if (photoFileKey) {
-        const supabase = getSupabaseAdmin();
-        await supabase.storage
-          .from(COMMUNITY_ASSETS_BUCKET)
-          .remove([photoFileKey]);
-      }
-      throw dbError;
-    }
+    return res.status(201).json({
+      success: true,
+      message: "Submission created successfully",
+      data: submission,
+    });
   } catch (error) {
     console.error("Create submission error:", error);
     return res.status(500).json({
@@ -201,53 +123,12 @@ export const createSubmission = async (req: Request, res: Response) => {
   }
 };
 
-export const getSubmissionPhotoUrl = async (req: Request, res: Response) => {
-  try {
-    const id = req.params.id as string;
-    const submission = await prisma.communitySubmission.findUnique({
-      where: { id },
-      select: { photoFileKey: true },
-    });
-
-    if (!submission || !submission.photoFileKey) {
-      return res.status(404).json({
-        success: false,
-        message: "Photo not found",
-      });
-    }
-
-    const supabase = getSupabaseAdmin();
-    const { data, error } = await supabase.storage
-      .from(COMMUNITY_ASSETS_BUCKET)
-      .createSignedUrl(submission.photoFileKey, 60);
-
-    if (error || !data?.signedUrl) {
-      return res.status(502).json({
-        success: false,
-        message: "Failed to generate signed URL",
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      message: "Signed URL generated successfully",
-      data: { signedUrl: data.signedUrl, expiresIn: 60 },
-    });
-  } catch (error) {
-    console.error("Get submission photo URL error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Failed to generate signed URL",
-    });
-  }
-};
-
 export const deleteSubmission = async (req: Request, res: Response) => {
   try {
     const id = req.params.id as string;
     const existing = await prisma.communitySubmission.findUnique({
       where: { id },
-      select: { id: true, photoFileKey: true },
+      select: { id: true },
     });
 
     if (!existing) {
@@ -255,13 +136,6 @@ export const deleteSubmission = async (req: Request, res: Response) => {
         success: false,
         message: "Submission not found",
       });
-    }
-
-    if (existing.photoFileKey) {
-      const supabase = getSupabaseAdmin();
-      await supabase.storage
-        .from(COMMUNITY_ASSETS_BUCKET)
-        .remove([existing.photoFileKey]);
     }
 
     await prisma.communitySubmission.delete({ where: { id: existing.id } });

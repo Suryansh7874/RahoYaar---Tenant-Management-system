@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import {
   adminApi,
+  communityApi,
   type AdminDashboardStats,
+  type AdminNoticeItem,
+  type CommunitySubmissionItem,
   type PublicRoom,
   type RoomStatus,
 } from "../lib/api";
@@ -22,6 +25,8 @@ export function AdminDashboardPage() {
   const { token, user } = useAuth();
   const [stats, setStats] = useState<AdminDashboardStats | null>(null);
   const [rooms, setRooms] = useState<PublicRoom[]>([]);
+  const [submissions, setSubmissions] = useState<CommunitySubmissionItem[]>([]);
+  const [notices, setNotices] = useState<AdminNoticeItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,11 +34,18 @@ export function AdminDashboardPage() {
     if (!token) return;
     let cancelled = false;
 
-    Promise.all([adminApi.getDashboard(token), adminApi.getRooms(token)])
-      .then(([dashboardRes, roomsRes]) => {
+    Promise.all([
+      adminApi.getDashboard(token),
+      adminApi.getRooms(token),
+      communityApi.listSubmissions(token),
+      communityApi.listNotices<AdminNoticeItem[]>(token),
+    ])
+      .then(([dashboardRes, roomsRes, subRes, noticesRes]) => {
         if (!cancelled) {
           setStats(dashboardRes.data);
           setRooms(roomsRes.data);
+          setSubmissions(subRes.data);
+          setNotices(noticesRes.data);
           setIsLoading(false);
         }
       })
@@ -123,9 +135,21 @@ export function AdminDashboardPage() {
           </Link>
           <Link
             to="/admin/payments"
-            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
           >
             Payments
+          </Link>
+          <Link
+            to="/admin/community"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
+          >
+            Community
+          </Link>
+          <Link
+            to="/admin/help"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
+          >
+            Help Centre
           </Link>
         </div>
       </div>
@@ -255,6 +279,96 @@ export function AdminDashboardPage() {
                       </span>
                     </div>
                   ))}
+                </div>
+              )}
+            </Card>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Card className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">
+                  Recent Community Submissions ({submissions.length})
+                </h2>
+                <Link
+                  to="/admin/community"
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-500"
+                >
+                  Manage →
+                </Link>
+              </div>
+              {submissions.length === 0 ? (
+                <p className="text-sm text-slate-500">
+                  No community submissions yet.
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {submissions.slice(0, 4).map((s) => (
+                    <div
+                      key={s.id}
+                      className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/40 px-3.5 py-2.5 text-sm"
+                    >
+                      <div className="min-w-0 pr-2">
+                        <p className="font-semibold text-[#0B1739] dark:text-white truncate">
+                          {s.title}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {s.user.name} • {s.type}
+                        </p>
+                      </div>
+                      <Badge tone={s.type === "MAINTENANCE" ? "warning" : "info"}>
+                        {s.type}
+                      </Badge>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Card>
+
+            <Card className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">
+                  Notices Awaiting Acknowledgement
+                </h2>
+                <Link
+                  to="/admin/community"
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-500"
+                >
+                  View notices →
+                </Link>
+              </div>
+              {notices.filter(
+                (n) =>
+                  n.isPublished &&
+                  !n.isArchived &&
+                  n.unacknowledgedTenants.length > 0
+              ).length === 0 ? (
+                <p className="text-sm text-slate-500">
+                  All published notices are acknowledged.
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {notices
+                    .filter(
+                      (n) =>
+                        n.isPublished &&
+                        !n.isArchived &&
+                        n.unacknowledgedTenants.length > 0
+                    )
+                    .slice(0, 4)
+                    .map((n) => (
+                      <div
+                        key={n.id}
+                        className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/40 px-3.5 py-2.5 text-sm"
+                      >
+                        <span className="font-medium text-[#0B1739] dark:text-white truncate pr-2">
+                          {n.title}
+                        </span>
+                        <Badge tone="warning">
+                          {n.unacknowledgedTenants.length} pending
+                        </Badge>
+                      </div>
+                    ))}
                 </div>
               )}
             </Card>

@@ -2,8 +2,11 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import {
+  communityApi,
   tenantApi,
   type MonthlyBillItem,
+  type NotificationItem,
+  type TenantNoticeItem,
   type TenantPaymentItem,
 } from "../lib/api";
 import { Badge, Card } from "../components/ui";
@@ -17,6 +20,8 @@ export function TenantDashboardPage() {
   const [currentBalance, setCurrentBalance] = useState<number>(0);
   const [payments, setPayments] = useState<TenantPaymentItem[]>([]);
   const [unreadCount, setUnreadCount] = useState<number>(0);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [notices, setNotices] = useState<TenantNoticeItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,27 +35,39 @@ export function TenantDashboardPage() {
       tenantApi.getLedger(token),
       tenantApi.getPayments(token),
       tenantApi.getNotifications(token),
+      communityApi.listNotices<TenantNoticeItem[]>(token),
     ])
-      .then(([profileRes, billingRes, ledgerRes, paymentsRes, notifRes]) => {
-        if (!cancelled) {
-          setTenantName(profileRes.data.name || user?.name || "Tenant");
-          setMonthlyBill(billingRes.data.monthlyBill);
-          setAssignedRoom(
-            billingRes.data.tenancy?.room.roomNumber ??
-              paymentsRes.data[0]?.tenancy?.room?.roomNumber ??
-              null
-          );
-          setFixedRent(
-            billingRes.data.tenancy
-              ? Number(billingRes.data.tenancy.monthlyRent)
-              : null
-          );
-          setCurrentBalance(ledgerRes.data.currentBalance);
-          setPayments(paymentsRes.data);
-          setUnreadCount(notifRes.data.unreadCount);
-          setIsLoading(false);
+      .then(
+        ([
+          profileRes,
+          billingRes,
+          ledgerRes,
+          paymentsRes,
+          notifRes,
+          noticesRes,
+        ]) => {
+          if (!cancelled) {
+            setTenantName(profileRes.data.name || user?.name || "Tenant");
+            setMonthlyBill(billingRes.data.monthlyBill);
+            setAssignedRoom(
+              billingRes.data.tenancy?.room.roomNumber ??
+                paymentsRes.data[0]?.tenancy?.room?.roomNumber ??
+                null
+            );
+            setFixedRent(
+              billingRes.data.tenancy
+                ? Number(billingRes.data.tenancy.monthlyRent)
+                : null
+            );
+            setCurrentBalance(ledgerRes.data.currentBalance);
+            setPayments(paymentsRes.data);
+            setUnreadCount(notifRes.data.unreadCount);
+            setNotifications(notifRes.data.notifications);
+            setNotices(noticesRes.data);
+            setIsLoading(false);
+          }
         }
-      })
+      )
       .catch((err) => {
         if (!cancelled) {
           setError(
@@ -121,6 +138,18 @@ export function TenantDashboardPage() {
           className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors"
         >
           Submit Payment
+        </Link>
+        <Link
+          to="/tenant/community"
+          className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
+        >
+          Community
+        </Link>
+        <Link
+          to="/tenant/help"
+          className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
+        >
+          Help Centre
         </Link>
       </div>
 
@@ -300,6 +329,78 @@ export function TenantDashboardPage() {
                       >
                         {p.status}
                       </Badge>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Card>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Card className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">
+                  Public Notices (
+                  {notices.filter((n) => !n.acknowledgedByMe).length}{" "}
+                  unacknowledged)
+                </h2>
+                <Link
+                  to="/tenant/community"
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-500"
+                >
+                  Open Community →
+                </Link>
+              </div>
+              {notices.length === 0 ? (
+                <p className="text-sm text-slate-500">
+                  No active public notices.
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {notices.slice(0, 3).map((n) => (
+                    <div
+                      key={n.id}
+                      className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/40 px-3.5 py-2.5 text-sm"
+                    >
+                      <span className="font-medium text-[#0B1739] dark:text-white truncate pr-2">
+                        {n.title}
+                      </span>
+                      <Badge tone={n.acknowledgedByMe ? "success" : "warning"}>
+                        {n.acknowledgedByMe ? "Acknowledged" : "Action Needed"}
+                      </Badge>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Card>
+
+            <Card className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">
+                  Recent Notifications
+                </h2>
+                <Link
+                  to="/tenant/notifications"
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-500"
+                >
+                  View all →
+                </Link>
+              </div>
+              {notifications.length === 0 ? (
+                <p className="text-sm text-slate-500">No notifications yet.</p>
+              ) : (
+                <div className="space-y-2.5">
+                  {notifications.slice(0, 3).map((n) => (
+                    <div
+                      key={n.id}
+                      className="rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/40 px-3.5 py-2.5 text-sm"
+                    >
+                      <p className="font-semibold text-[#0B1739] dark:text-white">
+                        {n.title}
+                      </p>
+                      <p className="text-xs text-slate-500 truncate">
+                        {n.message}
+                      </p>
                     </div>
                   ))}
                 </div>
