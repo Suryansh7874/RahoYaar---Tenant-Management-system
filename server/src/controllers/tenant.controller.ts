@@ -1,4 +1,4 @@
-import crypto from "crypto";
+
 import { Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import prisma from "../config/prisma";
@@ -10,9 +10,6 @@ const VALID_TENANCY_STATUSES: TenancyStatus[] = [
   "TERMINATED",
 ];
 
-const generateTemporaryPassword = (): string => {
-  return crypto.randomBytes(6).toString("base64url");
-};
 
 export const createTenant = async (req: Request, res: Response) => {
   try {
@@ -201,8 +198,17 @@ export const createTenant = async (req: Request, res: Response) => {
       });
     }
 
-    const temporaryPassword = generateTemporaryPassword();
-    const passwordHash = await bcrypt.hash(temporaryPassword, 10);
+    const temporaryPassword = process.env.DEFAULT_TENANT_PASSWORD;
+
+    if (!temporaryPassword) {
+      console.error("DEFAULT_TENANT_PASSWORD is not configured");
+      return res.status(500).json({
+        success: false,
+        message: "Tenant default password is not configured",
+      });
+    }
+
+const passwordHash = await bcrypt.hash(temporaryPassword, 10);
     const rentDueDay = parsedJoiningDate.getUTCDate();
 
     const result = await prisma.$transaction(async (tx) => {
