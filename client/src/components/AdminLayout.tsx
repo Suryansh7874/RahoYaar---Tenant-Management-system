@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { label: "Rooms", to: "/admin/rooms", end: false },
   { label: "Tenants", to: "/admin/tenants", end: false },
   { label: "Payments", to: "/admin/payments", end: false },
+  { label: "Community", to: "/admin/community", end: false },
   { label: "Notifications", to: "/admin/notifications", end: false },
   { label: "Settings", to: "/admin/settings", end: false },
   { label: "Help Centre", to: "/admin/help", end: false },

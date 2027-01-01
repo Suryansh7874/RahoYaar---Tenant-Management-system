@@ -411,7 +411,10 @@ export const ModelName = {
   AdminSettings: 'AdminSettings',
   AuditLog: 'AuditLog',
   MonthlyBill: 'MonthlyBill',
-  HouseRule: 'HouseRule'
+  HouseRule: 'HouseRule',
+  CommunitySubmission: 'CommunitySubmission',
+  Notice: 'Notice',
+  NoticeAcknowledgement: 'NoticeAcknowledgement'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +430,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "tenantProfile" | "parentDetails" | "tenantDocument" | "room" | "tenancy" | "paymentRequest" | "payment" | "ledgerEntry" | "securityDeposit" | "notification" | "adminSettings" | "auditLog" | "monthlyBill" | "houseRule"
+    modelProps: "user" | "tenantProfile" | "parentDetails" | "tenantDocument" | "room" | "tenancy" | "paymentRequest" | "payment" | "ledgerEntry" | "securityDeposit" | "notification" | "adminSettings" | "auditLog" | "monthlyBill" | "houseRule" | "communitySubmission" | "notice" | "noticeAcknowledgement"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1541,6 +1544,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CommunitySubmission: {
+      payload: Prisma.$CommunitySubmissionPayload<ExtArgs>
+      fields: Prisma.CommunitySubmissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommunitySubmissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommunitySubmissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload>
+        }
+        findFirst: {
+          args: Prisma.CommunitySubmissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommunitySubmissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload>
+        }
+        findMany: {
+          args: Prisma.CommunitySubmissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload>[]
+        }
+        create: {
+          args: Prisma.CommunitySubmissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload>
+        }
+        createMany: {
+          args: Prisma.CommunitySubmissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CommunitySubmissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload>[]
+        }
+        delete: {
+          args: Prisma.CommunitySubmissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload>
+        }
+        update: {
+          args: Prisma.CommunitySubmissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommunitySubmissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommunitySubmissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CommunitySubmissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.CommunitySubmissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunitySubmissionPayload>
+        }
+        aggregate: {
+          args: Prisma.CommunitySubmissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommunitySubmission>
+        }
+        groupBy: {
+          args: Prisma.CommunitySubmissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommunitySubmissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommunitySubmissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommunitySubmissionCountAggregateOutputType> | number
+        }
+      }
+    }
+    Notice: {
+      payload: Prisma.$NoticePayload<ExtArgs>
+      fields: Prisma.NoticeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NoticeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NoticeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        findFirst: {
+          args: Prisma.NoticeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NoticeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        findMany: {
+          args: Prisma.NoticeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>[]
+        }
+        create: {
+          args: Prisma.NoticeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        createMany: {
+          args: Prisma.NoticeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NoticeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>[]
+        }
+        delete: {
+          args: Prisma.NoticeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        update: {
+          args: Prisma.NoticeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        deleteMany: {
+          args: Prisma.NoticeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NoticeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NoticeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>[]
+        }
+        upsert: {
+          args: Prisma.NoticeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        aggregate: {
+          args: Prisma.NoticeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotice>
+        }
+        groupBy: {
+          args: Prisma.NoticeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NoticeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NoticeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NoticeCountAggregateOutputType> | number
+        }
+      }
+    }
+    NoticeAcknowledgement: {
+      payload: Prisma.$NoticeAcknowledgementPayload<ExtArgs>
+      fields: Prisma.NoticeAcknowledgementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NoticeAcknowledgementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NoticeAcknowledgementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload>
+        }
+        findFirst: {
+          args: Prisma.NoticeAcknowledgementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NoticeAcknowledgementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload>
+        }
+        findMany: {
+          args: Prisma.NoticeAcknowledgementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload>[]
+        }
+        create: {
+          args: Prisma.NoticeAcknowledgementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload>
+        }
+        createMany: {
+          args: Prisma.NoticeAcknowledgementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NoticeAcknowledgementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload>[]
+        }
+        delete: {
+          args: Prisma.NoticeAcknowledgementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload>
+        }
+        update: {
+          args: Prisma.NoticeAcknowledgementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload>
+        }
+        deleteMany: {
+          args: Prisma.NoticeAcknowledgementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NoticeAcknowledgementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NoticeAcknowledgementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload>[]
+        }
+        upsert: {
+          args: Prisma.NoticeAcknowledgementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticeAcknowledgementPayload>
+        }
+        aggregate: {
+          args: Prisma.NoticeAcknowledgementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNoticeAcknowledgement>
+        }
+        groupBy: {
+          args: Prisma.NoticeAcknowledgementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NoticeAcknowledgementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NoticeAcknowledgementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NoticeAcknowledgementCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1815,6 +2040,47 @@ export const HouseRuleScalarFieldEnum = {
 } as const
 
 export type HouseRuleScalarFieldEnum = (typeof HouseRuleScalarFieldEnum)[keyof typeof HouseRuleScalarFieldEnum]
+
+
+export const CommunitySubmissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  description: 'description',
+  category: 'category',
+  photoFileKey: 'photoFileKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommunitySubmissionScalarFieldEnum = (typeof CommunitySubmissionScalarFieldEnum)[keyof typeof CommunitySubmissionScalarFieldEnum]
+
+
+export const NoticeScalarFieldEnum = {
+  id: 'id',
+  createdByUserId: 'createdByUserId',
+  title: 'title',
+  content: 'content',
+  isPublished: 'isPublished',
+  isPinned: 'isPinned',
+  isArchived: 'isArchived',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NoticeScalarFieldEnum = (typeof NoticeScalarFieldEnum)[keyof typeof NoticeScalarFieldEnum]
+
+
+export const NoticeAcknowledgementScalarFieldEnum = {
+  id: 'id',
+  noticeId: 'noticeId',
+  userId: 'userId',
+  acknowledgedAt: 'acknowledgedAt'
+} as const
+
+export type NoticeAcknowledgementScalarFieldEnum = (typeof NoticeAcknowledgementScalarFieldEnum)[keyof typeof NoticeAcknowledgementScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2096,6 +2362,20 @@ export type ListEnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'CommunitySubmissionType'
+ */
+export type EnumCommunitySubmissionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommunitySubmissionType'>
+    
+
+
+/**
+ * Reference to a field of type 'CommunitySubmissionType[]'
+ */
+export type ListEnumCommunitySubmissionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommunitySubmissionType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2274,6 +2554,9 @@ export type GlobalOmitConfig = {
   auditLog?: Prisma.AuditLogOmit
   monthlyBill?: Prisma.MonthlyBillOmit
   houseRule?: Prisma.HouseRuleOmit
+  communitySubmission?: Prisma.CommunitySubmissionOmit
+  notice?: Prisma.NoticeOmit
+  noticeAcknowledgement?: Prisma.NoticeAcknowledgementOmit
 }
 
 /* Types for Logging */

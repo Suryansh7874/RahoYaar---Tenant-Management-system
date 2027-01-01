@@ -108,3 +108,11 @@ export const DocumentStatus = {
 } as const
 
 export type DocumentStatus = (typeof DocumentStatus)[keyof typeof DocumentStatus]
+
+
+export const CommunitySubmissionType = {
+  SUGGESTION: 'SUGGESTION',
+  MAINTENANCE: 'MAINTENANCE'
+} as const
+
+export type CommunitySubmissionType = (typeof CommunitySubmissionType)[keyof typeof CommunitySubmissionType]

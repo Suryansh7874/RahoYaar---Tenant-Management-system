@@ -967,3 +967,170 @@ export interface AdminTenant {
     } | null;
   }>;
 }
+
+export interface CommunitySubmissionItem {
+  id: string;
+  type: "SUGGESTION" | "MAINTENANCE";
+  title: string;
+  description: string;
+  category: string | null;
+  photoFileKey: string | null;
+  createdAt: string;
+  user: {
+    id: string;
+    name: string;
+  };
+}
+
+export interface TenantNoticeItem {
+  id: string;
+  title: string;
+  content: string;
+  isPinned: boolean;
+  expiresAt: string | null;
+  createdAt: string;
+  acknowledgedByMe: boolean;
+  acknowledgedAt: string | null;
+}
+
+export interface AdminNoticeItem {
+  id: string;
+  title: string;
+  content: string;
+  isPublished: boolean;
+  isPinned: boolean;
+  isArchived: boolean;
+  expiresAt: string | null;
+  createdAt: string;
+  acknowledgedTenants: Array<{
+    id: string;
+    name: string;
+    acknowledgedAt: string;
+  }>;
+  unacknowledgedTenants: Array<{
+    id: string;
+    name: string;
+  }>;
+}
+
+export const communityApi = {
+  listSubmissions: (token: string, type?: "SUGGESTION" | "MAINTENANCE") =>
+    request<{
+      success: boolean;
+      message: string;
+      data: CommunitySubmissionItem[];
+    }>(`/api/community/submissions${type ? `?type=${type}` : ""}`, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  createSubmission: async (
+    token: string,
+    payload: {
+      type: "SUGGESTION" | "MAINTENANCE";
+      title: string;
+      description: string;
+      category?: string;
+      photo?: File;
+    }
+  ) => {
+    const formData = new FormData();
+    formData.append("type", payload.type);
+    formData.append("title", payload.title);
+    formData.append("description", payload.description);
+    if (payload.category) formData.append("category", payload.category);
+    if (payload.photo) formData.append("photo", payload.photo);
+
+    const response = await fetch(`${API_BASE_URL}/api/community/submissions`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to create submission");
+    }
+    return data as {
+      success: boolean;
+      message: string;
+      data: CommunitySubmissionItem;
+    };
+  },
+
+  getSubmissionPhotoUrl: (token: string, id: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: { signedUrl: string; expiresIn: number };
+    }>(`/api/community/submissions/${id}/photo-url`, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  deleteSubmission: (token: string, id: string) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>(`/api/community/submissions/${id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  listNotices: <T = TenantNoticeItem[] | AdminNoticeItem[]>(token: string) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: T;
+    }>("/api/community/notices", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  createNotice: (
+    token: string,
+    payload: {
+      title: string;
+      content: string;
+      isPublished: boolean;
+      isPinned: boolean;
+      expiresAt?: string;
+    }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>("/api/community/notices", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    }),
+
+  updateNotice: (
+    token: string,
+    id: string,
+    payload: {
+      title?: string;
+      content?: string;
+      isPublished?: boolean;
+      isPinned?: boolean;
+      isArchived?: boolean;
+    }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>(`/api/community/notices/${id}`, {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    }),
+
+  acknowledgeNotice: (token: string, id: string) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>(`/api/community/notices/${id}/acknowledge`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+};

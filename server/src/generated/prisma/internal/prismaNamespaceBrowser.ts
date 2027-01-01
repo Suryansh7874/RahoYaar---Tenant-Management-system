@@ -65,7 +65,10 @@ export const ModelName = {
   AdminSettings: 'AdminSettings',
   AuditLog: 'AuditLog',
   MonthlyBill: 'MonthlyBill',
-  HouseRule: 'HouseRule'
+  HouseRule: 'HouseRule',
+  CommunitySubmission: 'CommunitySubmission',
+  Notice: 'Notice',
+  NoticeAcknowledgement: 'NoticeAcknowledgement'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -319,6 +322,47 @@ export const HouseRuleScalarFieldEnum = {
 } as const
 
 export type HouseRuleScalarFieldEnum = (typeof HouseRuleScalarFieldEnum)[keyof typeof HouseRuleScalarFieldEnum]
+
+
+export const CommunitySubmissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  description: 'description',
+  category: 'category',
+  photoFileKey: 'photoFileKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommunitySubmissionScalarFieldEnum = (typeof CommunitySubmissionScalarFieldEnum)[keyof typeof CommunitySubmissionScalarFieldEnum]
+
+
+export const NoticeScalarFieldEnum = {
+  id: 'id',
+  createdByUserId: 'createdByUserId',
+  title: 'title',
+  content: 'content',
+  isPublished: 'isPublished',
+  isPinned: 'isPinned',
+  isArchived: 'isArchived',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NoticeScalarFieldEnum = (typeof NoticeScalarFieldEnum)[keyof typeof NoticeScalarFieldEnum]
+
+
+export const NoticeAcknowledgementScalarFieldEnum = {
+  id: 'id',
+  noticeId: 'noticeId',
+  userId: 'userId',
+  acknowledgedAt: 'acknowledgedAt'
+} as const
+
+export type NoticeAcknowledgementScalarFieldEnum = (typeof NoticeAcknowledgementScalarFieldEnum)[keyof typeof NoticeAcknowledgementScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -11,6 +11,7 @@ const TENANT_NAV_ITEMS = [
   { label: "Documents", to: "/tenant/documents", end: false },
   { label: "Rent & Ledger", to: "/tenant/ledger", end: false },
   { label: "Submit Payment", to: "/tenant/payments", end: false },
+  { label: "Community", to: "/tenant/community", end: false },
   { label: "Notifications", to: "/tenant/notifications", end: false },
   { label: "Help Centre", to: "/tenant/help", end: false },
 ];

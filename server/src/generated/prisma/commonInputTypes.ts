@@ -494,6 +494,23 @@ export type EnumInvoiceStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumInvoiceStatusFilter<$PrismaModel>
 }
 
+export type EnumCommunitySubmissionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunitySubmissionType | Prisma.EnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunitySubmissionType[] | Prisma.ListEnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunitySubmissionType[] | Prisma.ListEnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunitySubmissionTypeFilter<$PrismaModel> | $Enums.CommunitySubmissionType
+}
+
+export type EnumCommunitySubmissionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunitySubmissionType | Prisma.EnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunitySubmissionType[] | Prisma.ListEnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunitySubmissionType[] | Prisma.ListEnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunitySubmissionTypeWithAggregatesFilter<$PrismaModel> | $Enums.CommunitySubmissionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunitySubmissionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunitySubmissionTypeFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -958,6 +975,23 @@ export type NestedEnumInvoiceStatusWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumInvoiceStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumInvoiceStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCommunitySubmissionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunitySubmissionType | Prisma.EnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunitySubmissionType[] | Prisma.ListEnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunitySubmissionType[] | Prisma.ListEnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunitySubmissionTypeFilter<$PrismaModel> | $Enums.CommunitySubmissionType
+}
+
+export type NestedEnumCommunitySubmissionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunitySubmissionType | Prisma.EnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunitySubmissionType[] | Prisma.ListEnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunitySubmissionType[] | Prisma.ListEnumCommunitySubmissionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunitySubmissionTypeWithAggregatesFilter<$PrismaModel> | $Enums.CommunitySubmissionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunitySubmissionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunitySubmissionTypeFilter<$PrismaModel>
 }
 
 

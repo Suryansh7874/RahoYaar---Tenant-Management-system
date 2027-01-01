@@ -21,6 +21,7 @@ import { TenantLedgerPage } from "./pages/TenantLedgerPage";
 import { TenantPaymentsPage } from "./pages/TenantPaymentsPage";
 import { TenantNotificationsPage } from "./pages/TenantNotificationsPage";
 import { HelpCentrePage } from "./pages/HelpCentrePage";
+import { CommunityPage } from "./pages/CommunityPage";
 
 export function App() {
   return (
@@ -45,6 +46,10 @@ export function App() {
               />
               <Route path="settings" element={<AdminSettingsPage />} />
               <Route path="help" element={<HelpCentrePage role="ADMIN" />} />
+              <Route
+                path="community"
+                element={<CommunityPage role="ADMIN" />}
+              />
             </Route>
           </Route>
 
@@ -60,6 +65,10 @@ export function App() {
                 element={<TenantNotificationsPage />}
               />
               <Route path="help" element={<HelpCentrePage role="TENANT" />} />
+              <Route
+                path="community"
+                element={<CommunityPage role="TENANT" />}
+              />
             </Route>
           </Route>
 

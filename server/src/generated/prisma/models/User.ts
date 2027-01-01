@@ -233,6 +233,9 @@ export type UserWhereInput = {
   tenantProfile?: Prisma.XOR<Prisma.TenantProfileNullableScalarRelationFilter, Prisma.TenantProfileWhereInput> | null
   tenancies?: Prisma.TenancyListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  communitySubmissions?: Prisma.CommunitySubmissionListRelationFilter
+  createdNotices?: Prisma.NoticeListRelationFilter
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -250,6 +253,9 @@ export type UserOrderByWithRelationInput = {
   tenantProfile?: Prisma.TenantProfileOrderByWithRelationInput
   tenancies?: Prisma.TenancyOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  communitySubmissions?: Prisma.CommunitySubmissionOrderByRelationAggregateInput
+  createdNotices?: Prisma.NoticeOrderByRelationAggregateInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -270,6 +276,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   tenantProfile?: Prisma.XOR<Prisma.TenantProfileNullableScalarRelationFilter, Prisma.TenantProfileWhereInput> | null
   tenancies?: Prisma.TenancyListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  communitySubmissions?: Prisma.CommunitySubmissionListRelationFilter
+  createdNotices?: Prisma.NoticeListRelationFilter
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementListRelationFilter
 }, "id" | "email" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -321,6 +330,9 @@ export type UserCreateInput = {
   tenantProfile?: Prisma.TenantProfileCreateNestedOneWithoutUserInput
   tenancies?: Prisma.TenancyCreateNestedManyWithoutTenantInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  communitySubmissions?: Prisma.CommunitySubmissionCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeCreateNestedManyWithoutCreatedByInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -338,6 +350,9 @@ export type UserUncheckedCreateInput = {
   tenantProfile?: Prisma.TenantProfileUncheckedCreateNestedOneWithoutUserInput
   tenancies?: Prisma.TenancyUncheckedCreateNestedManyWithoutTenantInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeUncheckedCreateNestedManyWithoutCreatedByInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -355,6 +370,9 @@ export type UserUpdateInput = {
   tenantProfile?: Prisma.TenantProfileUpdateOneWithoutUserNestedInput
   tenancies?: Prisma.TenancyUpdateManyWithoutTenantNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUpdateManyWithoutCreatedByNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -372,6 +390,9 @@ export type UserUncheckedUpdateInput = {
   tenantProfile?: Prisma.TenantProfileUncheckedUpdateOneWithoutUserNestedInput
   tenancies?: Prisma.TenancyUncheckedUpdateManyWithoutTenantNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUncheckedUpdateManyWithoutCreatedByNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -529,6 +550,48 @@ export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
 }
 
+export type UserCreateNestedOneWithoutCommunitySubmissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunitySubmissionsInput, Prisma.UserUncheckedCreateWithoutCommunitySubmissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunitySubmissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommunitySubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunitySubmissionsInput, Prisma.UserUncheckedCreateWithoutCommunitySubmissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunitySubmissionsInput
+  upsert?: Prisma.UserUpsertWithoutCommunitySubmissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunitySubmissionsInput, Prisma.UserUpdateWithoutCommunitySubmissionsInput>, Prisma.UserUncheckedUpdateWithoutCommunitySubmissionsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedNoticesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedNoticesInput, Prisma.UserUncheckedCreateWithoutCreatedNoticesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedNoticesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedNoticesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedNoticesInput, Prisma.UserUncheckedCreateWithoutCreatedNoticesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedNoticesInput
+  upsert?: Prisma.UserUpsertWithoutCreatedNoticesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedNoticesInput, Prisma.UserUpdateWithoutCreatedNoticesInput>, Prisma.UserUncheckedUpdateWithoutCreatedNoticesInput>
+}
+
+export type UserCreateNestedOneWithoutNoticeAcknowledgementsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNoticeAcknowledgementsInput, Prisma.UserUncheckedCreateWithoutNoticeAcknowledgementsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNoticeAcknowledgementsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutNoticeAcknowledgementsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNoticeAcknowledgementsInput, Prisma.UserUncheckedCreateWithoutNoticeAcknowledgementsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNoticeAcknowledgementsInput
+  upsert?: Prisma.UserUpsertWithoutNoticeAcknowledgementsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNoticeAcknowledgementsInput, Prisma.UserUpdateWithoutNoticeAcknowledgementsInput>, Prisma.UserUncheckedUpdateWithoutNoticeAcknowledgementsInput>
+}
+
 export type UserCreateWithoutTenantProfileInput = {
   id?: string
   name: string
@@ -543,6 +606,9 @@ export type UserCreateWithoutTenantProfileInput = {
   updatedAt?: Date | string
   tenancies?: Prisma.TenancyCreateNestedManyWithoutTenantInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  communitySubmissions?: Prisma.CommunitySubmissionCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeCreateNestedManyWithoutCreatedByInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTenantProfileInput = {
@@ -559,6 +625,9 @@ export type UserUncheckedCreateWithoutTenantProfileInput = {
   updatedAt?: Date | string
   tenancies?: Prisma.TenancyUncheckedCreateNestedManyWithoutTenantInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeUncheckedCreateNestedManyWithoutCreatedByInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTenantProfileInput = {
@@ -591,6 +660,9 @@ export type UserUpdateWithoutTenantProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenancies?: Prisma.TenancyUpdateManyWithoutTenantNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUpdateManyWithoutCreatedByNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTenantProfileInput = {
@@ -607,6 +679,9 @@ export type UserUncheckedUpdateWithoutTenantProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenancies?: Prisma.TenancyUncheckedUpdateManyWithoutTenantNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUncheckedUpdateManyWithoutCreatedByNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTenanciesInput = {
@@ -623,6 +698,9 @@ export type UserCreateWithoutTenanciesInput = {
   updatedAt?: Date | string
   tenantProfile?: Prisma.TenantProfileCreateNestedOneWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  communitySubmissions?: Prisma.CommunitySubmissionCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeCreateNestedManyWithoutCreatedByInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTenanciesInput = {
@@ -639,6 +717,9 @@ export type UserUncheckedCreateWithoutTenanciesInput = {
   updatedAt?: Date | string
   tenantProfile?: Prisma.TenantProfileUncheckedCreateNestedOneWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeUncheckedCreateNestedManyWithoutCreatedByInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTenanciesInput = {
@@ -671,6 +752,9 @@ export type UserUpdateWithoutTenanciesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenantProfile?: Prisma.TenantProfileUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUpdateManyWithoutCreatedByNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTenanciesInput = {
@@ -687,6 +771,9 @@ export type UserUncheckedUpdateWithoutTenanciesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenantProfile?: Prisma.TenantProfileUncheckedUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUncheckedUpdateManyWithoutCreatedByNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -703,6 +790,9 @@ export type UserCreateWithoutNotificationsInput = {
   updatedAt?: Date | string
   tenantProfile?: Prisma.TenantProfileCreateNestedOneWithoutUserInput
   tenancies?: Prisma.TenancyCreateNestedManyWithoutTenantInput
+  communitySubmissions?: Prisma.CommunitySubmissionCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeCreateNestedManyWithoutCreatedByInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -719,6 +809,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   updatedAt?: Date | string
   tenantProfile?: Prisma.TenantProfileUncheckedCreateNestedOneWithoutUserInput
   tenancies?: Prisma.TenancyUncheckedCreateNestedManyWithoutTenantInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeUncheckedCreateNestedManyWithoutCreatedByInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -751,6 +844,9 @@ export type UserUpdateWithoutNotificationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenantProfile?: Prisma.TenantProfileUpdateOneWithoutUserNestedInput
   tenancies?: Prisma.TenancyUpdateManyWithoutTenantNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUpdateManyWithoutCreatedByNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -767,6 +863,285 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenantProfile?: Prisma.TenantProfileUncheckedUpdateOneWithoutUserNestedInput
   tenancies?: Prisma.TenancyUncheckedUpdateManyWithoutTenantNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUncheckedUpdateManyWithoutCreatedByNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCommunitySubmissionsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordResetTokenHash?: string | null
+  passwordResetExpiresAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenantProfile?: Prisma.TenantProfileCreateNestedOneWithoutUserInput
+  tenancies?: Prisma.TenancyCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeCreateNestedManyWithoutCreatedByInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCommunitySubmissionsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordResetTokenHash?: string | null
+  passwordResetExpiresAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenantProfile?: Prisma.TenantProfileUncheckedCreateNestedOneWithoutUserInput
+  tenancies?: Prisma.TenancyUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeUncheckedCreateNestedManyWithoutCreatedByInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCommunitySubmissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunitySubmissionsInput, Prisma.UserUncheckedCreateWithoutCommunitySubmissionsInput>
+}
+
+export type UserUpsertWithoutCommunitySubmissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunitySubmissionsInput, Prisma.UserUncheckedUpdateWithoutCommunitySubmissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunitySubmissionsInput, Prisma.UserUncheckedCreateWithoutCommunitySubmissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunitySubmissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunitySubmissionsInput, Prisma.UserUncheckedUpdateWithoutCommunitySubmissionsInput>
+}
+
+export type UserUpdateWithoutCommunitySubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenantProfile?: Prisma.TenantProfileUpdateOneWithoutUserNestedInput
+  tenancies?: Prisma.TenancyUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUpdateManyWithoutCreatedByNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunitySubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenantProfile?: Prisma.TenantProfileUncheckedUpdateOneWithoutUserNestedInput
+  tenancies?: Prisma.TenancyUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUncheckedUpdateManyWithoutCreatedByNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCreatedNoticesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordResetTokenHash?: string | null
+  passwordResetExpiresAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenantProfile?: Prisma.TenantProfileCreateNestedOneWithoutUserInput
+  tenancies?: Prisma.TenancyCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  communitySubmissions?: Prisma.CommunitySubmissionCreateNestedManyWithoutUserInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCreatedNoticesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordResetTokenHash?: string | null
+  passwordResetExpiresAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenantProfile?: Prisma.TenantProfileUncheckedCreateNestedOneWithoutUserInput
+  tenancies?: Prisma.TenancyUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedCreateNestedManyWithoutUserInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCreatedNoticesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedNoticesInput, Prisma.UserUncheckedCreateWithoutCreatedNoticesInput>
+}
+
+export type UserUpsertWithoutCreatedNoticesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedNoticesInput, Prisma.UserUncheckedUpdateWithoutCreatedNoticesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedNoticesInput, Prisma.UserUncheckedCreateWithoutCreatedNoticesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedNoticesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedNoticesInput, Prisma.UserUncheckedUpdateWithoutCreatedNoticesInput>
+}
+
+export type UserUpdateWithoutCreatedNoticesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenantProfile?: Prisma.TenantProfileUpdateOneWithoutUserNestedInput
+  tenancies?: Prisma.TenancyUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUpdateManyWithoutUserNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedNoticesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenantProfile?: Prisma.TenantProfileUncheckedUpdateOneWithoutUserNestedInput
+  tenancies?: Prisma.TenancyUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedUpdateManyWithoutUserNestedInput
+  noticeAcknowledgements?: Prisma.NoticeAcknowledgementUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutNoticeAcknowledgementsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordResetTokenHash?: string | null
+  passwordResetExpiresAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenantProfile?: Prisma.TenantProfileCreateNestedOneWithoutUserInput
+  tenancies?: Prisma.TenancyCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  communitySubmissions?: Prisma.CommunitySubmissionCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutNoticeAcknowledgementsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordResetTokenHash?: string | null
+  passwordResetExpiresAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenantProfile?: Prisma.TenantProfileUncheckedCreateNestedOneWithoutUserInput
+  tenancies?: Prisma.TenancyUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedCreateNestedManyWithoutUserInput
+  createdNotices?: Prisma.NoticeUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutNoticeAcknowledgementsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutNoticeAcknowledgementsInput, Prisma.UserUncheckedCreateWithoutNoticeAcknowledgementsInput>
+}
+
+export type UserUpsertWithoutNoticeAcknowledgementsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNoticeAcknowledgementsInput, Prisma.UserUncheckedUpdateWithoutNoticeAcknowledgementsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNoticeAcknowledgementsInput, Prisma.UserUncheckedCreateWithoutNoticeAcknowledgementsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutNoticeAcknowledgementsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNoticeAcknowledgementsInput, Prisma.UserUncheckedUpdateWithoutNoticeAcknowledgementsInput>
+}
+
+export type UserUpdateWithoutNoticeAcknowledgementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenantProfile?: Prisma.TenantProfileUpdateOneWithoutUserNestedInput
+  tenancies?: Prisma.TenancyUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutNoticeAcknowledgementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenantProfile?: Prisma.TenantProfileUncheckedUpdateOneWithoutUserNestedInput
+  tenancies?: Prisma.TenancyUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  communitySubmissions?: Prisma.CommunitySubmissionUncheckedUpdateManyWithoutUserNestedInput
+  createdNotices?: Prisma.NoticeUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 
@@ -777,11 +1152,17 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
 export type UserCountOutputType = {
   tenancies: number
   notifications: number
+  communitySubmissions: number
+  createdNotices: number
+  noticeAcknowledgements: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenancies?: boolean | UserCountOutputTypeCountTenanciesArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+  communitySubmissions?: boolean | UserCountOutputTypeCountCommunitySubmissionsArgs
+  createdNotices?: boolean | UserCountOutputTypeCountCreatedNoticesArgs
+  noticeAcknowledgements?: boolean | UserCountOutputTypeCountNoticeAcknowledgementsArgs
 }
 
 /**
@@ -808,6 +1189,27 @@ export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.NotificationWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunitySubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunitySubmissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedNoticesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NoticeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountNoticeAcknowledgementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NoticeAcknowledgementWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -824,6 +1226,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   tenantProfile?: boolean | Prisma.User$tenantProfileArgs<ExtArgs>
   tenancies?: boolean | Prisma.User$tenanciesArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  communitySubmissions?: boolean | Prisma.User$communitySubmissionsArgs<ExtArgs>
+  createdNotices?: boolean | Prisma.User$createdNoticesArgs<ExtArgs>
+  noticeAcknowledgements?: boolean | Prisma.User$noticeAcknowledgementsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -874,6 +1279,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   tenantProfile?: boolean | Prisma.User$tenantProfileArgs<ExtArgs>
   tenancies?: boolean | Prisma.User$tenanciesArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  communitySubmissions?: boolean | Prisma.User$communitySubmissionsArgs<ExtArgs>
+  createdNotices?: boolean | Prisma.User$createdNoticesArgs<ExtArgs>
+  noticeAcknowledgements?: boolean | Prisma.User$noticeAcknowledgementsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -885,6 +1293,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     tenantProfile: Prisma.$TenantProfilePayload<ExtArgs> | null
     tenancies: Prisma.$TenancyPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    communitySubmissions: Prisma.$CommunitySubmissionPayload<ExtArgs>[]
+    createdNotices: Prisma.$NoticePayload<ExtArgs>[]
+    noticeAcknowledgements: Prisma.$NoticeAcknowledgementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1295,6 +1706,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   tenantProfile<T extends Prisma.User$tenantProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tenantProfileArgs<ExtArgs>>): Prisma.Prisma__TenantProfileClient<runtime.Types.Result.GetResult<Prisma.$TenantProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   tenancies<T extends Prisma.User$tenanciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tenanciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenancyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  communitySubmissions<T extends Prisma.User$communitySubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communitySubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunitySubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdNotices<T extends Prisma.User$createdNoticesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdNoticesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NoticePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  noticeAcknowledgements<T extends Prisma.User$noticeAcknowledgementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$noticeAcknowledgementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NoticeAcknowledgementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1792,6 +2206,78 @@ export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * User.communitySubmissions
+ */
+export type User$communitySubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunitySubmission
+   */
+  select?: Prisma.CommunitySubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunitySubmission
+   */
+  omit?: Prisma.CommunitySubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunitySubmissionInclude<ExtArgs> | null
+  where?: Prisma.CommunitySubmissionWhereInput
+  orderBy?: Prisma.CommunitySubmissionOrderByWithRelationInput | Prisma.CommunitySubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.CommunitySubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunitySubmissionScalarFieldEnum | Prisma.CommunitySubmissionScalarFieldEnum[]
+}
+
+/**
+ * User.createdNotices
+ */
+export type User$createdNoticesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notice
+   */
+  select?: Prisma.NoticeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notice
+   */
+  omit?: Prisma.NoticeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NoticeInclude<ExtArgs> | null
+  where?: Prisma.NoticeWhereInput
+  orderBy?: Prisma.NoticeOrderByWithRelationInput | Prisma.NoticeOrderByWithRelationInput[]
+  cursor?: Prisma.NoticeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NoticeScalarFieldEnum | Prisma.NoticeScalarFieldEnum[]
+}
+
+/**
+ * User.noticeAcknowledgements
+ */
+export type User$noticeAcknowledgementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NoticeAcknowledgement
+   */
+  select?: Prisma.NoticeAcknowledgementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NoticeAcknowledgement
+   */
+  omit?: Prisma.NoticeAcknowledgementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NoticeAcknowledgementInclude<ExtArgs> | null
+  where?: Prisma.NoticeAcknowledgementWhereInput
+  orderBy?: Prisma.NoticeAcknowledgementOrderByWithRelationInput | Prisma.NoticeAcknowledgementOrderByWithRelationInput[]
+  cursor?: Prisma.NoticeAcknowledgementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NoticeAcknowledgementScalarFieldEnum | Prisma.NoticeAcknowledgementScalarFieldEnum[]
 }
 
 /**

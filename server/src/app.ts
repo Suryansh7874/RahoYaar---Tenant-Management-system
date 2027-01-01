@@ -8,6 +8,7 @@ import roomRoutes from "./routes/room.routes";
 import tenantRoutes from "./routes/tenant.routes";
 import tenantProfileRoutes from "./routes/tenantProfile.routes";
 import paymentRoutes from "./routes/payment.routes";
+import communityRoutes from "./routes/community.routes";
 import { getPublicRoomAvailability } from "./controllers/room.controller";
 import { getPublicHouseRules } from "./controllers/admin.controller";
 
@@ -37,6 +38,7 @@ app.use("/api/admin/rooms", roomRoutes);
 app.use("/api/admin/tenants", tenantRoutes);
 app.use("/api/tenant", tenantProfileRoutes);
 app.use("/api/admin/payments", paymentRoutes);
+app.use("/api/community", communityRoutes);
 
 app.get("/api/public/rooms/availability", getPublicRoomAvailability);
 app.get("/api/public/house-rules", getPublicHouseRules);

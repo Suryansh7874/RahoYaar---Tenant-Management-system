@@ -114,3 +114,18 @@ export type MonthlyBill = Prisma.MonthlyBillModel
  * 
  */
 export type HouseRule = Prisma.HouseRuleModel
+/**
+ * Model CommunitySubmission
+ * 
+ */
+export type CommunitySubmission = Prisma.CommunitySubmissionModel
+/**
+ * Model Notice
+ * 
+ */
+export type Notice = Prisma.NoticeModel
+/**
+ * Model NoticeAcknowledgement
+ * 
+ */
+export type NoticeAcknowledgement = Prisma.NoticeAcknowledgementModel

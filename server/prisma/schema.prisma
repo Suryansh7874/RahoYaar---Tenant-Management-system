@@ -87,8 +87,11 @@ model User {
   passwordResetExpiresAt DateTime?
 
   tenantProfile TenantProfile?
-  tenancies     Tenancy[]
-  notifications Notification[]
+  tenancies              Tenancy[]
+  notifications          Notification[]
+  communitySubmissions   CommunitySubmission[]
+  createdNotices         Notice[]
+  noticeAcknowledgements NoticeAcknowledgement[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -338,4 +341,56 @@ model HouseRule {
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+enum CommunitySubmissionType {
+  SUGGESTION
+  MAINTENANCE
+}
+
+model CommunitySubmission {
+  id           String                  @id @default(uuid())
+  userId       String
+  type         CommunitySubmissionType
+  title        String
+  description  String
+  category     String?
+  photoFileKey String?
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([type, createdAt])
+}
+
+model Notice {
+  id              String    @id @default(uuid())
+  createdByUserId String
+  title           String
+  content         String
+  isPublished     Boolean   @default(false)
+  isPinned        Boolean   @default(false)
+  isArchived      Boolean   @default(false)
+  expiresAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  createdBy        User                    @relation(fields: [createdByUserId], references: [id])
+  acknowledgements NoticeAcknowledgement[]
+
+  @@index([isPublished, isArchived, isPinned])
+}
+
+model NoticeAcknowledgement {
+  id             String   @id @default(uuid())
+  noticeId       String
+  userId         String
+  acknowledgedAt DateTime @default(now())
+
+  notice Notice @relation(fields: [noticeId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([noticeId, userId])
+  @@index([userId])
 }
