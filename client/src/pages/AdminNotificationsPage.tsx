@@ -72,7 +72,7 @@ export function AdminNotificationsPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
+            <h1 className="text-2xl font-bold tracking-tight text-[#0B1739] dark:text-white">
               Notifications
             </h1>
             {unreadCount > 0 && (
@@ -152,7 +152,7 @@ export function AdminNotificationsPage() {
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-semibold text-[#0B1739]">
+                  <h2 className="text-sm font-semibold text-[#0B1739] dark:text-white">
                     {item.title}
                   </h2>
                   <Badge tone={item.isRead ? "neutral" : "info"}>

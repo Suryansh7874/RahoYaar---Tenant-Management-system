@@ -127,7 +127,7 @@ export function AdminRoomsPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739] dark:text-white">
           Room Management
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -155,7 +155,7 @@ export function AdminRoomsPage() {
 
       {/* Add Room Form */}
       <Card className="p-6">
-        <h2 className="text-base font-semibold text-[#0B1739] mb-4">
+        <h2 className="text-base font-semibold text-[#0B1739] dark:text-white mb-4">
           Add Room
         </h2>
         <form
@@ -166,7 +166,7 @@ export function AdminRoomsPage() {
           <div>
             <label
               htmlFor="newRoomNumber"
-              className="block text-xs font-medium text-slate-700 mb-1.5"
+              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
             >
               Room Number
             </label>
@@ -184,7 +184,7 @@ export function AdminRoomsPage() {
           <div>
             <label
               htmlFor="newMaxOccupancy"
-              className="block text-xs font-medium text-slate-700 mb-1.5"
+              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
             >
               Maximum Occupancy (1–3)
             </label>
@@ -212,7 +212,7 @@ export function AdminRoomsPage() {
       {editingRoom && (
         <Card className="border-blue-200 bg-blue-50/40 p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-[#0B1739]">
+            <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">
               Edit Room {editingRoom.roomNumber} (Current Occupancy:{" "}
               {editingRoom.currentOccupancy}/{editingRoom.maxOccupancy})
             </h2>
@@ -234,7 +234,7 @@ export function AdminRoomsPage() {
             <div>
               <label
                 htmlFor="editRoomNumber"
-                className="block text-xs font-medium text-slate-700 mb-1.5"
+                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
               >
                 Room Number
               </label>
@@ -251,7 +251,7 @@ export function AdminRoomsPage() {
             <div>
               <label
                 htmlFor="editMaxOccupancy"
-                className="block text-xs font-medium text-slate-700 mb-1.5"
+                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
               >
                 Maximum Occupancy (1–3)
               </label>
@@ -270,7 +270,7 @@ export function AdminRoomsPage() {
             <div>
               <label
                 htmlFor="editStatus"
-                className="block text-xs font-medium text-slate-700 mb-1.5"
+                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
               >
                 Status
               </label>
@@ -298,7 +298,7 @@ export function AdminRoomsPage() {
       {/* Rooms List */}
       <Card className="overflow-hidden">
         <div className="border-b border-slate-200 px-6 py-4">
-          <h2 className="text-base font-semibold text-[#0B1739]">All Rooms</h2>
+          <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">All Rooms</h2>
         </div>
 
         {isLoading ? (
@@ -320,7 +320,7 @@ export function AdminRoomsPage() {
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#0B1739]">
+                        <span className="font-semibold text-[#0B1739] dark:text-white">
                           Room {room.roomNumber}
                         </span>
                         <Badge tone={badge.tone}>{badge.label}</Badge>
@@ -358,10 +358,10 @@ export function AdminRoomsPage() {
                     const badge = STATUS_BADGE[room.status];
                     return (
                       <tr key={room.id} className="hover:bg-slate-50/70">
-                        <td className="px-6 py-4 font-semibold text-[#0B1739]">
+                        <td className="px-6 py-4 font-semibold text-[#0B1739] dark:text-white">
                           Room {room.roomNumber}
                         </td>
-                        <td className="px-6 py-4 text-slate-700">
+                        <td className="px-6 py-4 text-slate-700 dark:text-slate-300">
                           {room.currentOccupancy}/{room.maxOccupancy}
                         </td>
                         <td className="px-6 py-4">

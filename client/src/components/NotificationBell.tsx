@@ -153,7 +153,7 @@ export function NotificationBell({ role }: NotificationBellProps) {
       </button>
 
       {isOpen && (
-        <div className="fixed left-4 right-4 top-14 md:absolute md:left-0 md:right-auto md:top-auto md:mt-2 md:w-80 z-50 rounded-xl border border-slate-200 bg-white text-slate-900 shadow-xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
+        <div className="fixed left-4 right-4 top-14 md:absolute md:left-0 md:right-auto md:top-auto md:mt-2 md:w-80 z-50 rounded-xl border border-slate-200 bg-white text-slate-900 shadow-xl dark:border-slate-700/80 dark:bg-[#1B2B45] dark:text-[#E6EDF7]">
           <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-4 py-3">
             <span className="text-sm font-semibold">
               Notifications {unreadCount > 0 ? `(${unreadCount})` : ""}

@@ -34,7 +34,7 @@ export function TenantLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col md:flex-row">
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#111D32] dark:text-[#E6EDF7] flex flex-col md:flex-row">
       {/* Mobile top bar */}
       <header className="flex items-center justify-between border-b border-slate-800 bg-[#0B1739] px-4 py-3 text-white md:hidden">
         <span className="text-lg font-bold tracking-tight text-white">

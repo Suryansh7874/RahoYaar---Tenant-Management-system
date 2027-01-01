@@ -295,7 +295,7 @@ export function AdminTenantsPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0B1739] dark:text-white">
             Tenant Management
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -332,7 +332,7 @@ export function AdminTenantsPage() {
       )}
 
       {createdCredentials && (
-        <Card className="border-blue-200 bg-blue-50/70 p-4 text-sm text-[#0B1739]">
+        <Card className="border-blue-200 bg-blue-50/70 p-4 text-sm text-[#0B1739] dark:text-white">
           <p className="font-semibold">
             Temporary Credentials (share securely with tenant):
           </p>
@@ -352,7 +352,7 @@ export function AdminTenantsPage() {
       {/* Add Tenant Form */}
       {showAddForm && (
         <Card className="p-6">
-          <h2 className="text-base font-semibold text-[#0B1739] mb-4">
+          <h2 className="text-base font-semibold text-[#0B1739] dark:text-white mb-4">
             Add New Tenant
           </h2>
           <form
@@ -361,7 +361,7 @@ export function AdminTenantsPage() {
             noValidate
           >
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Full Name *
               </label>
               <Input
@@ -372,7 +372,7 @@ export function AdminTenantsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Phone *
               </label>
               <Input
@@ -383,7 +383,7 @@ export function AdminTenantsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Email (optional)
               </label>
               <Input
@@ -393,7 +393,7 @@ export function AdminTenantsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Room *
               </label>
               <Select
@@ -410,7 +410,7 @@ export function AdminTenantsPage() {
               </Select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Joining Date *
               </label>
               <Input
@@ -421,7 +421,7 @@ export function AdminTenantsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Occupancy Count (1–3)
               </label>
               <Select
@@ -434,7 +434,7 @@ export function AdminTenantsPage() {
               </Select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Monthly Rent (₹)
               </label>
               <Input
@@ -445,7 +445,7 @@ export function AdminTenantsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Security Deposit (₹, optional)
               </label>
               <Input
@@ -468,7 +468,7 @@ export function AdminTenantsPage() {
       {editingTenant && (
         <Card className="border-blue-200 bg-blue-50/40 p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-[#0B1739]">
+            <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">
               Edit Tenant: {editingTenant.name}
             </h2>
             <Button
@@ -485,7 +485,7 @@ export function AdminTenantsPage() {
             className="grid grid-cols-1 gap-4 sm:grid-cols-4 sm:items-end"
           >
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Name
               </label>
               <Input
@@ -496,7 +496,7 @@ export function AdminTenantsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Phone
               </label>
               <Input
@@ -507,7 +507,7 @@ export function AdminTenantsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Email
               </label>
               <Input
@@ -575,7 +575,7 @@ export function AdminTenantsPage() {
                   <div key={tenant.id} className="p-4 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="font-semibold text-[#0B1739]">
+                        <p className="font-semibold text-[#0B1739] dark:text-white">
                           {tenant.name}
                         </p>
                         <p className="text-xs text-slate-500">{tenant.phone}</p>
@@ -647,7 +647,7 @@ export function AdminTenantsPage() {
                     return (
                       <tr key={tenant.id} className="hover:bg-slate-50/70">
                         <td className="px-6 py-4">
-                          <p className="font-semibold text-[#0B1739]">
+                          <p className="font-semibold text-[#0B1739] dark:text-white">
                             {tenant.name}
                           </p>
                           {tenant.email && (
@@ -656,10 +656,10 @@ export function AdminTenantsPage() {
                             </p>
                           )}
                         </td>
-                        <td className="px-6 py-4 text-slate-700">
+                        <td className="px-6 py-4 text-slate-700 dark:text-slate-300">
                           {tenant.phone}
                         </td>
-                        <td className="px-6 py-4 text-slate-700">
+                        <td className="px-6 py-4 text-slate-700 dark:text-slate-300">
                           {latestTenancy
                             ? `Room ${latestTenancy.room.roomNumber}`
                             : "—"}
@@ -716,7 +716,7 @@ export function AdminTenantsPage() {
           <Card className="max-h-[90vh] w-full max-w-2xl overflow-y-auto p-6 shadow-xl space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div>
-                <h2 className="text-lg font-bold text-[#0B1739]">
+                <h2 className="text-lg font-bold text-[#0B1739] dark:text-white">
                   {selectedTenant.name}
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -736,7 +736,7 @@ export function AdminTenantsPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 text-sm">
               <div className="rounded-xl border border-slate-200 p-4 space-y-1">
-                <h3 className="font-semibold text-[#0B1739] mb-2">
+                <h3 className="font-semibold text-[#0B1739] dark:text-white mb-2">
                   Personal Information
                 </h3>
                 <p>
@@ -770,7 +770,7 @@ export function AdminTenantsPage() {
               </div>
 
               <div className="rounded-xl border border-slate-200 p-4 space-y-1">
-                <h3 className="font-semibold text-[#0B1739] mb-2">
+                <h3 className="font-semibold text-[#0B1739] dark:text-white mb-2">
                   Education &amp; Exam Prep
                 </h3>
                 <p>
@@ -807,7 +807,7 @@ export function AdminTenantsPage() {
             </div>
 
             <div className="rounded-xl border border-slate-200 p-4 text-sm space-y-1">
-              <h3 className="font-semibold text-[#0B1739] mb-2">
+              <h3 className="font-semibold text-[#0B1739] dark:text-white mb-2">
                 Parent / Guardian Details
               </h3>
               <p>
@@ -843,14 +843,14 @@ export function AdminTenantsPage() {
             </div>
 
             <div className="rounded-xl border border-slate-200 p-4 text-sm space-y-2">
-              <h3 className="font-semibold text-[#0B1739]">Tenancy History</h3>
+              <h3 className="font-semibold text-[#0B1739] dark:text-white">Tenancy History</h3>
               {selectedTenant.tenancies.map((ten) => (
                 <div
                   key={ten.id}
                   className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2"
                 >
                   <div>
-                    <p className="font-medium text-[#0B1739]">
+                    <p className="font-medium text-[#0B1739] dark:text-white">
                       Room {ten.room.roomNumber} • ₹{ten.monthlyRent}/mo
                     </p>
                     <p className="text-xs text-slate-500">
@@ -870,7 +870,7 @@ export function AdminTenantsPage() {
             </div>
 
             <div className="rounded-xl border border-slate-200 p-4 text-sm space-y-2">
-              <h3 className="font-semibold text-[#0B1739]">Documents</h3>
+              <h3 className="font-semibold text-[#0B1739] dark:text-white">Documents</h3>
               {docsLoading ? (
                 <p className="text-xs text-slate-500">Loading documents...</p>
               ) : tenantDocs.length === 0 ? (

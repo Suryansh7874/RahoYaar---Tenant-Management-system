@@ -207,7 +207,7 @@ export function AdminSettingsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1739] dark:text-white">
           Settings
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -239,13 +239,13 @@ export function AdminSettingsPage() {
       ) : (
         <>
           <Card className="p-6">
-            <h2 className="text-base font-semibold text-[#0B1739] mb-4">
+            <h2 className="text-base font-semibold text-[#0B1739] dark:text-white mb-4">
               Hostel &amp; Payment Configuration
             </h2>
             <form onSubmit={handleSaveSettings} className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Hostel / Payee Name
                   </label>
                   <Input
@@ -255,7 +255,7 @@ export function AdminSettingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Default Monthly Rent (₹)
                   </label>
                   <Input
@@ -266,7 +266,7 @@ export function AdminSettingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Contact Phone
                   </label>
                   <Input
@@ -276,7 +276,7 @@ export function AdminSettingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Contact Email
                   </label>
                   <Input
@@ -286,7 +286,7 @@ export function AdminSettingsPage() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     UPI ID
                   </label>
                   <Input
@@ -297,14 +297,14 @@ export function AdminSettingsPage() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Payment Instructions for Tenants
                   </label>
                   <textarea
                     rows={3}
                     value={paymentInstructions}
                     onChange={(e) => setPaymentInstructions(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                   />
                 </div>
               </div>

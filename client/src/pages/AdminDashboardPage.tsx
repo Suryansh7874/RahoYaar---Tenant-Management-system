@@ -110,7 +110,7 @@ export function AdminDashboardPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0B1739]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0B1739] dark:text-white">
             Admin Dashboard
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -129,25 +129,25 @@ export function AdminDashboardPage() {
           </Link>
           <Link
             to="/admin/rooms"
-            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition-colors"
           >
             Rooms
           </Link>
           <Link
             to="/admin/payments"
-            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
           >
             Payments
           </Link>
           <Link
             to="/admin/community"
-            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
           >
             Community
           </Link>
           <Link
             to="/admin/help"
-            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition-colors"
           >
             Help Centre
           </Link>
@@ -193,7 +193,7 @@ export function AdminDashboardPage() {
                     {card.icon}
                   </span>
                 </div>
-                <p className="mt-3 text-3xl font-bold text-[#0B1739]">
+                <p className="mt-3 text-3xl font-bold text-[#0B1739] dark:text-white">
                   {card.value}
                 </p>
               </Card>
@@ -202,7 +202,7 @@ export function AdminDashboardPage() {
 
           {stats.pendingPaymentRequests > 0 && (
             <Card className="border-blue-200 bg-blue-50/50 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm font-medium text-[#0B1739]">
+              <p className="text-sm font-medium text-[#0B1739] dark:text-white">
                 You have{" "}
                 <span className="font-bold text-blue-700">
                   {stats.pendingPaymentRequests}
@@ -380,7 +380,7 @@ export function AdminDashboardPage() {
       {!isLoading && !error && (
         <Card className="overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-            <h2 className="text-base font-semibold text-[#0B1739]">
+            <h2 className="text-base font-semibold text-[#0B1739] dark:text-white">
               Room Occupancy Overview
             </h2>
             <Link
@@ -414,7 +414,7 @@ export function AdminDashboardPage() {
                     className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-[#0B1739]">
+                      <span className="font-bold text-[#0B1739] dark:text-white">
                         Room {room.roomNumber}
                       </span>
                       <Badge tone={badge.tone}>{badge.label}</Badge>
@@ -422,7 +422,7 @@ export function AdminDashboardPage() {
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between text-xs text-slate-600">
                         <span>Occupancy</span>
-                        <span className="font-semibold text-[#0B1739]">
+                        <span className="font-semibold text-[#0B1739] dark:text-white">
                           {room.currentOccupancy}/{room.maxOccupancy}
                         </span>
                       </div>
