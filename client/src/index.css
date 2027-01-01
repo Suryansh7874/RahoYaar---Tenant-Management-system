@@ -54,27 +54,24 @@
 
 @keyframes snowfall {
   0% {
-    transform: translate3d(0, -10vh, 0);
-    opacity: 0;
-  }
-  10% {
+    transform: translate3d(0, 0, 0);
     opacity: var(--flake-opacity, 0.7);
   }
   50% {
-    transform: translate3d(var(--flake-drift, 18px), 50vh, 0);
+    transform: translate3d(var(--flake-drift, 18px), 52vh, 0);
   }
-  90% {
+  92% {
     opacity: var(--flake-opacity, 0.7);
   }
   100% {
-    transform: translate3d(calc(var(--flake-drift, 18px) * -0.6), 108vh, 0);
+    transform: translate3d(calc(var(--flake-drift, 18px) * -0.6), 105vh, 0);
     opacity: 0;
   }
 }
 
 .snowflake {
   position: absolute;
-  top: -6vh;
+  top: -15px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.85);
   box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
@@ -90,7 +87,8 @@
   .animate-gradient-shift {
     animation: none;
   }
-  .snowflake {
+  .snowflake,
+  .snowbank {
     display: none;
   }
   .reveal-section {

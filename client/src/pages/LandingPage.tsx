@@ -75,6 +75,14 @@ export function LandingPage() {
   >(HOSTEL_LIVING_RULES);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [snowDepth, setSnowDepth] = useState(15);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSnowDepth((prev) => (prev >= 120 ? 120 : prev + 2));
+    }, 1500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const availReveal = useScrollReveal();
   const infoReveal = useScrollReveal();
@@ -114,7 +122,7 @@ export function LandingPage() {
   ).length;
 
   return (
-    <div className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 overflow-x-hidden">
+    <div className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-gradient-to-b dark:from-[#08122E] dark:via-[#0D1B3E] dark:to-[#071026] dark:text-[#E6EDF7] overflow-x-hidden">
       {/* Snowfall Overlay (Landing Page Only) */}
       <div
         aria-hidden="true"
@@ -137,6 +145,37 @@ export function LandingPage() {
             }
           />
         ))}
+      </div>
+      {/* Accumulating Snowbank (Landing Page Only, resets on refresh/remount) */}
+      <div
+        aria-hidden="true"
+        className="snowbank pointer-events-none fixed inset-x-0 bottom-0 z-10 overflow-hidden transition-[height] duration-1000 ease-out"
+        style={{ height: `${snowDepth}px` }}
+      >
+        <svg
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          className="h-full w-full drop-shadow-[0_-4px_12px_rgba(186,230,253,0.45)]"
+        >
+          <defs>
+            <linearGradient id="snowBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#e0f2fe" stopOpacity="0.72" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.92" />
+            </linearGradient>
+            <linearGradient id="snowFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#f0f9ff" stopOpacity="0.98" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#snowBack)"
+            d="M0,58 C160,24 310,74 470,44 C640,14 780,68 950,38 C1120,10 1280,62 1440,34 L1440,120 L0,120 Z"
+          />
+          <path
+            fill="url(#snowFront)"
+            d="M0,74 C120,48 260,88 410,64 C560,40 700,82 860,56 C1020,30 1180,78 1330,52 C1385,42 1415,54 1440,48 L1440,120 L0,120 Z"
+          />
+        </svg>
       </div>
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#08122E]/90 backdrop-blur-md">
@@ -170,7 +209,7 @@ export function LandingPage() {
             <ThemeToggle />
             <Link
               to="/login"
-              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
+              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-500/25 transition-all duration-200"
             >
               Login
             </Link>
@@ -189,22 +228,33 @@ export function LandingPage() {
             aria-hidden="true"
             className="pointer-events-none absolute bottom-8 right-1/4 h-72 w-72 rounded-full bg-sky-400/25 blur-3xl animate-float-medium"
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-indigo-400/20 blur-3xl animate-float-slow"
+          />
 
-          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12">
+          <div className="relative z-20 mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               <span className="inline-flex items-center rounded-full border border-blue-400/30 bg-blue-500/15 px-3.5 py-1 text-xs font-semibold tracking-wide text-blue-200">
                 Aliganj, Lucknow • Student &amp; Professional Hostel
               </span>
               <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-tight">
-                Comfortable Living,{" "}
+                More Than a Room,{" "}
                 <span className="bg-gradient-to-r from-blue-400 to-sky-300 bg-clip-text text-transparent">
-                  Simplified.
+                  A Place to Belong.
                 </span>
               </h1>
-              <p className="mx-auto max-w-xl text-sm leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
-                Well-maintained rooms, transparent monthly billing, and a
-                peaceful community built for students and working professionals.
+              <p className="mx-auto max-w-xl text-base font-medium leading-relaxed text-slate-200 sm:text-xl lg:mx-0">
+                Ghar se door, par apno ke beech.
               </p>
+              <div className="mx-auto max-w-xl space-y-0.5 lg:mx-0">
+                <p className="font-serif text-lg font-semibold tracking-wide text-amber-200/95 sm:text-xl">
+                  वसुधैव कुटुम्बकम्
+                </p>
+                <p className="text-xs italic tracking-wide text-amber-100/75 sm:text-sm">
+                  The world is one family.
+                </p>
+              </div>
               <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
                 <Link
                   to="/login"
@@ -290,7 +340,7 @@ export function LandingPage() {
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="h-36 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 p-6"
+                  className="h-36 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-indigo-400/20 dark:bg-[#132247]/75 p-6"
                 />
               ))}
             </div>
@@ -422,7 +472,7 @@ export function LandingPage() {
         <section
           id="location"
           ref={infoReveal.ref}
-          className={`border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60 py-16 sm:py-20 reveal-section ${
+          className={`border-t border-slate-200 bg-white dark:border-indigo-400/15 dark:bg-[#0F1E42]/60 dark:backdrop-blur-md py-16 sm:py-20 reveal-section ${
             infoReveal.visible ? "is-visible" : ""
           }`}
         >
@@ -532,11 +582,11 @@ export function LandingPage() {
               {rules.map((rule, idx) => (
                 <article
                   key={rule.id}
-                  className="flex items-start gap-4 rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                  className="flex items-start gap-4 rounded-xl border border-slate-200 bg-white dark:border-indigo-400/20 dark:bg-[#132247]/75 dark:backdrop-blur-md dark:hover:border-cyan-400/35 p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <span
                     aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 text-lg font-bold text-[#0B1739] dark:text-white"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 dark:border-indigo-400/25 dark:bg-[#1B2F5E]/80 text-lg font-bold text-[#0B1739] dark:text-cyan-200"
                   >
                     {rule.icon || idx + 1}
                   </span>

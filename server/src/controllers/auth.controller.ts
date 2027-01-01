@@ -95,8 +95,13 @@ export const forgotPassword = async (req: Request, res: Response) => {
     }
 
     const normalizedEmail = email.trim();
-    const user = await prisma.user.findUnique({
-      where: { email: normalizedEmail },
+    const user = await prisma.user.findFirst({
+      where: {
+        email: {
+          equals: normalizedEmail,
+          mode: "insensitive",
+        },
+      },
       select: { id: true, email: true, status: true },
     });
 
@@ -116,7 +121,9 @@ export const forgotPassword = async (req: Request, res: Response) => {
         },
       });
 
-      const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+      const frontendUrl = (
+        process.env.FRONTEND_URL || "http://localhost:5173"
+      ).replace(/\/+$/, "");
       const resetUrl = `${frontendUrl}/reset-password?token=${rawToken}`;
 
       try {
