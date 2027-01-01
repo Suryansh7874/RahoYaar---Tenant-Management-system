@@ -237,6 +237,36 @@ export function AdminTenantsPage() {
     }
   };
 
+  const handleReviewDocument = async (
+    tenantUserId: string,
+    docId: string,
+    status: "APPROVED" | "REJECTED"
+  ) => {
+    if (!token) return;
+    let rejectionReason: string | undefined;
+    if (status === "REJECTED") {
+      const reason = window.prompt("Enter rejection reason:");
+      if (!reason || !reason.trim()) return;
+      rejectionReason = reason.trim();
+    }
+    try {
+      const res = await adminApi.reviewTenantDocument(
+        token,
+        tenantUserId,
+        docId,
+        { status, rejectionReason }
+      );
+      setTenantDocs((prev) =>
+        prev.map((d) => (d.id === docId ? res.data : d))
+      );
+      setSuccessMessage(res.message);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to review document."
+      );
+    }
+  };
+
   const handleEndTenancy = async (tenancyId: string) => {
     if (!token) return;
     const confirmed = window.confirm(
@@ -852,24 +882,75 @@ export function AdminTenantsPage() {
                   {tenantDocs.map((doc) => (
                     <div
                       key={doc.id}
-                      className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 dark:bg-slate-800/40 px-3 py-2"
                     >
                       <div>
-                        <p className="font-medium text-[#0B1739]">
-                          {doc.documentType}
-                        </p>
+                        <div className="flex items-center gap-2">
+                          <p className="font-medium text-[#0B1739] dark:text-white">
+                            {doc.documentType}
+                          </p>
+                          <Badge
+                            tone={
+                              doc.status === "APPROVED"
+                                ? "success"
+                                : doc.status === "REJECTED"
+                                ? "danger"
+                                : "warning"
+                            }
+                          >
+                            {doc.status}
+                          </Badge>
+                        </div>
                         <p className="text-xs text-slate-500">{doc.fileName}</p>
+                        {doc.rejectionReason && (
+                          <p className="text-xs text-rose-700 dark:text-rose-400">
+                            Reason: {doc.rejectionReason}
+                          </p>
+                        )}
                       </div>
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        onClick={() =>
-                          handleViewDocument(selectedTenant.id, doc.id)
-                        }
-                      >
-                        View
-                      </Button>
+                      <div className="flex flex-wrap gap-1.5">
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          size="sm"
+                          onClick={() =>
+                            handleViewDocument(selectedTenant.id, doc.id)
+                          }
+                        >
+                          View
+                        </Button>
+                        {doc.status !== "APPROVED" && (
+                          <Button
+                            type="button"
+                            size="sm"
+                            onClick={() =>
+                              handleReviewDocument(
+                                selectedTenant.id,
+                                doc.id,
+                                "APPROVED"
+                              )
+                            }
+                          >
+                            Approve
+                          </Button>
+                        )}
+                        {doc.status !== "REJECTED" && (
+                          <Button
+                            type="button"
+                            variant="danger"
+                            size="sm"
+                            onClick={() =>
+                              handleReviewDocument(
+                                selectedTenant.id,
+                                doc.id,
+                                "REJECTED"
+                              )
+                            }
+                          >
+                            Reject
+                          </Button>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>

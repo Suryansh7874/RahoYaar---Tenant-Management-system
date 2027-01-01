@@ -146,6 +146,8 @@ export const TenantDocumentScalarFieldEnum = {
   fileName: 'fileName',
   mimeType: 'mimeType',
   fileSize: 'fileSize',
+  status: 'status',
+  rejectionReason: 'rejectionReason',
   createdAt: 'createdAt'
 } as const
 

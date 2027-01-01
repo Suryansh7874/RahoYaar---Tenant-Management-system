@@ -13,6 +13,7 @@ import {
 } from "../lib/api";
 import { Badge, Button, Card, Table } from "../components/ui";
 import { downloadPaymentReceiptPdf } from "../lib/receiptPdf";
+import { playFeedbackSound } from "../lib/sound";
 
 type PaymentFilter = "ALL" | PaymentRequestStatus;
 
@@ -78,6 +79,7 @@ export function AdminPaymentsPage() {
     try {
       const res = await adminApi.approvePayment(token, reqItem.id);
       setSuccessMessage(res.message);
+      playFeedbackSound("success");
       setSelectedRequest(null);
       await fetchPayments();
     } catch (err) {
@@ -108,6 +110,7 @@ export function AdminPaymentsPage() {
         rejectionReason.trim()
       );
       setSuccessMessage(res.message);
+      playFeedbackSound("warning");
       setRejectingRequest(null);
       setRejectionReason("");
       setSelectedRequest(null);

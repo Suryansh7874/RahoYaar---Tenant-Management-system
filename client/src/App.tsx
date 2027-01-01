@@ -20,6 +20,7 @@ import { TenantDocumentsPage } from "./pages/TenantDocumentsPage";
 import { TenantLedgerPage } from "./pages/TenantLedgerPage";
 import { TenantPaymentsPage } from "./pages/TenantPaymentsPage";
 import { TenantNotificationsPage } from "./pages/TenantNotificationsPage";
+import { HelpCentrePage } from "./pages/HelpCentrePage";
 
 export function App() {
   return (
@@ -43,6 +44,7 @@ export function App() {
                 element={<AdminNotificationsPage />}
               />
               <Route path="settings" element={<AdminSettingsPage />} />
+              <Route path="help" element={<HelpCentrePage role="ADMIN" />} />
             </Route>
           </Route>
 
@@ -57,6 +59,7 @@ export function App() {
                 path="notifications"
                 element={<TenantNotificationsPage />}
               />
+              <Route path="help" element={<HelpCentrePage role="TENANT" />} />
             </Route>
           </Route>
 

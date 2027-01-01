@@ -69,6 +69,12 @@ enum DocumentType {
   AADHAAR
 }
 
+enum DocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 model User {
   id           String     @id @default(uuid())
   name         String
@@ -139,6 +145,8 @@ model TenantDocument {
   fileName        String
   mimeType        String
   fileSize        Int
+  status          DocumentStatus @default(PENDING)
+  rejectionReason String?
 
   tenantProfile TenantProfile @relation(fields: [tenantProfileId], references: [id], onDelete: Cascade)
 

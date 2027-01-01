@@ -136,6 +136,8 @@ export const uploadTenantDocument = async (req: Request, res: Response) => {
           fileName: true,
           mimeType: true,
           fileSize: true,
+          status: true,
+          rejectionReason: true,
           createdAt: true,
         },
       });
@@ -180,6 +182,8 @@ export const listOwnDocuments = async (req: Request, res: Response) => {
         fileName: true,
         mimeType: true,
         fileSize: true,
+        status: true,
+        rejectionReason: true,
         createdAt: true,
       },
     });
@@ -261,6 +265,125 @@ export const getOwnDocumentUrl = async (req: Request, res: Response) => {
   }
 };
 
+export const deleteOwnDocument = async (req: Request, res: Response) => {
+  try {
+    if (req.user?.role !== "TENANT") {
+      return res.status(403).json({
+        success: false,
+        message: "Tenant access required",
+      });
+    }
+
+    const id = req.params.id as string;
+    const document = await prisma.tenantDocument.findFirst({
+      where: {
+        id,
+        tenantProfile: { userId: req.user.userId },
+      },
+      select: { id: true, fileKey: true },
+    });
+
+    if (!document) {
+      return res.status(404).json({
+        success: false,
+        message: "Document not found",
+      });
+    }
+
+    const supabase = getSupabaseAdmin();
+    await supabase.storage
+      .from(TENANT_DOCUMENTS_BUCKET)
+      .remove([document.fileKey]);
+
+    await prisma.tenantDocument.delete({ where: { id: document.id } });
+
+    return res.status(200).json({
+      success: true,
+      message: "Document deleted successfully",
+    });
+  } catch (error) {
+    console.error("Delete own document error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to delete document",
+    });
+  }
+};
+
+export const adminReviewDocument = async (req: Request, res: Response) => {
+  try {
+    const tenantUserId = req.params.tenantUserId as string;
+    const id = req.params.id as string;
+    const { status, rejectionReason } = req.body;
+
+    if (status !== "APPROVED" && status !== "REJECTED") {
+      return res.status(400).json({
+        success: false,
+        message: "status must be APPROVED or REJECTED",
+      });
+    }
+
+    if (
+      status === "REJECTED" &&
+      (typeof rejectionReason !== "string" || !rejectionReason.trim())
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "rejectionReason is required when rejecting a document",
+      });
+    }
+
+    const existing = await prisma.tenantDocument.findFirst({
+      where: {
+        id,
+        tenantProfile: {
+          userId: tenantUserId,
+          user: { role: "TENANT" },
+        },
+      },
+      select: { id: true },
+    });
+
+    if (!existing) {
+      return res.status(404).json({
+        success: false,
+        message: "Document not found",
+      });
+    }
+
+    const updated = await prisma.tenantDocument.update({
+      where: { id: existing.id },
+      data: {
+        status,
+        rejectionReason:
+          status === "REJECTED" ? rejectionReason.trim() : null,
+      },
+      select: {
+        id: true,
+        documentType: true,
+        fileName: true,
+        mimeType: true,
+        fileSize: true,
+        status: true,
+        rejectionReason: true,
+        createdAt: true,
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: `Document ${status.toLowerCase()} successfully`,
+      data: updated,
+    });
+  } catch (error) {
+    console.error("Admin review document error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to review document",
+    });
+  }
+};
+
 export const adminListTenantDocuments = async (req: Request, res: Response) => {
   try {
     const tenantUserId = req.params.tenantUserId as string;
@@ -290,6 +413,8 @@ export const adminListTenantDocuments = async (req: Request, res: Response) => {
         fileName: true,
         mimeType: true,
         fileSize: true,
+        status: true,
+        rejectionReason: true,
         createdAt: true,
       },
     });

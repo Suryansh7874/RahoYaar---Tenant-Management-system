@@ -42,6 +42,8 @@ export type TenantDocumentMinAggregateOutputType = {
   fileName: string | null
   mimeType: string | null
   fileSize: number | null
+  status: $Enums.DocumentStatus | null
+  rejectionReason: string | null
   createdAt: Date | null
 }
 
@@ -53,6 +55,8 @@ export type TenantDocumentMaxAggregateOutputType = {
   fileName: string | null
   mimeType: string | null
   fileSize: number | null
+  status: $Enums.DocumentStatus | null
+  rejectionReason: string | null
   createdAt: Date | null
 }
 
@@ -64,6 +68,8 @@ export type TenantDocumentCountAggregateOutputType = {
   fileName: number
   mimeType: number
   fileSize: number
+  status: number
+  rejectionReason: number
   createdAt: number
   _all: number
 }
@@ -85,6 +91,8 @@ export type TenantDocumentMinAggregateInputType = {
   fileName?: true
   mimeType?: true
   fileSize?: true
+  status?: true
+  rejectionReason?: true
   createdAt?: true
 }
 
@@ -96,6 +104,8 @@ export type TenantDocumentMaxAggregateInputType = {
   fileName?: true
   mimeType?: true
   fileSize?: true
+  status?: true
+  rejectionReason?: true
   createdAt?: true
 }
 
@@ -107,6 +117,8 @@ export type TenantDocumentCountAggregateInputType = {
   fileName?: true
   mimeType?: true
   fileSize?: true
+  status?: true
+  rejectionReason?: true
   createdAt?: true
   _all?: true
 }
@@ -205,6 +217,8 @@ export type TenantDocumentGroupByOutputType = {
   fileName: string
   mimeType: string
   fileSize: number
+  status: $Enums.DocumentStatus
+  rejectionReason: string | null
   createdAt: Date
   _count: TenantDocumentCountAggregateOutputType | null
   _avg: TenantDocumentAvgAggregateOutputType | null
@@ -239,6 +253,8 @@ export type TenantDocumentWhereInput = {
   fileName?: Prisma.StringFilter<"TenantDocument"> | string
   mimeType?: Prisma.StringFilter<"TenantDocument"> | string
   fileSize?: Prisma.IntFilter<"TenantDocument"> | number
+  status?: Prisma.EnumDocumentStatusFilter<"TenantDocument"> | $Enums.DocumentStatus
+  rejectionReason?: Prisma.StringNullableFilter<"TenantDocument"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TenantDocument"> | Date | string
   tenantProfile?: Prisma.XOR<Prisma.TenantProfileScalarRelationFilter, Prisma.TenantProfileWhereInput>
 }
@@ -251,6 +267,8 @@ export type TenantDocumentOrderByWithRelationInput = {
   fileName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   tenantProfile?: Prisma.TenantProfileOrderByWithRelationInput
 }
@@ -266,6 +284,8 @@ export type TenantDocumentWhereUniqueInput = Prisma.AtLeast<{
   fileName?: Prisma.StringFilter<"TenantDocument"> | string
   mimeType?: Prisma.StringFilter<"TenantDocument"> | string
   fileSize?: Prisma.IntFilter<"TenantDocument"> | number
+  status?: Prisma.EnumDocumentStatusFilter<"TenantDocument"> | $Enums.DocumentStatus
+  rejectionReason?: Prisma.StringNullableFilter<"TenantDocument"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TenantDocument"> | Date | string
   tenantProfile?: Prisma.XOR<Prisma.TenantProfileScalarRelationFilter, Prisma.TenantProfileWhereInput>
 }, "id">
@@ -278,6 +298,8 @@ export type TenantDocumentOrderByWithAggregationInput = {
   fileName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.TenantDocumentCountOrderByAggregateInput
   _avg?: Prisma.TenantDocumentAvgOrderByAggregateInput
@@ -297,6 +319,8 @@ export type TenantDocumentScalarWhereWithAggregatesInput = {
   fileName?: Prisma.StringWithAggregatesFilter<"TenantDocument"> | string
   mimeType?: Prisma.StringWithAggregatesFilter<"TenantDocument"> | string
   fileSize?: Prisma.IntWithAggregatesFilter<"TenantDocument"> | number
+  status?: Prisma.EnumDocumentStatusWithAggregatesFilter<"TenantDocument"> | $Enums.DocumentStatus
+  rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"TenantDocument"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TenantDocument"> | Date | string
 }
 
@@ -307,6 +331,8 @@ export type TenantDocumentCreateInput = {
   fileName: string
   mimeType: string
   fileSize: number
+  status?: $Enums.DocumentStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   tenantProfile: Prisma.TenantProfileCreateNestedOneWithoutDocumentsInput
 }
@@ -319,6 +345,8 @@ export type TenantDocumentUncheckedCreateInput = {
   fileName: string
   mimeType: string
   fileSize: number
+  status?: $Enums.DocumentStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
 }
 
@@ -329,6 +357,8 @@ export type TenantDocumentUpdateInput = {
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenantProfile?: Prisma.TenantProfileUpdateOneRequiredWithoutDocumentsNestedInput
 }
@@ -341,6 +371,8 @@ export type TenantDocumentUncheckedUpdateInput = {
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -352,6 +384,8 @@ export type TenantDocumentCreateManyInput = {
   fileName: string
   mimeType: string
   fileSize: number
+  status?: $Enums.DocumentStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
 }
 
@@ -362,6 +396,8 @@ export type TenantDocumentUpdateManyMutationInput = {
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -373,6 +409,8 @@ export type TenantDocumentUncheckedUpdateManyInput = {
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -394,6 +432,8 @@ export type TenantDocumentCountOrderByAggregateInput = {
   fileName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -409,6 +449,8 @@ export type TenantDocumentMaxOrderByAggregateInput = {
   fileName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -420,6 +462,8 @@ export type TenantDocumentMinOrderByAggregateInput = {
   fileName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -481,6 +525,10 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type EnumDocumentStatusFieldUpdateOperationsInput = {
+  set?: $Enums.DocumentStatus
+}
+
 export type TenantDocumentCreateWithoutTenantProfileInput = {
   id?: string
   documentType: $Enums.DocumentType
@@ -488,6 +536,8 @@ export type TenantDocumentCreateWithoutTenantProfileInput = {
   fileName: string
   mimeType: string
   fileSize: number
+  status?: $Enums.DocumentStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
 }
 
@@ -498,6 +548,8 @@ export type TenantDocumentUncheckedCreateWithoutTenantProfileInput = {
   fileName: string
   mimeType: string
   fileSize: number
+  status?: $Enums.DocumentStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
 }
 
@@ -538,6 +590,8 @@ export type TenantDocumentScalarWhereInput = {
   fileName?: Prisma.StringFilter<"TenantDocument"> | string
   mimeType?: Prisma.StringFilter<"TenantDocument"> | string
   fileSize?: Prisma.IntFilter<"TenantDocument"> | number
+  status?: Prisma.EnumDocumentStatusFilter<"TenantDocument"> | $Enums.DocumentStatus
+  rejectionReason?: Prisma.StringNullableFilter<"TenantDocument"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TenantDocument"> | Date | string
 }
 
@@ -548,6 +602,8 @@ export type TenantDocumentCreateManyTenantProfileInput = {
   fileName: string
   mimeType: string
   fileSize: number
+  status?: $Enums.DocumentStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
 }
 
@@ -558,6 +614,8 @@ export type TenantDocumentUpdateWithoutTenantProfileInput = {
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -568,6 +626,8 @@ export type TenantDocumentUncheckedUpdateWithoutTenantProfileInput = {
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -578,6 +638,8 @@ export type TenantDocumentUncheckedUpdateManyWithoutTenantProfileInput = {
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -591,6 +653,8 @@ export type TenantDocumentSelect<ExtArgs extends runtime.Types.Extensions.Intern
   fileName?: boolean
   mimeType?: boolean
   fileSize?: boolean
+  status?: boolean
+  rejectionReason?: boolean
   createdAt?: boolean
   tenantProfile?: boolean | Prisma.TenantProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenantDocument"]>
@@ -603,6 +667,8 @@ export type TenantDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   fileName?: boolean
   mimeType?: boolean
   fileSize?: boolean
+  status?: boolean
+  rejectionReason?: boolean
   createdAt?: boolean
   tenantProfile?: boolean | Prisma.TenantProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenantDocument"]>
@@ -615,6 +681,8 @@ export type TenantDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   fileName?: boolean
   mimeType?: boolean
   fileSize?: boolean
+  status?: boolean
+  rejectionReason?: boolean
   createdAt?: boolean
   tenantProfile?: boolean | Prisma.TenantProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenantDocument"]>
@@ -627,10 +695,12 @@ export type TenantDocumentSelectScalar = {
   fileName?: boolean
   mimeType?: boolean
   fileSize?: boolean
+  status?: boolean
+  rejectionReason?: boolean
   createdAt?: boolean
 }
 
-export type TenantDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantProfileId" | "documentType" | "fileKey" | "fileName" | "mimeType" | "fileSize" | "createdAt", ExtArgs["result"]["tenantDocument"]>
+export type TenantDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantProfileId" | "documentType" | "fileKey" | "fileName" | "mimeType" | "fileSize" | "status" | "rejectionReason" | "createdAt", ExtArgs["result"]["tenantDocument"]>
 export type TenantDocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenantProfile?: boolean | Prisma.TenantProfileDefaultArgs<ExtArgs>
 }
@@ -654,6 +724,8 @@ export type $TenantDocumentPayload<ExtArgs extends runtime.Types.Extensions.Inte
     fileName: string
     mimeType: string
     fileSize: number
+    status: $Enums.DocumentStatus
+    rejectionReason: string | null
     createdAt: Date
   }, ExtArgs["result"]["tenantDocument"]>
   composites: {}
@@ -1086,6 +1158,8 @@ export interface TenantDocumentFieldRefs {
   readonly fileName: Prisma.FieldRef<"TenantDocument", 'String'>
   readonly mimeType: Prisma.FieldRef<"TenantDocument", 'String'>
   readonly fileSize: Prisma.FieldRef<"TenantDocument", 'Int'>
+  readonly status: Prisma.FieldRef<"TenantDocument", 'DocumentStatus'>
+  readonly rejectionReason: Prisma.FieldRef<"TenantDocument", 'String'>
   readonly createdAt: Prisma.FieldRef<"TenantDocument", 'DateTime'>
 }
     

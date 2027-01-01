@@ -8,6 +8,7 @@ import {
 import {
   adminListTenantDocuments,
   adminGetTenantDocumentUrl,
+  adminReviewDocument,
 } from "../controllers/document.controller";
 import { authenticate, requireAdmin } from "../middleware/auth.middleware";
 
@@ -22,5 +23,6 @@ router.patch("/tenancies/:tenancyId/end", endTenancy);
 
 router.get("/:tenantUserId/documents", adminListTenantDocuments);
 router.get("/:tenantUserId/documents/:id/url", adminGetTenantDocumentUrl);
+router.patch("/:tenantUserId/documents/:id/review", adminReviewDocument);
 
 export default router;

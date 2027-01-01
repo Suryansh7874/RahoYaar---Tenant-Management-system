@@ -8,6 +8,7 @@ import {
 } from "../lib/api";
 import { Badge, Button, Card, Input, Select, Table } from "../components/ui";
 import { downloadPaymentReceiptPdf } from "../lib/receiptPdf";
+import { playFeedbackSound } from "../lib/sound";
 
 const STATUS_BADGE: Record<
   PaymentRequestStatus,
@@ -161,6 +162,7 @@ export function TenantPaymentsPage() {
             }),
       });
       setSuccessMessage(res.message);
+      playFeedbackSound("success");
       setAmount("");
       setUtrNumber("");
       setRemarks("");

@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ThemeToggle } from "../context/ThemeContext";
 import { NotificationBell } from "./NotificationBell";
+import { isSoundMuted, setSoundMuted } from "../lib/sound";
 
 const NAV_ITEMS = [
   { label: "Dashboard", to: "/admin", end: true },
@@ -11,12 +12,20 @@ const NAV_ITEMS = [
   { label: "Payments", to: "/admin/payments", end: false },
   { label: "Notifications", to: "/admin/notifications", end: false },
   { label: "Settings", to: "/admin/settings", end: false },
+  { label: "Help Centre", to: "/admin/help", end: false },
 ];
 
 export function AdminLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [muted, setMuted] = useState(() => isSoundMuted());
+
+  const handleToggleMute = () => {
+    const next = !muted;
+    setMuted(next);
+    setSoundMuted(next);
+  };
 
   const handleLogout = () => {
     logout();
@@ -31,6 +40,15 @@ export function AdminLayout() {
           Raho<span className="text-blue-400">Yaar</span>
         </span>
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggleMute}
+            aria-label={muted ? "Unmute sound feedback" : "Mute sound feedback"}
+            title={muted ? "Unmute sound" : "Mute sound"}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/60 text-xs text-slate-200 hover:bg-slate-800"
+          >
+            {muted ? "🔇" : "🔊"}
+          </button>
           <NotificationBell role="ADMIN" />
           <ThemeToggle />
           <button
@@ -60,6 +78,15 @@ export function AdminLayout() {
               </p>
             </div>
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleToggleMute}
+                aria-label={muted ? "Unmute sound feedback" : "Mute sound feedback"}
+                title={muted ? "Unmute sound" : "Mute sound"}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/60 text-xs text-slate-200 hover:bg-slate-800"
+              >
+                {muted ? "🔇" : "🔊"}
+              </button>
               <NotificationBell role="ADMIN" />
               <ThemeToggle />
             </div>

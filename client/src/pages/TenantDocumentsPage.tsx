@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from "react";
 import { useAuth } from "../context/AuthContext";
 import { tenantApi, type TenantDocumentItem } from "../lib/api";
-import { Button, Card } from "../components/ui";
+import { Badge, Button, Card } from "../components/ui";
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
@@ -65,6 +65,16 @@ export function TenantDocumentsPage() {
       return;
     }
 
+    if (
+      !window.confirm(
+        `Upload "${file.name}" as your ${
+          type === "PROFILE_PHOTO" ? "Profile Photo" : "Aadhaar Document"
+        }?`
+      )
+    ) {
+      return;
+    }
+
     setUploadingType(type);
     try {
       const res = await tenantApi.uploadDocument(token, type, file);
@@ -88,6 +98,24 @@ export function TenantDocumentsPage() {
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to open document."
+      );
+    }
+  };
+
+  const handleDeleteDocument = async (doc: TenantDocumentItem) => {
+    if (!token) return;
+    if (!window.confirm(`Delete "${doc.fileName}"? This cannot be undone.`)) {
+      return;
+    }
+    setError(null);
+    setSuccessMessage(null);
+    try {
+      const res = await tenantApi.deleteDocument(token, doc.id);
+      setSuccessMessage(res.message);
+      await fetchDocuments();
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to delete document."
       );
     }
   };
@@ -181,26 +209,53 @@ export function TenantDocumentsPage() {
                 key={doc.id}
                 className="flex items-center justify-between gap-4 px-6 py-4"
               >
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#0B1739]">
-                    {doc.documentType === "PROFILE_PHOTO"
-                      ? "Profile Photo"
-                      : "Aadhaar"}
-                  </p>
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-semibold text-[#0B1739] dark:text-white">
+                      {doc.documentType === "PROFILE_PHOTO"
+                        ? "Profile Photo"
+                        : "Aadhaar"}
+                    </p>
+                    <Badge
+                      tone={
+                        doc.status === "APPROVED"
+                          ? "success"
+                          : doc.status === "REJECTED"
+                          ? "danger"
+                          : "warning"
+                      }
+                    >
+                      {doc.status}
+                    </Badge>
+                  </div>
                   <p className="truncate text-xs text-slate-500">
                     {doc.fileName} • {(doc.fileSize / 1024).toFixed(1)} KB •{" "}
                     {new Date(doc.createdAt).toLocaleDateString()}
                   </p>
+                  {doc.rejectionReason && (
+                    <p className="text-xs text-rose-700 dark:text-rose-400">
+                      Rejection reason: {doc.rejectionReason}
+                    </p>
+                  )}
                 </div>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => handleViewDocument(doc.id)}
-                  className="shrink-0"
-                >
-                  View
-                </Button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => handleViewDocument(doc.id)}
+                  >
+                    View
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="danger"
+                    size="sm"
+                    onClick={() => handleDeleteDocument(doc)}
+                  >
+                    Delete
+                  </Button>
+                </div>
               </div>
             ))}
           </div>

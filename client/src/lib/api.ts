@@ -298,6 +298,24 @@ export const adminApi = {
       },
     }),
 
+  reviewTenantDocument: (
+    token: string,
+    tenantUserId: string,
+    docId: string,
+    payload: { status: "APPROVED" | "REJECTED"; rejectionReason?: string }
+  ) =>
+    request<{
+      success: boolean;
+      message: string;
+      data: TenantDocumentItem;
+    }>(`/api/admin/tenants/${tenantUserId}/documents/${docId}/review`, {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    }),
+
   getInvoices: (token: string) =>
     request<{
       success: boolean;
@@ -683,6 +701,15 @@ export const tenantApi = {
       headers: { Authorization: `Bearer ${token}` },
     }),
 
+  deleteDocument: (token: string, docId: string) =>
+    request<{
+      success: boolean;
+      message: string;
+    }>(`/api/tenant/documents/${docId}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
   getLedger: (token: string) =>
     request<{
       success: boolean;
@@ -877,12 +904,16 @@ export interface AdminInvoice {
   }>;
 }
 
+export type DocumentStatus = "PENDING" | "APPROVED" | "REJECTED";
+
 export interface TenantDocumentItem {
   id: string;
   documentType: "PROFILE_PHOTO" | "AADHAAR";
   fileName: string;
   mimeType: string;
   fileSize: number;
+  status: DocumentStatus;
+  rejectionReason: string | null;
   createdAt: string;
 }
 

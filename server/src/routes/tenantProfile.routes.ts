@@ -7,6 +7,7 @@ import {
   uploadTenantDocument,
   listOwnDocuments,
   getOwnDocumentUrl,
+  deleteOwnDocument,
 } from "../controllers/document.controller";
 import { getTenantLedger } from "../controllers/invoice.controller";
 import {
@@ -37,6 +38,7 @@ router.post(
 );
 router.get("/documents", listOwnDocuments);
 router.get("/documents/:id/url", getOwnDocumentUrl);
+router.delete("/documents/:id", deleteOwnDocument);
 
 router.get("/ledger", getTenantLedger);
 
