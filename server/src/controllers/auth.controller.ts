@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import prisma from "../config/prisma";
 import { sendPasswordResetEmail } from "../config/mailer";
+import { OAuth2Client } from "google-auth-library";
 
 export const login = async (req: Request, res: Response) => {
   try {
@@ -77,6 +78,93 @@ export const login = async (req: Request, res: Response) => {
     return res.status(500).json({
       success: false,
       message: "Internal server error",
+    });
+  }
+};
+
+const googleClient = new OAuth2Client();
+
+export const googleLogin = async (req: Request, res: Response) => {
+  try {
+    const { credential } = req.body;
+
+    if (typeof credential !== "string" || !credential) {
+      return res.status(400).json({
+        success: false,
+        message: "Google credential is required",
+      });
+    }
+
+    const clientId = process.env.GOOGLE_CLIENT_ID;
+    const secret = process.env.JWT_SECRET;
+
+    if (!clientId || !secret) {
+      throw new Error("Google authentication configuration is incomplete");
+    }
+
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: clientId,
+    });
+
+    const payload = ticket.getPayload();
+
+    if (
+      !payload ||
+      !payload.email ||
+      payload.email_verified !== true
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: "Google account email is not verified",
+      });
+    }
+
+    const user = await prisma.user.findFirst({
+      where: {
+        email: {
+          equals: payload.email,
+          mode: "insensitive",
+        },
+        status: "ACTIVE",
+        role: "TENANT",
+      },
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "No active tenant account found for this Google email",
+      });
+    }
+
+    const token = jwt.sign(
+      {
+        userId: user.id,
+        role: user.role,
+      },
+      secret,
+      { expiresIn: "1d" }
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Google login successful",
+      token,
+      user: {
+        id: user.id,
+        name: user.name,
+        phone: user.phone,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    console.error("Google login error:", error);
+
+    return res.status(401).json({
+      success: false,
+      message: "Google authentication failed",
     });
   }
 };

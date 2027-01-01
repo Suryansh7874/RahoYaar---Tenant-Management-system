@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useContext,
@@ -16,6 +17,7 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (phone: string, password: string) => Promise<AuthUser>;
+  googleLogin: (credential: string) => Promise<AuthUser>;
   logout: () => void;
   getDefaultRoute: (role?: UserRole) => string;
 }
@@ -26,6 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() =>
     localStorage.getItem(TOKEN_STORAGE_KEY)
   );
+
   const [user, setUser] = useState<AuthUser | null>(() => {
     const raw = localStorage.getItem(USER_STORAGE_KEY);
     if (!raw) return null;
@@ -35,6 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return null;
     }
   });
+
   const [isLoading, setIsLoading] = useState<boolean>(Boolean(token));
 
   useEffect(() => {
@@ -44,12 +48,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     let cancelled = false;
+
     authApi
       .me(token)
       .then(() => {
-        if (!cancelled) {
-          setIsLoading(false);
-        }
+        if (!cancelled) setIsLoading(false);
       })
       .catch(() => {
         if (!cancelled) {
@@ -66,13 +69,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [token]);
 
-  const login = async (phone: string, password: string): Promise<AuthUser> => {
-    const res = await authApi.login(phone, password);
+  const saveSession = (res: {
+    token: string;
+    user: AuthUser;
+  }): AuthUser => {
     localStorage.setItem(TOKEN_STORAGE_KEY, res.token);
     localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(res.user));
     setToken(res.token);
     setUser(res.user);
     return res.user;
+  };
+
+  const login = async (
+    phone: string,
+    password: string
+  ): Promise<AuthUser> => {
+    const res = await authApi.login(phone, password);
+    return saveSession(res);
+  };
+
+  const googleLogin = async (credential: string): Promise<AuthUser> => {
+    const res = await authApi.googleLogin(credential);
+    return saveSession(res);
   };
 
   const logout = () => {
@@ -95,6 +113,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isAuthenticated: Boolean(token && user),
         isLoading,
         login,
+        googleLogin,
         logout,
         getDefaultRoute,
       }}

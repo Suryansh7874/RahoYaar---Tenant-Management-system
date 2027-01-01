@@ -21,6 +21,7 @@ export interface LoginResponse {
   user: AuthUser;
 }
 
+
 export interface ApiMessageResponse {
   success: boolean;
   message: string;
@@ -53,6 +54,12 @@ export const authApi = {
       method: "POST",
       body: JSON.stringify({ phone, password }),
     }),
+
+  googleLogin: (credential: string) =>
+  request<LoginResponse>("/api/auth/google", {
+    method: "POST",
+    body: JSON.stringify({ credential }),
+  }),
 
   forgotPassword: (email: string) =>
     request<ApiMessageResponse>("/api/auth/forgot-password", {

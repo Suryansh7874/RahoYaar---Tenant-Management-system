@@ -2,6 +2,7 @@ import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import {
   login,
+  googleLogin,
   forgotPassword,
   resetPassword,
 } from "../controllers/auth.controller";
@@ -21,6 +22,7 @@ const passwordResetLimiter = rateLimit({
 });
 
 router.post("/login", login);
+router.post("/google", googleLogin);
 router.post("/forgot-password", passwordResetLimiter, forgotPassword);
 router.post("/reset-password", passwordResetLimiter, resetPassword);
 

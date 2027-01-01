@@ -1,11 +1,20 @@
+
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
 import { useAuth } from "../context/AuthContext";
 import { ThemeToggle } from "../context/ThemeContext";
 import { Button, Card, Input } from "../components/ui";
 
 export function LoginPage() {
-  const { login, isAuthenticated, user, getDefaultRoute } = useAuth();
+  const {
+    login,
+    googleLogin,
+    isAuthenticated,
+    user,
+    getDefaultRoute,
+  } = useAuth();
+
   const navigate = useNavigate();
 
   const [phone, setPhone] = useState("");
@@ -13,6 +22,7 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
 
   if (isAuthenticated && user) {
     return <Navigate to={getDefaultRoute(user.role)} replace />;
@@ -42,11 +52,35 @@ export function LoginPage() {
     }
   };
 
+  const handleGoogleSuccess = async (credential?: string) => {
+    if (!credential) {
+      setError("Google authentication did not return a credential.");
+      return;
+    }
+
+    setError(null);
+    setIsGoogleSubmitting(true);
+
+    try {
+      const loggedInUser = await googleLogin(credential);
+      navigate(getDefaultRoute(loggedInUser.role), { replace: true });
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Google sign-in failed. Please try again."
+      );
+    } finally {
+      setIsGoogleSubmitting(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-10">
       <div className="fixed top-4 right-4">
         <ThemeToggle />
       </div>
+
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <Link
@@ -55,6 +89,7 @@ export function LoginPage() {
           >
             Raho<span className="text-blue-600 dark:text-blue-400">Yaar</span>
           </Link>
+
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             Sign in to your tenant or admin account
           </p>
@@ -78,6 +113,7 @@ export function LoginPage() {
               >
                 Phone Number
               </label>
+
               <Input
                 id="phone"
                 type="tel"
@@ -85,7 +121,7 @@ export function LoginPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Enter your phone number"
-                disabled={isSubmitting}
+                disabled={isSubmitting || isGoogleSubmitting}
                 required
               />
             </div>
@@ -98,6 +134,7 @@ export function LoginPage() {
                 >
                   Password
                 </label>
+
                 <Link
                   to="/forgot-password"
                   className="text-xs font-medium text-blue-600 hover:text-blue-500"
@@ -105,6 +142,7 @@ export function LoginPage() {
                   Forgot password?
                 </Link>
               </div>
+
               <div className="relative">
                 <Input
                   id="password"
@@ -114,9 +152,10 @@ export function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
                   className="pr-10"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || isGoogleSubmitting}
                   required
                 />
+
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
@@ -142,12 +181,48 @@ export function LoginPage() {
 
             <Button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || isGoogleSubmitting}
               className="w-full py-2.5"
             >
               {isSubmitting ? "Signing in..." : "Sign in"}
             </Button>
           </form>
+
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-slate-200 dark:border-slate-700" />
+            </div>
+            <div className="relative flex justify-center">
+              <span className="bg-white dark:bg-slate-900 px-3 text-xs text-slate-500">
+                OR CONTINUE WITH
+              </span>
+            </div>
+          </div>
+
+          <div className="flex justify-center">
+            {isGoogleSubmitting ? (
+              <p className="text-sm text-slate-500">Signing in with Google...</p>
+            ) : (
+              <GoogleLogin
+                onSuccess={(response) =>
+                  handleGoogleSuccess(response.credential)
+                }
+                onError={() => {
+                  setError("Google sign-in was cancelled or failed.");
+                }}
+                useOneTap={false}
+                theme="outline"
+                size="large"
+                shape="rectangular"
+                text="signin_with"
+                width="320"
+              />
+            )}
+          </div>
+
+          <p className="mt-3 text-center text-xs text-slate-500">
+            Google sign-in is available only for registered active tenant accounts.
+          </p>
         </Card>
 
         <p className="text-center text-xs text-slate-500">
