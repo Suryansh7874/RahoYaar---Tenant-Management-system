@@ -427,7 +427,7 @@ export function LandingPage() {
                   Room Facilities
                 </h3>
                 <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
-                  <li>One fan per room</li>
+                  <li>One/two fans per room</li>
                   <li>Iron cupboard</li>
                   <li>1–2 table-chair sets</li>
                   <li>Two beds</li>
@@ -440,12 +440,11 @@ export function LandingPage() {
                   Access &amp; Utilities
                 </h3>
                 <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
-                  <li>Full balcony access</li>
+                  <li>Full balcony and corridor access</li>
                   <li>
                     <span className="font-semibold text-[#0B1739] dark:text-white">
-                      Partial terrace access
-                    </span>{" "}
-                    (restricted; not unrestricted)
+                      Limited terrace access
+                    </span>
                   </li>
                   <li>Submersible pump operates once or twice daily</li>
                 </ul>
@@ -459,9 +458,9 @@ export function LandingPage() {
                   <li>No kitchen available</li>
                   <li>Strictly pure vegetarian: no non-veg or eggs</li>
                   <li>No entry after 10:30 PM</li>
-                  <li>No smoking or misbehaviour</li>
-                  <li>No fights with neighbours</li>
-                  <li>Climbing above the terrace is strictly prohibited</li>
+                  <li>No wifi available</li>
+                  <li>No vehicle parking available</li>
+                  <li>No misbehavior will be tolerated</li>
                 </ul>
               </Card>
             </div>
