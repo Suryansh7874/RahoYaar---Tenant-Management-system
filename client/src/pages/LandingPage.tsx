@@ -236,7 +236,7 @@ export function LandingPage() {
           <div className="relative z-20 mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               <span className="inline-flex items-center rounded-full border border-blue-400/30 bg-blue-500/15 px-3.5 py-1 text-xs font-semibold tracking-wide text-blue-200">
-                Aliganj, Lucknow • Student &amp; Professional Hostel
+                Aliganj, Lucknow • Student &amp; Professional Hostel • Only for boys
               </span>
               <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-tight">
                 More Than a Room,{" "}
