@@ -22,6 +22,21 @@ const EMERGENCY_EMAILS = [
 
 const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/WY6QziHSVzRt15oSA";
 
+const SNOWFLAKES = Array.from({ length: 36 }, (_, i) => {
+  const seed = (i * 37 + 13) % 97;
+  const sizePx = 2 + (seed % 4);
+  const driftPx = ((i % 2 === 0 ? 1 : -1) * (12 + (seed % 22))).toFixed(0);
+  return {
+    id: i,
+    left: `${(seed * 1.03) % 99}%`,
+    size: `${sizePx}px`,
+    duration: `${8 + (seed % 9)}s`,
+    delay: `${-((seed % 14) + i * 0.35).toFixed(2)}s`,
+    opacity: (0.4 + (seed % 5) * 0.1).toFixed(2),
+    drift: `${driftPx}px`,
+  };
+});
+
 function useScrollReveal() {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -98,7 +113,30 @@ export function LandingPage() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 overflow-x-hidden">
+    <div className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 overflow-x-hidden">
+      {/* Snowfall Overlay (Landing Page Only) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
+      >
+        {SNOWFLAKES.map((flake) => (
+          <span
+            key={flake.id}
+            className="snowflake"
+            style={
+              {
+                left: flake.left,
+                width: flake.size,
+                height: flake.size,
+                animationDuration: flake.duration,
+                animationDelay: flake.delay,
+                "--flake-opacity": flake.opacity,
+                "--flake-drift": flake.drift,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#08122E]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
@@ -314,6 +352,68 @@ export function LandingPage() {
               })}
             </div>
           )}
+        </section>
+
+        {/* Facilities & Limitations */}
+        <section
+          id="facilities"
+          className="border-t border-slate-200 dark:border-slate-800 py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-10 text-center">
+              <h2 className="text-2xl font-bold tracking-tight text-[#0B1739] dark:text-white sm:text-3xl">
+                Facilities &amp; Limitations
+              </h2>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                What is included in your stay and key property guidelines
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <Card className="p-6 space-y-3">
+                <h3 className="text-base font-bold text-[#0B1739] dark:text-white">
+                  Room Facilities
+                </h3>
+                <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+                  <li>One fan per room</li>
+                  <li>Iron cupboard</li>
+                  <li>1–2 table-chair sets</li>
+                  <li>Two beds</li>
+                  <li>One separate bathroom</li>
+                </ul>
+              </Card>
+
+              <Card className="p-6 space-y-3">
+                <h3 className="text-base font-bold text-[#0B1739] dark:text-white">
+                  Access &amp; Utilities
+                </h3>
+                <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+                  <li>Full balcony access</li>
+                  <li>
+                    <span className="font-semibold text-[#0B1739] dark:text-white">
+                      Partial terrace access
+                    </span>{" "}
+                    (restricted; not unrestricted)
+                  </li>
+                  <li>Submersible pump operates once or twice daily</li>
+                </ul>
+              </Card>
+
+              <Card className="p-6 space-y-3 border-amber-200/80 dark:border-amber-900/60">
+                <h3 className="text-base font-bold text-[#0B1739] dark:text-white">
+                  Limitations &amp; Restrictions
+                </h3>
+                <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+                  <li>No kitchen available</li>
+                  <li>Strictly pure vegetarian: no non-veg or eggs</li>
+                  <li>No entry after 10:30 PM</li>
+                  <li>No smoking or misbehaviour</li>
+                  <li>No fights with neighbours</li>
+                  <li>Climbing above the terrace is strictly prohibited</li>
+                </ul>
+              </Card>
+            </div>
+          </div>
         </section>
 
         {/* Location & Emergency Contacts Split Band */}

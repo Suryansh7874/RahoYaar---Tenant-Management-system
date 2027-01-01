@@ -153,7 +153,7 @@ export function NotificationBell({ role }: NotificationBellProps) {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 md:left-0 md:right-auto mt-2 w-80 max-w-[calc(100vw-2rem)] z-50 rounded-xl border border-slate-200 bg-white text-slate-900 shadow-xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
+        <div className="fixed left-4 right-4 top-14 md:absolute md:left-0 md:right-auto md:top-auto md:mt-2 md:w-80 z-50 rounded-xl border border-slate-200 bg-white text-slate-900 shadow-xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
           <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-4 py-3">
             <span className="text-sm font-semibold">
               Notifications {unreadCount > 0 ? `(${unreadCount})` : ""}
@@ -169,7 +169,7 @@ export function NotificationBell({ role }: NotificationBellProps) {
             )}
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800">
+          <div className="max-h-[65vh] md:max-h-80 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800">
             {isLoading ? (
               <div className="p-4 text-xs text-slate-500">Loading...</div>
             ) : error ? (

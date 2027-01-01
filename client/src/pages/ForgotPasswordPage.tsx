@@ -37,11 +37,11 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-10">
-      <div className="fixed top-4 right-4">
-        <ThemeToggle />
-      </div>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-6 sm:py-10">
       <div className="w-full max-w-md space-y-6">
+        <div className="flex justify-end">
+          <ThemeToggle />
+        </div>
         <div className="text-center">
           <Link
             to="/"
