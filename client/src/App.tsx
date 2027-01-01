@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
@@ -22,60 +23,62 @@ import { TenantPaymentsPage } from "./pages/TenantPaymentsPage";
 import { TenantNotificationsPage } from "./pages/TenantNotificationsPage";
 import { HelpCentrePage } from "./pages/HelpCentrePage";
 import { CommunityPage } from "./pages/CommunityPage";
+import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 
 export function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
         <AuthProvider>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-          <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
-            <Route path="/admin" element={<AdminLayout />}>
-              <Route index element={<AdminDashboardPage />} />
-              <Route path="rooms" element={<AdminRoomsPage />} />
-              <Route path="tenants" element={<AdminTenantsPage />} />
-              <Route path="payments" element={<AdminPaymentsPage />} />
-              <Route
-                path="notifications"
-                element={<AdminNotificationsPage />}
-              />
-              <Route path="settings" element={<AdminSettingsPage />} />
-              <Route path="help" element={<HelpCentrePage role="ADMIN" />} />
-              <Route
-                path="community"
-                element={<CommunityPage role="ADMIN" />}
-              />
+            <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<AdminDashboardPage />} />
+                <Route path="rooms" element={<AdminRoomsPage />} />
+                <Route path="tenants" element={<AdminTenantsPage />} />
+                <Route path="payments" element={<AdminPaymentsPage />} />
+                <Route
+                  path="notifications"
+                  element={<AdminNotificationsPage />}
+                />
+                <Route path="settings" element={<AdminSettingsPage />} />
+                <Route path="help" element={<HelpCentrePage role="ADMIN" />} />
+                <Route
+                  path="community"
+                  element={<CommunityPage role="ADMIN" />}
+                />
+              </Route>
             </Route>
-          </Route>
 
-          <Route element={<ProtectedRoute allowedRoles={["TENANT"]} />}>
-            <Route path="/tenant" element={<TenantLayout />}>
-              <Route index element={<TenantDashboardPage />} />
-              <Route path="profile" element={<TenantProfilePage />} />
-              <Route path="documents" element={<TenantDocumentsPage />} />
-              <Route path="ledger" element={<TenantLedgerPage />} />
-              <Route path="payments" element={<TenantPaymentsPage />} />
-              <Route
-                path="notifications"
-                element={<TenantNotificationsPage />}
-              />
-              <Route path="help" element={<HelpCentrePage role="TENANT" />} />
-              <Route
-                path="community"
-                element={<CommunityPage role="TENANT" />}
-              />
+            <Route element={<ProtectedRoute allowedRoles={["TENANT"]} />}>
+              <Route path="/tenant" element={<TenantLayout />}>
+                <Route index element={<TenantDashboardPage />} />
+                <Route path="profile" element={<TenantProfilePage />} />
+                <Route path="documents" element={<TenantDocumentsPage />} />
+                <Route path="ledger" element={<TenantLedgerPage />} />
+                <Route path="payments" element={<TenantPaymentsPage />} />
+                <Route
+                  path="notifications"
+                  element={<TenantNotificationsPage />}
+                />
+                <Route path="help" element={<HelpCentrePage role="TENANT" />} />
+                <Route
+                  path="community"
+                  element={<CommunityPage role="TENANT" />}
+                />
+              </Route>
             </Route>
-          </Route>
 
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        </AuthProvider>
+      </BrowserRouter>
     </ThemeProvider>
   );
 }

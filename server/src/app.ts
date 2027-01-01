@@ -14,6 +14,9 @@ import { getPublicHouseRules } from "./controllers/admin.controller";
 
 const app = express();
 
+// Trust Render's reverse proxy so express-rate-limit reads client IP accurately
+app.set("trust proxy", 1);
+
 // Security headers
 app.use(helmet());
 
